@@ -135,8 +135,6 @@
   #text(size: 12.5pt, fill: subtle)[A progressive, practical guide to modern ISO/IEC 14882:2023]
   #v(18pt)
   #line(length: 40%, stroke: 1pt + border-color)
-  #v(24pt)
-  #text(size: 10pt, fill: subtle)[Built with xmake · Typeset with Inter & JetBrains Mono]
 ]
 #v(2fr)
 

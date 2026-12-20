@@ -35,4 +35,5 @@ section-number = true
 [output.epub]
 optional = true
 epub-version = 3
+use-default-css = false
 additional-css = ["epub.css"]
