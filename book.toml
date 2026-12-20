@@ -24,3 +24,11 @@ level = 1
 enable = true
 limit-results = 30
 use-boolean-and = true
+
+[output.typst-pdf]
+optional = true
+pdf = true
+enable-math = true
+
+[output.epub]
+optional = true

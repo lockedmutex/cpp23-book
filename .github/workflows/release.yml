@@ -1,0 +1,96 @@
+# Release versioned PDF and EPUB builds of the book when VERSION changes.
+# Note: mdBook 0.5 uses `deny_unknown_fields` on book.toml, so the version is
+# tracked in the top-level VERSION file instead of book.toml.
+name: Release Book (PDF & EPUB)
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["VERSION"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      MDBOOK_VERSION: "0.5.4"
+      MDBOOK_TYPST_PDF_VERSION: "0.8.0"
+      MDBOOK_EPUB_VERSION: "0.5.4"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Read and validate VERSION
+        id: version
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid VERSION format: '${VERSION}' (expected e.g. 0.1.0)"
+            exit 1
+          fi
+          TAG="v${VERSION}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists; skipping."
+            echo "should_release=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "should_release=true" >> "${GITHUB_OUTPUT}"
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+
+      - name: Install mdBook, mdbook-typst-pdf, and mdbook-epub
+        if: steps.version.outputs.should_release == 'true'
+        run: |
+          BIN_DIR="${RUNNER_TEMP}/bin"
+          mkdir -p "${BIN_DIR}" "${RUNNER_TEMP}/typst-pdf"
+
+          curl -fsSL "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz --directory="${BIN_DIR}"
+
+          curl -fsSL "https://github.com/KaiserY/mdbook-typst-pdf/releases/download/v${MDBOOK_TYPST_PDF_VERSION}/mdbook-typst-pdf-x86_64-unknown-linux-gnu.tar.xz" \
+            | tar -xJ --directory="${RUNNER_TEMP}/typst-pdf"
+          find "${RUNNER_TEMP}/typst-pdf" -type f -name "mdbook-typst-pdf" -exec cp {} "${BIN_DIR}/mdbook-typst-pdf" \;
+          chmod +x "${BIN_DIR}/mdbook-typst-pdf"
+
+          curl -fsSL "https://github.com/Michael-F-Bryan/mdbook-epub/releases/download/v${MDBOOK_EPUB_VERSION}/mdbook-epub-linux-amd64" \
+            -o "${BIN_DIR}/mdbook-epub"
+          chmod +x "${BIN_DIR}/mdbook-epub"
+
+          echo "${BIN_DIR}" >> "${GITHUB_PATH}"
+
+      - name: Build book (HTML, PDF, EPUB)
+        if: steps.version.outputs.should_release == 'true'
+        run: mdbook build
+
+      - name: Collect release artifacts
+        if: steps.version.outputs.should_release == 'true'
+        run: |
+          mkdir -p release-assets
+          PDF_FILE="$(find book -maxdepth 3 -type f -name '*.pdf' | head -n 1)"
+          EPUB_FILE="$(find book -maxdepth 3 -type f -name '*.epub' | head -n 1)"
+
+          if [[ -z "${PDF_FILE}" ]]; then
+            echo "Error: no PDF file was generated in book/"
+            exit 1
+          fi
+          if [[ -z "${EPUB_FILE}" ]]; then
+            echo "Error: no EPUB file was generated in book/"
+            exit 1
+          fi
+
+          VERSION="${{ steps.version.outputs.version }}"
+          cp "${PDF_FILE}" "release-assets/cpp23-book-v${VERSION}.pdf"
+          cp "${EPUB_FILE}" "release-assets/cpp23-book-v${VERSION}.epub"
+          ls -lh release-assets/
+
+      - name: Create GitHub Release
+        if: steps.version.outputs.should_release == 'true'
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          gh release create "${TAG}" release-assets/* \
+            --title "The C++23 Programming Language ${TAG}" \
+            --generate-notes
