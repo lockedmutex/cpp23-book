@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,11 +177,10 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="move-semantics-and-value-categories"><a class="header" href="#move-semantics-and-value-categories">Move Semantics and Value Categories</a></h1>
-<p>Deep copying a million-element <code>std::vector</code> is expensive when you no longer need the original. <strong>Move semantics</strong> let you transfer ownership of a resource in $O(1)$ time—just copying a pointer and a size—without duplicating heap memory.</p>
+<p>Deep copying a million-element <code>std::vector</code> is expensive when you no longer need the original. <strong>Move semantics</strong> let you transfer ownership of a resource in \(O(1)\) time—just copying a pointer and a size—without duplicating heap memory.</p>
 <pre><code class="language-cpp">#include &lt;print&gt;
 #include &lt;string&gt;
 #include &lt;utility&gt;
-#include &lt;vector&gt;
 
 int main() {
 	std::string s1 = "A long string stored on the heap";
@@ -190,7 +191,7 @@ int main() {
 }
 </code></pre>
 <h2 id="what-stdmove-actually-does"><a class="header" href="#what-stdmove-actually-does">What <code>std::move</code> Actually Does</a></h2>
-<p><code>std::move(s1)</code> does <strong>not</strong> move any bytes by itself! It is a compile-time cast that converts an lvalue (<code>s1</code>, which has a name and address) into an rvalue reference (<code>std::string&amp;&amp;</code>), telling the compiler: <em>“I am done with <code>s1</code>’s current contents; you may steal its internal buffer to construct <code>s2</code>.”</em></p>
+<p><code>std::move(s1)</code> does <strong>not</strong> move any bytes by itself! It is a compile-time cast that converts an lvalue (<code>s1</code>, which has a name and address) into an rvalue reference (<code>std::string&amp;&amp;</code>), telling the compiler: <em>“I am done with <code>s1</code>’s current contents; you may steal its internal buffer to construct <code>s2</code>.”</em> Note that <code>std::move</code> is only a <em>request</em>: if you call it on a <code>const</code> object, the compiler cannot steal its buffer and quietly falls back to copying.</p>
 <p>After being moved from, a standard library object is left in a <strong>valid but unspecified state</strong>. You may safely destroy it or assign a new value to it (<code>s1 = "fresh";</code>), but you should not rely on its old contents.</p>
 <h2 id="value-categories-in-plain-english"><a class="header" href="#value-categories-in-plain-english">Value Categories in Plain English</a></h2>
 <p>Every expression in C++ has a type and a <strong>value category</strong>:</p>
@@ -199,7 +200,7 @@ int main() {
 <li><strong>prvalue</strong> (<em>pure rvalue</em>): A temporary value with no persistent address (e.g., <code>42</code>, <code>std::string("hi")</code>, or the return value of <code>make_widget()</code>).</li>
 <li><strong>xvalue</strong> (<em>expiring value</em>): An object with identity whose resources can be reused (e.g., <code>std::move(x)</code>).</li>
 </ul>
-<p>When returning a local variable by value from a function, <strong>do not</strong> write <code>return std::move(local);</code>. Simply write <code>return local;</code>—the compiler applies <strong>NRVO</strong> (Named Return Value Optimization) to construct the object directly in the caller’s stack frame with zero copies and zero moves.</p>
+<p>When returning a local variable by value from a function, <strong>do not</strong> write <code>return std::move(local);</code>. Simply write <code>return local;</code>—the compiler is allowed to apply <strong>NRVO</strong> (Named Return Value Optimization) to construct the object directly in the caller’s stack frame, and even when it doesn’t, C++ automatically treats the returned local as movable. For prvalues like <code>return std::string{"hi"};</code>, C++17+ guarantees copy elision completely.</p>
 <h2 id="c23-decay-copy-autox-and-autox"><a class="header" href="#c23-decay-copy-autox-and-autox">C++23 Decay Copy: <code>auto(x)</code> and <code>auto{x}</code></a></h2>
 <p>Sometimes you explicitly want a temporary decayed copy of an expression—for instance, to avoid aliasing when passing an element of a vector to a function that mutates the vector. C++23 adds <code>auto(x)</code> and <code>auto{x}</code>:</p>
 <pre><code class="language-cpp">#include &lt;print&gt;

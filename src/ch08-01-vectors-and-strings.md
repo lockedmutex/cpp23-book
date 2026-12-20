@@ -2,7 +2,7 @@
 
 ## `std::vector<T>`: Your Default Sequence
 
-`std::vector<T>` stores elements contiguously in memory, giving $O(1)$ random access, amortized $O(1)$ `push_back`/`emplace_back`, and unmatched CPU cache performance:
+`std::vector<T>` stores elements contiguously in memory, giving \\(O(1)\\) random access, amortized \\(O(1)\\) `push_back`/`emplace_back`, and unmatched CPU cache performance:
 
 ```cpp
 #include <print>

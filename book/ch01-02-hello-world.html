@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,49 +177,70 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="hello-world"><a class="header" href="#hello-world">Hello, World!</a></h1>
-<p>Let’s write your first C++23 program. Create a directory for your project and a file named <code>main.cpp</code>:</p>
-<pre><code class="language-zsh">mkdir -p hello_world
+<p>Now that you have a compiler and xmake installed, let’s write and run your first C++23 program.</p>
+<h2 id="creating-the-project"><a class="header" href="#creating-the-project">Creating the Project</a></h2>
+<p>Open a terminal and ask xmake to create a new project called <code>hello_world</code>:</p>
+<pre><code class="language-sh">xmake create -l c++ hello_world
 cd hello_world
 </code></pre>
-<p>Put the following code into <code>main.cpp</code>:</p>
+<p>This creates a small folder with a <code>src/main.cpp</code> file and an <code>xmake.lua</code> configuration file:</p>
+<pre><code class="language-text">hello_world
+├── src
+│   └── main.cpp
+└── xmake.lua
+</code></pre>
+<p>We will explore <code>xmake.lua</code> in detail in the very next section. For now, replace the contents of <code>xmake.lua</code> with:</p>
+<pre><code class="language-lua">add_rules("mode.debug", "mode.release")
+set_languages("cxx23")
+set_warnings("all")
+
+target("hello_world")
+    set_kind("binary")
+    add_files("src/*.cpp")
+</code></pre>
+<p>Notice <code>set_languages("cxx23")</code>—that tells xmake to compile our code using the ISO C++23 standard.</p>
+<p>Next, open <code>src/main.cpp</code> and replace its contents with:</p>
 <pre><code class="language-cpp">#include &lt;print&gt;
 
 int main() {
-	std::println("Hello, world!");
+    std::println("Hello, world!");
 }
 </code></pre>
-<p>Compile and run it:</p>
-<pre><code class="language-zsh">g++ -std=c++23 -Wall -Wextra main.cpp -o hello_world
-./hello_world
+<h2 id="building-and-running"><a class="header" href="#building-and-running">Building and Running</a></h2>
+<p>From inside the <code>hello_world</code> directory, run:</p>
+<pre><code class="language-sh">xmake
+xmake run
 </code></pre>
-<p>You should see <code>Hello, world!</code> printed to your terminal.</p>
+<p>You should see <code>Hello, world!</code> printed in your terminal. Running <code>xmake</code> compiles your code, and <code>xmake run</code> launches the resulting program.</p>
 <h2 id="anatomy-of-a-c23-program"><a class="header" href="#anatomy-of-a-c23-program">Anatomy of a C++23 Program</a></h2>
-<p>Let’s break down every piece of this small program:</p>
+<p>Let’s review each piece of this small program:</p>
 <ol>
-<li><code>#include &lt;print&gt;</code> brings in the C++23 formatted output header. Prior to C++23, C++ programmers used <code>#include &lt;iostream&gt;</code> with <code>std::cout &lt;&lt; "Hello, world!\n";</code> or C’s <code>printf</code>. The <code>&lt;print&gt;</code> header combines the type safety of C++ with the speed and clarity of format strings.</li>
-<li><code>int main()</code> is the entry point of every standalone C++ program. The operating system calls <code>main</code> when the executable starts. Returning <code>0</code> signals success to the OS; in C++, if control reaches the closing brace <code>}</code> of <code>main</code> without an explicit <code>return</code>, the compiler implicitly returns <code>0</code>.</li>
-<li><code>std::println("Hello, world!");</code> writes the formatted string followed by a newline to standard output. Notice the <code>std::</code> prefix: everything in the C++ Standard Library lives inside the <code>std</code> namespace to avoid name collisions with your own functions.</li>
+<li><code>#include &lt;print&gt;</code> brings in the C++23 formatted output header. Older C++ tutorials use <code>#include &lt;iostream&gt;</code> with <code>std::cout &lt;&lt; "Hello, world!\n";</code> or C’s <code>printf</code>. <code>&lt;print&gt;</code> gives you the readability of format strings <em>and</em> compile-time type safety.</li>
+<li><code>int main()</code> is the entry point of every standalone C++ program. The operating system calls <code>main</code> when the program starts. Returning <code>0</code> means “success”; in <code>main</code>, if execution reaches the closing brace <code>}</code> without a <code>return</code> statement, C++ automatically returns <code>0</code>.</li>
+<li><code>std::println("Hello, world!");</code> prints the text followed by a newline. The <code>std::</code> prefix says <code>println</code> lives inside the <strong>standard library namespace</strong> (<code>std</code>), which prevents clashes with names you invent in your own code.</li>
+<li>Statements end with a semicolon (<code>;</code>).</li>
 </ol>
 <h2 id="formatting-values-with-stdprintln"><a class="header" href="#formatting-values-with-stdprintln">Formatting Values with <code>std::println</code></a></h2>
-<p><code>std::println</code> uses curly braces <code>{}</code> as placeholders, checked at <strong>compile time</strong>:</p>
+<p><code>std::println</code> uses curly braces <code>{}</code> as placeholders. The compiler checks those placeholders <strong>before your program even runs</strong>:</p>
 <pre><code class="language-cpp">#include &lt;print&gt;
 
 int main() {
-	int year = 2023;
-	std::println("Welcome to C++{}!", year);
-	std::println("Pi to 3 decimals: {:.3f}", 3.14159265);
+    int year = 2023;
+    std::println("Welcome to C++{}!", year);
+    std::println("Pi to 3 decimals: {:.3f}", 3.14159265);
 }
 </code></pre>
-<p>If you accidentally pass the wrong number of arguments or an invalid format specifier like <code>{:d}</code> for a floating-point number, the compiler rejects the program immediately instead of crashing at runtime.</p>
-<h2 id="using-import-std-c23-standard-library-module"><a class="header" href="#using-import-std-c23-standard-library-module">Using <code>import std;</code> (C++23 Standard Library Module)</a></h2>
-<p>C++23 also introduces the standard library module <code>std</code>. On toolchains configured for C++23 modules, the same program becomes:</p>
+<p>If you accidentally pass the wrong number of arguments or use an invalid format specifier—like <code>{:d}</code> for a floating-point number—the build stops with a clear compiler error instead of misbehaving at runtime.</p>
+<h2 id="a-quick-peek-at-import-std"><a class="header" href="#a-quick-peek-at-import-std">A Quick Peek at <code>import std;</code></a></h2>
+<p>C++23 also introduces the standard library module <code>std</code>:</p>
 <pre><code class="language-cpp">import std;
 
 int main() {
-	std::println("Hello from import std!");
+    std::println("Hello from import std!");
 }
 </code></pre>
-<p><code>import std;</code> makes the entire standard library available without textual header inclusion, which dramatically speeds up compilation on large projects. Because module build configuration varies across build systems today, this book shows explicit <code>#include &lt;...&gt;</code> headers in examples so you can compile every listing with a single command, while Chapter 7 explains how to set up and use modules in full.</p>
+<p><code>import std;</code> makes the whole standard library available without copying and reparsing header files, which can speed up builds on large projects. This book uses explicit <code>#include &lt;...&gt;</code> headers in most examples because they clearly show which header owns each type and work across the widest set of compilers. In Chapter 7, you will see how to configure xmake for both your own modules and <code>import std;</code>.</p>
+<p>Next, let’s get thoroughly comfortable with <strong>xmake</strong> itself.</p>
 
                     </main>
 
@@ -227,7 +250,7 @@ int main() {
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="ch01-03-build-systems.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="ch01-03-xmake.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -241,7 +264,7 @@ int main() {
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="ch01-03-build-systems.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="ch01-03-xmake.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

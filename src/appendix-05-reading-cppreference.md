@@ -56,29 +56,33 @@ For `vector::push_back`, the complexity is **amortized constant time**. This mea
 Try this complete example:
 
 ```cpp
-#include <iostream>
+#include <print>
 #include <vector>
 
 int main() {
-    std::vector<int> numbers{10, 20};
-    numbers.push_back(30);
-    std::cout << numbers.size() << '\n'; // Prints 3
+	std::vector<int> numbers{10, 20};
+	numbers.push_back(30);
+	std::println("{}", numbers.size());
 }
 ```
+
+This prints `3`.
 
 ## 5. Practice with a C++23 function
 
 Open [`std::basic_string_view::contains`](https://en.cppreference.com/w/cpp/string/basic_string_view/contains). You can call it on a `std::string_view` to check whether some text appears inside it. The function was added in **C++23**. Look for the header `<string_view>`, its overloads, its parameter descriptions, and its `bool` return value (`true` or `false`).
 
 ```cpp
-#include <iostream>
+#include <print>
 #include <string_view>
 
 int main() {
-    std::string_view text = "Learning C++23";
-    std::cout << std::boolalpha << text.contains("C++") << '\n'; // true
+	std::string_view text = "Learning C++23";
+	std::println("{}", text.contains("C++"));
 }
 ```
+
+This prints `true`.
 
 `std::string_view` reads text owned elsewhere. It does not own or keep the characters alive. A view into a temporary or destroyed string can become invalid, so also read the main [`std::basic_string_view` page](https://en.cppreference.com/w/cpp/string/basic_string_view) when using one.
 

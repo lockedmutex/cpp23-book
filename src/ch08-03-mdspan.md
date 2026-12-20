@@ -3,6 +3,7 @@
 Before C++23, working with a 2D image or matrix stored in a flat `std::vector` often required index math such as `buf[row * cols + col]`. C++23 introduces **`std::mdspan`** (`<mdspan>`), a lightweight view that lets you access existing data using multiple indices. Different layout mappings can describe contiguous or strided storage.
 
 ```cpp
+#include <cstddef>
 #include <mdspan>
 #include <print>
 #include <vector>

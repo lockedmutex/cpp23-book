@@ -4,9 +4,9 @@ C++ provides three families of associative containers:
 
 | Container | Backing Structure | Lookup | Cache Locality |
 | :--- | :--- | :--- | :--- |
-| `std::map` / `std::set` | Red-black tree (node-based) | $O(\log n)$ | Low (pointer chasing) |
-| `std::unordered_map` / `set` | Hash table (chained buckets) | $O(1)$ avg | Moderate |
-| `std::flat_map` / `std::flat_set` (C++23) | Sorted contiguous vectors | $O(\log n)$ | **Very High** |
+| `std::map` / `std::set` | Red-black tree (node-based) | \\(O(\log n)\\) | Low (pointer chasing) |
+| `std::unordered_map` / `set` | Hash table (chained buckets) | \\(O(1)\\) avg | Moderate |
+| `std::flat_map` / `std::flat_set` (C++23) | Sorted contiguous vectors | \\(O(\log n)\\) | **Very High** |
 
 ## Using `std::flat_map` (C++23, `<flat_map>`)
 
@@ -31,4 +31,4 @@ int main() {
 }
 ```
 
-Use `std::flat_map` when lookups and iteration dominate and insertions are infrequent (inserting into the middle shifts contiguous elements, taking $O(n)$). Use `std::unordered_map` when you need frequent random insertions into very large maps.
+Use `std::flat_map` when lookups and iteration dominate and insertions are infrequent (inserting into the middle shifts contiguous elements, taking \\(O(n)\\)). Use `std::unordered_map` when you need frequent random insertions into very large maps.

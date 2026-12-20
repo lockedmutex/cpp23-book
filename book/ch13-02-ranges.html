@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +183,7 @@
 <li><strong><code>std::views::enumerate</code></strong>: Pair each element with its 0-based index.</li>
 <li><strong><code>std::views::chunk(n)</code></strong> and <strong><code>chunk_by(pred)</code></strong>: Split a range into non-overlapping chunks.</li>
 <li><strong><code>std::views::slide(n)</code></strong> and <strong><code>adjacent&lt;N&gt;</code></strong> (<code>pairwise</code>): Sliding windows over elements.</li>
-<li><strong><code>std::views::stride(n)</code></strong>: Step through every $n$-th element.</li>
+<li><strong><code>std::views::stride(n)</code></strong>: Step through every \(n\)-th element.</li>
 <li><strong><code>std::views::cartesian_product</code></strong>: All combinations across multiple ranges.</li>
 <li><strong><code>std::views::join_with(delim)</code></strong>: Flatten nested ranges with a delimiter.</li>
 <li><strong><code>std::views::repeat(val)</code></strong>: Infinite (or bounded) repetition of a value.</li>
@@ -189,6 +191,7 @@
 <li><strong><code>std::ranges::fold_left</code> / <code>fold_right</code></strong>: Constrained range reductions.</li>
 </ul>
 <pre><code class="language-cpp">#include &lt;algorithm&gt;
+#include &lt;functional&gt;
 #include &lt;print&gt;
 #include &lt;ranges&gt;
 #include &lt;string&gt;

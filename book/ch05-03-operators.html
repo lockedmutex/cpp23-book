@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -195,10 +197,11 @@ int main() {
 	std::println("v1 &lt; v2: {}, v1 == v2: {}", v1 &lt; v2, v1 == v2);
 }
 </code></pre>
-<p>Defaulting <code>operator&lt;=&gt;</code> automatically synthesizes all six relational and equality operators using lexicographical member-by-member comparison.</p>
+<p>Defaulting <code>operator&lt;=&gt;</code> automatically synthesizes <code>operator==</code> as well, giving you all six relational and equality comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) using lexicographical member-by-member comparison. (If you write a <em>custom</em> <code>operator&lt;=&gt;</code> body instead of <code>= default</code>, you must also define <code>operator==</code> explicitly.)</p>
 <h2 id="multidimensional-subscript-operator-c23"><a class="header" href="#multidimensional-subscript-operator-c23">Multidimensional Subscript <code>operator[]</code> (C++23)</a></h2>
 <p>Before C++23, <code>operator[]</code> could only take a single argument, forcing matrix libraries to use <code>m(row, col)</code>. C++23 lifts that restriction:</p>
 <pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;cstddef&gt;
 #include &lt;print&gt;
 
 struct Matrix2x2 {

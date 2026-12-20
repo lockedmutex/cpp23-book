@@ -33,6 +33,6 @@ int main() {
 ## Atomics and Coordination Primitives
 
 - **`std::atomic<T>`**: Lets threads read and update supported values atomically. Operations are not guaranteed to be lock-free. Check `is_lock_free()` when this matters. By default, operations use `std::memory_order::seq_cst`.
-- **`std::latch`**: Single-use countdown barrier—great for waiting until $N$ worker threads finish initialization.
+- **`std::latch`**: Single-use countdown barrier—great for waiting until \\(N\\) worker threads finish initialization.
 - **`std::barrier`**: Reusable multi-phase synchronization barrier with an optional completion callback.
 - **`std::counting_semaphore`**: Bounds concurrent access to a fixed pool of resources (such as database connections).

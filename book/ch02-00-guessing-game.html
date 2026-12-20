@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -177,6 +179,21 @@
                         <h1 id="programming-a-guessing-game"><a class="header" href="#programming-a-guessing-game">Programming a Guessing Game</a></h1>
 <p>Let’s jump right into C++23 by building a classic hands-on project: a number guessing game. The program will generate a random secret integer between 1 and 100, prompt you to enter a guess, tell you whether your guess is too low or too high, and celebrate when you guess correctly.</p>
 <p>Along the way, you will meet several foundational C++23 tools: <code>std::println</code>, <code>&lt;random&gt;</code>, <code>std::string</code>, <code>std::from_chars</code>, <code>std::expected</code>, and the three-way comparison operator <code>&lt;=&gt;</code>.</p>
+<h2 id="setting-up-the-project-with-xmake"><a class="header" href="#setting-up-the-project-with-xmake">Setting Up the Project with xmake</a></h2>
+<p>Start by creating a new xmake project:</p>
+<pre><code class="language-sh">xmake create -l c++ guessing_game
+cd guessing_game
+</code></pre>
+<p>Update <code>xmake.lua</code> so the project uses C++23 and enables warnings:</p>
+<pre><code class="language-lua">add_rules("mode.debug", "mode.release")
+set_languages("cxx23")
+set_warnings("all")
+
+target("guessing_game")
+    set_kind("binary")
+    add_files("src/*.cpp")
+</code></pre>
+<p>Run <code>xmake run</code> after each step below to see your progress!</p>
 <h2 id="step-1-processing-a-guess"><a class="header" href="#step-1-processing-a-guess">Step 1: Processing a Guess</a></h2>
 <p>Start with a program that prompts the user, reads a line of text, and echoes it back:</p>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -225,7 +242,7 @@ std::expected&lt;int, std::string&gt; parse_int(std::string_view text) {
 <ol>
 <li>The parameter is <code>std::string_view</code> instead of <code>const std::string&amp;</code>. A <code>string_view</code> is a lightweight, non-owning pair of <code>(pointer, length)</code> that avoids copying memory.</li>
 <li><code>auto [ptr, ec] = std::from_chars(...)</code> uses <strong>structured bindings</strong> to unpack the result struct returned by <code>std::from_chars</code>. <code>from_chars</code> is locale-independent, non-allocating, and fast.</li>
-<li>Checking <code>ptr != end</code> ensures input like <code>"42abc"</code> is rejected instead of silently parsing as <code>42</code>. When parsing fails, we return <code>std::unexpected(...)</code>, which constructs the error state of <code>std::expected</code>.</li>
+<li>Checking <code>ptr != end</code> ensures input like <code>"42abc"</code> is rejected instead of silently parsing as <code>42</code>. Also note that <code>std::from_chars</code> does not skip leading whitespace, so <code>" 42"</code> is rejected as invalid. When parsing fails, we return <code>std::unexpected(...)</code>, which constructs the error state of <code>std::expected</code>.</li>
 </ol>
 <h2 id="step-3-generating-a-random-secret-number"><a class="header" href="#step-3-generating-a-random-secret-number">Step 3: Generating a Random Secret Number</a></h2>
 <p>C++ separates random number <strong>engines</strong> (which produce raw pseudo-random bits) from <strong>distributions</strong> (which shape those bits into a uniform range):</p>
@@ -316,7 +333,7 @@ int main() {
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="ch01-03-build-systems.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="ch01-04-how-compilation-works.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
@@ -330,7 +347,7 @@ int main() {
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="ch01-03-build-systems.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="ch01-04-how-compilation-works.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 

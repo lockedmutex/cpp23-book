@@ -5,6 +5,7 @@ Always prefer `enum class` (scoped enums) over legacy unscoped `enum`. Scoped en
 ```cpp
 #include <cstdint>
 #include <print>
+#include <string_view>
 #include <utility>
 
 enum class HttpStatus : std::uint16_t {

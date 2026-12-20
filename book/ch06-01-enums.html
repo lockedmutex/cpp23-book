@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,6 +180,7 @@
 <p>Always prefer <code>enum class</code> (scoped enums) over legacy unscoped <code>enum</code>. Scoped enums do not pollute the enclosing namespace and do not silently convert to <code>int</code>:</p>
 <pre><code class="language-cpp">#include &lt;cstdint&gt;
 #include &lt;print&gt;
+#include &lt;string_view&gt;
 #include &lt;utility&gt;
 
 enum class HttpStatus : std::uint16_t {

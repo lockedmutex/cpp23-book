@@ -1,32 +1,44 @@
 # The C++23 Programming Language (mdBook)
 
-A progressive, practical guide to modern ISO C++23 structured and written in the style of *The Rust Programming Language*.
+A progressive, beginner-friendly guide to modern ISO C++23, written in the approachable style of *The Rust Programming Language*.
 
-## Building and Reading Locally
+This book uses **[xmake](https://xmake.io/)** as its single build system throughout every chapter.
+
+> [!NOTE]
+> This book was written with the assistance of an LLM/AI. Please verify critical details against authoritative references such as [cppreference.com](https://en.cppreference.com/cpp/23) and the [xmake documentation](https://xmake.io/).
+
+## Building and Reading the Book Locally
 
 Install [mdBook](https://rust-lang.github.io/mdBook/) and serve the book locally:
 
-```zsh
+```sh
 mdbook serve --open
 ```
 
-To generate static HTML in `book/`:
+To generate the static HTML site in `book/`:
 
-```zsh
+```sh
 mdbook build
 ```
 
-## Compiling the Examples
+## Running the Book's Examples with xmake
 
-All examples target ISO C++23 (`-std=c++23`). Recent GCC (14+ or 16) or Clang (18+) with libc++ or libstdc++ is recommended:
+Every project example targets ISO C++23 (`set_languages("cxx23")`). Install [xmake](https://xmake.io/) and a recent C++23 compiler (GCC 14+, Clang 18+, or recent MSVC), then inside any example directory run:
 
-```zsh
-g++ -std=c++23 -Wall -Wextra -Wpedantic main.cpp -o main
-./main
+```sh
+xmake
+xmake run
 ```
 
-For examples using `<stacktrace>` on GCC/libstdc++:
+To switch between debug, release, and sanitizer builds:
 
-```zsh
-g++ -std=c++23 -Wall -Wextra main.cpp -lstdc++exp -o main
+```sh
+xmake f -m debug
+xmake f -m release
+xmake f -m asan
+xmake
 ```
+
+## License
+
+The code in this repository is licensed under the BSD-2-Clause License.

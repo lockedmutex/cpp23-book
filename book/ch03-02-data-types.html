@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -177,7 +179,7 @@
                         <h1 id="data-types-and-c23-literals"><a class="header" href="#data-types-and-c23-literals">Data Types and C++23 Literals</a></h1>
 <p>C++ is statically typed: every expression has a known type at compile time.</p>
 <h2 id="integer-types"><a class="header" href="#integer-types">Integer Types</a></h2>
-<p>Built-in types like <code>int</code> and <code>long</code> have platform-dependent widths (for example, <code>long</code> is 32 bits on 64-bit Windows but 64 bits on 64-bit Linux and macOS). When exact bit width matters, use <code>&lt;cstdint&gt;</code>:</p>
+<p>Built-in types like <code>int</code> and <code>long</code> only guarantee <em>minimum</em> bit widths, so their exact size varies by platform (for example, <code>long</code> is 32 bits on 64-bit Windows but 64 bits on 64-bit Linux and macOS). When exact bit width matters, use <code>&lt;cstdint&gt;</code>:</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -193,7 +195,7 @@
 </table>
 </div>
 <h3 id="c23-uz-and-z-literal-suffixes"><a class="header" href="#c23-uz-and-z-literal-suffixes">C++23 <code>uz</code> and <code>z</code> Literal Suffixes</a></h3>
-<p>A classic C++ annoyance was writing <code>for (auto i = 0; i &lt; vec.size(); ++i)</code>, which compared a signed <code>int</code> against an unsigned <code>std::size_t</code>. C++23 adds <code>uz</code> (or <code>UZ</code>) for <code>std::size_t</code> and <code>z</code> (or <code>Z</code>) for the corresponding signed size type:</p>
+<p>A classic C++ annoyance was writing <code>for (auto i = 0; i &lt; vec.size(); ++i)</code>, which compared a signed <code>int</code> against an unsigned <code>std::size_t</code>. C++23 adds <code>uz</code> (or <code>UZ</code>) for <code>std::size_t</code> and <code>z</code> (or <code>Z</code>) for the signed integer type corresponding to <code>std::size_t</code> (<code>std::make_signed_t&lt;std::size_t&gt;</code>):</p>
 <pre><code class="language-cpp">#include &lt;print&gt;
 #include &lt;vector&gt;
 

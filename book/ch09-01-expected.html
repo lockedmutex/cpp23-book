@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,7 +180,7 @@
 <p><code>std::expected&lt;T, E&gt;</code> (<code>&lt;expected&gt;</code>) holds either an expected value of type <code>T</code> or an unexpected error of type <code>E</code>. Like <code>std::optional</code>, it supports monadic chaining with <code>.and_then()</code>, <code>.transform()</code>, <code>.or_else()</code>, and <code>.transform_error()</code>:</p>
 <pre><code class="language-cpp">#include &lt;expected&gt;
 #include &lt;print&gt;
-#include &lt;string&gt;
+#include &lt;utility&gt;
 
 enum class MathError {
 	DivisionByZero,
@@ -207,7 +209,7 @@ int main() {
 	if (result) {
 		std::println("Result: {}", *result);
 	} else {
-		std::println("Error code: {}", static_cast&lt;int&gt;(result.error()));
+		std::println("Error code: {}", std::to_underlying(result.error()));
 	}
 }
 </code></pre>

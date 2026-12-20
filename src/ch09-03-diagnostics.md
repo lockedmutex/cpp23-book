@@ -42,4 +42,11 @@ int main() {
 }
 ```
 
-On GCC/libstdc++, link with `-lstdc++exp` (or `-lstdc++_libbacktrace` on GCC 13) to enable symbol resolution in `<stacktrace>`.
+On GCC/libstdc++, link `stdc++exp` in your `xmake.lua` to enable symbol resolution in `<stacktrace>`:
+
+```lua
+target("stacktrace_demo")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    add_syslinks("stdc++exp")
+```

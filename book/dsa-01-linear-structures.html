@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Building Projects with CMake and xmake - The C++23 Programming Language</title>
+        <title>Linear Structures: Stacks, Queues, and Linked Lists - The C++23 Programming Language</title>
 
 
         <!-- Custom HTML head -->
@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -174,57 +176,153 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="building-projects-with-cmake-and-xmake"><a class="header" href="#building-projects-with-cmake-and-xmake">Building Projects with CMake and xmake</a></h1>
-<p>Compiling a single <code>.cpp</code> file by hand works for tiny experiments, but real projects have multiple source files, third-party dependencies, and debug vs. release builds. Unlike Rust (which ships with <code>cargo</code>), C++ uses external build systems. Two widely used modern choices are <strong>CMake</strong> and <strong>xmake</strong>.</p>
-<h2 id="minimal-cmake-setup"><a class="header" href="#minimal-cmake-setup">Minimal CMake Setup</a></h2>
-<p>Create a <code>CMakeLists.txt</code> next to <code>main.cpp</code>:</p>
-<pre><code class="language-cmake">cmake_minimum_required(VERSION 3.28)
-project(hello_world LANGUAGES CXX)
+                        <h1 id="linear-structures-stacks-queues-and-linked-lists"><a class="header" href="#linear-structures-stacks-queues-and-linked-lists">Linear Structures: Stacks, Queues, and Linked Lists</a></h1>
+<p>Linear data structures arrange items in a sequence. What separates them is <strong>which end you add to and remove from</strong>, and <strong>whether items sit side by side in memory</strong>.</p>
+<h2 id="stacks-last-in-first-out"><a class="header" href="#stacks-last-in-first-out">Stacks (Last In, First Out)</a></h2>
+<p>Think of a stack of plates: you place a new plate on top and take the top plate off first. That discipline is called <strong>LIFO</strong> (<em>Last In, First Out</em>).</p>
+<p>A classic use for a stack is checking whether parentheses, brackets, and braces are balanced:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;stack&gt;
+#include &lt;string_view&gt;
 
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+bool is_balanced(std::string_view text) {
+	std::stack&lt;char&gt; open;
+	for (char ch : text) {
+		if (ch == '(' || ch == '[' || ch == '{') {
+			open.push(ch);
+		} else if (ch == ')' || ch == ']' || ch == '}') {
+			if (open.empty()) {
+				return false;
+			}
+			char top = open.top();
+			open.pop();
+			bool match = (ch == ')' &amp;&amp; top == '(')
+				|| (ch == ']' &amp;&amp; top == '[')
+				|| (ch == '}' &amp;&amp; top == '{');
+			if (!match) {
+				return false;
+			}
+		}
+	}
+	return open.empty();
+}
 
-add_executable(hello_world main.cpp)
-target_compile_options(hello_world PRIVATE -Wall -Wextra -Wpedantic)
+int main() {
+	std::println("([{{}}]) -&gt; {}", is_balanced("([{}])"));
+	std::println("([)]   -&gt; {}", is_balanced("([)]"));
+}
 </code></pre>
-<p>Configure and build from your terminal:</p>
-<pre><code class="language-zsh">cmake -B build
-cmake --build build
-./build/hello_world
-</code></pre>
-<p>Setting <code>CMAKE_CXX_STANDARD_REQUIRED ON</code> ensures CMake fails loudly if the compiler does not support C++23 instead of silently falling back to an older standard. Setting <code>CMAKE_CXX_EXTENSIONS OFF</code> passes <code>-std=c++23</code> rather than <code>-std=gnu++23</code>.</p>
-<h2 id="minimal-xmake-setup"><a class="header" href="#minimal-xmake-setup">Minimal xmake Setup</a></h2>
-<p>If you prefer a faster, Cargo-like workflow with Lua configuration, create an <code>xmake.lua</code>:</p>
-<pre><code class="language-lua">set_project("hello_world")
-set_languages("cxx23")
-add_rules("mode.debug", "mode.release")
+<p>Every <code>push</code>, <code>top</code>, and <code>pop</code> on <code>std::stack</code> runs in \(O(1)\) time, so scanning a string of length \(n\) takes \(O(n)\) time. Notice we use <code>{{}}</code> inside the format string in <code>std::println</code> because literal curly braces must be doubled in format strings.</p>
+<h2 id="queues-first-in-first-out"><a class="header" href="#queues-first-in-first-out">Queues (First In, First Out)</a></h2>
+<p>Think of a line at a coffee shop: the first person to join the line is the first person served. That discipline is <strong>FIFO</strong> (<em>First In, First Out</em>).</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
 
-target("hello_world")
-	set_kind("binary")
-	add_files("src/*.cpp")
-	add_cxxflags("-Wall", "-Wextra", "-Wpedantic")
+int main() {
+	std::queue&lt;std::string&gt; jobs;
+	jobs.push("invoice.pdf");
+	jobs.push("report.pdf");
+	jobs.push("slides.pdf");
+
+	while (!jobs.empty()) {
+		std::println("Printing: {}", jobs.front());
+		jobs.pop();
+	}
+}
 </code></pre>
-<p>Build and run with:</p>
-<pre><code class="language-zsh">xmake
-xmake run
+<p><code>std::queue</code> uses <code>std::deque</code> under the hood by default, giving \(O(1)\) <code>push</code> at the back and \(O(1)\) <code>pop</code> from the front. You will see <code>std::queue</code> again in the graph traversal section later in this chapter and inside our thread pool in Chapter 21.</p>
+<h2 id="a-singly-linked-list-with-stdunique_ptr"><a class="header" href="#a-singly-linked-list-with-stdunique_ptr">A Singly Linked List with <code>std::unique_ptr</code></a></h2>
+<p>Unlike <code>std::vector</code>, a <strong>linked list</strong> stores each value inside its own small heap node holding a pointer to the next node. Inserting or removing at the front takes \(O(1)\) time without shifting other elements, at the cost of \(O(n)\) random lookup and poorer cache locality.</p>
+<p>In C++23, we own each node with <code>std::unique_ptr</code>—zero raw <code>new</code> and zero raw <code>delete</code>:</p>
+<pre><code class="language-cpp">#include &lt;cstddef&gt;
+#include &lt;memory&gt;
+#include &lt;optional&gt;
+#include &lt;print&gt;
+#include &lt;utility&gt;
+
+template &lt;typename T&gt;
+class LinkedList {
+	struct Node {
+		T value;
+		std::unique_ptr&lt;Node&gt; next;
+	};
+
+	std::unique_ptr&lt;Node&gt; head_;
+	std::size_t size_ = 0;
+
+public:
+	~LinkedList() {
+		while (head_) {
+			head_ = std::move(head_-&gt;next);
+		}
+	}
+
+	LinkedList() = default;
+	LinkedList(const LinkedList&amp;) = delete;
+	LinkedList&amp; operator=(const LinkedList&amp;) = delete;
+	LinkedList(LinkedList&amp;&amp;) noexcept = default;
+	LinkedList&amp; operator=(LinkedList&amp;&amp;) noexcept = default;
+
+	void push_front(T value) {
+		head_ = std::make_unique&lt;Node&gt;(Node{std::move(value), std::move(head_)});
+		++size_;
+	}
+
+	std::optional&lt;T&gt; pop_front() {
+		if (!head_) {
+			return std::nullopt;
+		}
+		T value = std::move(head_-&gt;value);
+		head_ = std::move(head_-&gt;next);
+		--size_;
+		return value;
+	}
+
+	std::size_t size() const noexcept {
+		return size_;
+	}
+
+	void print_all() const {
+		const Node* current = head_.get();
+		while (current != nullptr) {
+			std::print("{} -&gt; ", current-&gt;value);
+			current = current-&gt;next.get();
+		}
+		std::println("null");
+	}
+};
+
+int main() {
+	LinkedList&lt;int&gt; list;
+	list.push_front(30);
+	list.push_front(20);
+	list.push_front(10);
+	list.print_all();
+
+	if (auto first = list.pop_front()) {
+		std::println("Popped: {}, remaining size: {}", *first, list.size());
+	}
+	list.print_all();
+}
 </code></pre>
-<p>To build an optimized release binary:</p>
-<pre><code class="language-zsh">xmake f -m release
-xmake
-</code></pre>
-<h2 id="debug-vs-release-builds"><a class="header" href="#debug-vs-release-builds">Debug vs. Release Builds</a></h2>
-<p>By default, compilers generate unoptimized binaries (<code>-O0</code>) that compile quickly and preserve debugging symbols (<code>-g</code>). For benchmarking or production releases, enable optimizations (<code>-O2</code> or <code>-O3</code>), which allow the compiler to inline abstractions like ranges, lambdas, and <code>std::span</code> down to tight machine instructions.</p>
+<p>Look closely at three smart design details:</p>
+<ol>
+<li><strong>Iterative destructor</strong>: If we relied on the default destructor for a list with 1,000,000 nodes, destroying <code>head_</code> would recursively destroy <code>head_-&gt;next</code>, potentially overflowing the call stack. Moving <code>head_-&gt;next</code> into <code>head_</code> inside a <code>while</code> loop destroys nodes one by one in constant stack space!</li>
+<li><strong><code>std::optional&lt;T&gt; pop_front()</code></strong>: Returning <code>std::optional</code> makes popping from an empty list completely safe instead of undefined behavior.</li>
+<li><strong>Non-owning observer pointer</strong>: <code>print_all</code> walks the list with a <code>const Node*</code> obtained via <code>.get()</code>. Raw pointers are fine when they <em>do not own</em> memory and never outlive the owner.</li>
+</ol>
+<p>In day-to-day C++23, <code>std::vector</code> is usually faster even for small insertions, because CPUs prefetch contiguous memory so efficiently—but building a linked list once teaches you ownership and pointer movement like nothing else.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="ch01-02-hello-world.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="dsa-00-overview.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="ch02-00-guessing-game.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="dsa-02-searching-and-sorting.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -234,11 +332,11 @@ xmake
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="ch01-02-hello-world.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="dsa-00-overview.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="ch02-00-guessing-game.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="dsa-02-searching-and-sorting.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

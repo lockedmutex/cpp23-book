@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -202,7 +204,26 @@ int main() {
 <li><strong><code>import std;</code></strong>: Exports all C++ standard library declarations in <code>namespace std</code> (and global <code>operator new</code>/<code>delete</code>).</li>
 <li><strong><code>import std.compat;</code></strong>: Exports everything in <code>std</code> plus the C global-namespace names (like <code>::printf</code>, <code>::memcpy</code>) for codebases migrating from C headers.</li>
 </ul>
-<p>CMake 3.28+ supports modules natively via <code>FILE_SET CXX_MODULES</code>, and xmake supports them automatically when you add <code>.cppm</code> files to <code>add_files</code>.</p>
+<h2 id="building-modules-with-xmake"><a class="header" href="#building-modules-with-xmake">Building Modules with xmake</a></h2>
+<p>xmake supports C++20/23 modules natively—its default module extension is <code>.mpp</code>, and it also accepts <code>.cppm</code>, <code>.ixx</code>, and <code>.mxx</code>. Put your module interface in <code>src/math.cppm</code> and your entry point in <code>src/main.cpp</code>, then use this <code>xmake.lua</code>:</p>
+<pre><code class="language-lua">add_rules("mode.debug", "mode.release")
+set_languages("cxx23")
+set_warnings("all")
+
+target("modules_demo")
+    set_kind("binary")
+    add_files("src/*.cppm", "src/*.cpp")
+</code></pre>
+<p>xmake automatically scans module dependencies and builds the binary module interfaces in the right order before compiling <code>main.cpp</code>.</p>
+<p>If a target contains only <code>.cpp</code> files and wants to use <code>import std;</code> without defining its own module files, turn on the modules build policy explicitly:</p>
+<pre><code class="language-lua">target("import_std_demo")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    set_policy("build.c++.modules", true)
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Standard library module support depends on your compiler, standard library, and xmake version. Check the <a href="https://xmake.io/examples/cpp/cxx-modules.html">xmake C++ modules examples</a> and <a href="https://en.cppreference.com/w/cpp/compiler_support/23">cppreference compiler support</a> if <code>import std;</code> is not yet available on your toolchain.</p>
+</blockquote>
 
                     </main>
 

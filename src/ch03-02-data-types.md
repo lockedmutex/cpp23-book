@@ -4,7 +4,7 @@ C++ is statically typed: every expression has a known type at compile time.
 
 ## Integer Types
 
-Built-in types like `int` and `long` have platform-dependent widths (for example, `long` is 32 bits on 64-bit Windows but 64 bits on 64-bit Linux and macOS). When exact bit width matters, use `<cstdint>`:
+Built-in types like `int` and `long` only guarantee *minimum* bit widths, so their exact size varies by platform (for example, `long` is 32 bits on 64-bit Windows but 64 bits on 64-bit Linux and macOS). When exact bit width matters, use `<cstdint>`:
 
 | Signed | Unsigned | Bit Width |
 | :--- | :--- | :--- |
@@ -16,7 +16,7 @@ Built-in types like `int` and `long` have platform-dependent widths (for example
 
 ### C++23 `uz` and `z` Literal Suffixes
 
-A classic C++ annoyance was writing `for (auto i = 0; i < vec.size(); ++i)`, which compared a signed `int` against an unsigned `std::size_t`. C++23 adds `uz` (or `UZ`) for `std::size_t` and `z` (or `Z`) for the corresponding signed size type:
+A classic C++ annoyance was writing `for (auto i = 0; i < vec.size(); ++i)`, which compared a signed `int` against an unsigned `std::size_t`. C++23 adds `uz` (or `UZ`) for `std::size_t` and `z` (or `Z`) for the signed integer type corresponding to `std::size_t` (`std::make_signed_t<std::size_t>`):
 
 ```cpp
 #include <print>

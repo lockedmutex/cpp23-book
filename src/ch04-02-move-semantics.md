@@ -1,12 +1,11 @@
 # Move Semantics and Value Categories
 
-Deep copying a million-element `std::vector` is expensive when you no longer need the original. **Move semantics** let you transfer ownership of a resource in $O(1)$ time—just copying a pointer and a size—without duplicating heap memory.
+Deep copying a million-element `std::vector` is expensive when you no longer need the original. **Move semantics** let you transfer ownership of a resource in \\(O(1)\\) time—just copying a pointer and a size—without duplicating heap memory.
 
 ```cpp
 #include <print>
 #include <string>
 #include <utility>
-#include <vector>
 
 int main() {
 	std::string s1 = "A long string stored on the heap";
@@ -19,7 +18,7 @@ int main() {
 
 ## What `std::move` Actually Does
 
-`std::move(s1)` does **not** move any bytes by itself! It is a compile-time cast that converts an lvalue (`s1`, which has a name and address) into an rvalue reference (`std::string&&`), telling the compiler: *"I am done with `s1`'s current contents; you may steal its internal buffer to construct `s2`."*
+`std::move(s1)` does **not** move any bytes by itself! It is a compile-time cast that converts an lvalue (`s1`, which has a name and address) into an rvalue reference (`std::string&&`), telling the compiler: *"I am done with `s1`'s current contents; you may steal its internal buffer to construct `s2`."* Note that `std::move` is only a *request*: if you call it on a `const` object, the compiler cannot steal its buffer and quietly falls back to copying.
 
 After being moved from, a standard library object is left in a **valid but unspecified state**. You may safely destroy it or assign a new value to it (`s1 = "fresh";`), but you should not rely on its old contents.
 
@@ -31,7 +30,7 @@ Every expression in C++ has a type and a **value category**:
 - **prvalue** (*pure rvalue*): A temporary value with no persistent address (e.g., `42`, `std::string("hi")`, or the return value of `make_widget()`).
 - **xvalue** (*expiring value*): An object with identity whose resources can be reused (e.g., `std::move(x)`).
 
-When returning a local variable by value from a function, **do not** write `return std::move(local);`. Simply write `return local;`—the compiler applies **NRVO** (Named Return Value Optimization) to construct the object directly in the caller's stack frame with zero copies and zero moves.
+When returning a local variable by value from a function, **do not** write `return std::move(local);`. Simply write `return local;`—the compiler is allowed to apply **NRVO** (Named Return Value Optimization) to construct the object directly in the caller's stack frame, and even when it doesn't, C++ automatically treats the returned local as movable. For prvalues like `return std::string{"hi"};`, C++17+ guarantees copy elision completely.
 
 ## C++23 Decay Copy: `auto(x)` and `auto{x}`
 

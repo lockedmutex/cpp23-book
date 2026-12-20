@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,18 +177,19 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="foreword"><a class="header" href="#foreword">Foreword</a></h1>
-<p>C++ has existed for over four decades, and many tutorials still teach it as “C with classes” before bolting modern features on as an afterthought. That approach forces beginners to unlearn dangerous habits—manual memory management, unchecked raw arrays, and cryptic template errors—before they can write clean code.</p>
+<p>C++ has existed for over four decades, and many tutorials still teach it as “C with classes” before bolting modern features on at the end. That approach forces you to unlearn dangerous habits—manual memory management, unchecked raw arrays, and cryptic template errors—before you can write clean, readable code.</p>
 <p>C++23 is a milestone release that rounds out the major shifts introduced in C++11, C++17, and C++20:</p>
 <ol>
 <li><strong>Printing is finally ergonomic</strong>: <code>&lt;print&gt;</code> provides <code>std::print</code> and <code>std::println</code> with compile-time checked format strings.</li>
 <li><strong>Errors as values are standardized</strong>: <code>&lt;expected&gt;</code> gives you <code>std::expected&lt;T, E&gt;</code> alongside monadic <code>.and_then()</code>, <code>.transform()</code>, and <code>.or_else()</code> on both <code>std::expected</code> and <code>std::optional</code>.</li>
-<li><strong>Ranges are complete</strong>: <code>std::views::zip</code>, <code>enumerate</code>, <code>chunk</code>, <code>slide</code>, <code>stride</code>, <code>cartesian_product</code>, <code>join_with</code>, <code>std::ranges::fold_left</code>, and <code>std::ranges::to</code> turn lazy pipelines into everyday tools.</li>
-<li><strong>Deducing <code>this</code></strong> eliminates repetitive <code>const</code>/non-<code>const</code> and lvalue/rvalue member overloads and enables recursive lambdas and simpler CRTP.</li>
-<li><strong>Standard library modules</strong> (<code>import std;</code>) let compilers skip reparsing tens of thousands of lines of headers.</li>
+<li><strong>Ranges feel complete</strong>: <code>std::views::zip</code>, <code>enumerate</code>, <code>chunk</code>, <code>slide</code>, <code>stride</code>, <code>cartesian_product</code>, <code>join_with</code>, <code>std::ranges::fold_left</code>, and <code>std::ranges::to</code> turn lazy data pipelines into everyday tools.</li>
+<li><strong>Deducing <code>this</code></strong> removes repetitive <code>const</code>/non-<code>const</code> and lvalue/rvalue member overloads and enables recursive lambdas and simpler CRTP.</li>
+<li><strong>Standard library modules</strong> (<code>import std;</code>) let compilers stop reparsing tens of thousands of lines of headers over and over.</li>
 </ol>
 <h2 id="how-to-use-this-book"><a class="header" href="#how-to-use-this-book">How to Use This Book</a></h2>
-<p>This book assumes you have written code in at least one programming language before, though not necessarily C or C++. Read the chapters in order: concept chapters (such as Chapters 3, 4, 5, 6, 9, 10, 13, and 16) alternate with hands-on project chapters (Chapters 2, 12, and 20) where you apply what you just learned to build real programs.</p>
-<p>When you want exhaustive reference signatures, edge-case rules, or compiler support tables, consult <a href="https://en.cppreference.com/w/cpp/23">cppreference.com</a> alongside this book.</p>
+<p>This book assumes you have written code in at least one programming language before, though not necessarily C or C++. Read the chapters in order: concept chapters alternate with hands-on project chapters—the guessing game (Chapter 2), <code>minigrep</code> (Chapter 12), and the multithreaded thread pool (Chapter 21)—where you combine what you learned to build working programs.</p>
+<p>Early in Chapter 1, you will get comfortable with <strong>xmake</strong> and learn what actually happens when C++ turns your source files into a runnable program. Later, in Chapter 16, you will explore <strong>simple data structures and algorithms</strong>—Big-O intuition, stacks, queues, linked lists, searching, sorting, binary search trees, hash maps, and simple graph traversal—using safe, modern C++23.</p>
+<p>When you want exact signatures, edge-case rules, or compiler support tables, keep <a href="https://en.cppreference.com/cpp/23">cppreference.com</a> and the <a href="https://xmake.io/">xmake documentation</a> handy alongside this book.</p>
 
                     </main>
 

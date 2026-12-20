@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,7 +180,8 @@
 <p>When a function only needs to <em>borrow</em> data without taking ownership, C++ gives you references (<code>T&amp;</code>, <code>const T&amp;</code>) and non-owning views (<code>std::string_view</code>, <code>std::span</code>).</p>
 <h2 id="references"><a class="header" href="#references">References</a></h2>
 <p>A reference is an alias to an existing object. Unlike a raw pointer, a reference cannot be null and cannot be rebound to a different object after initialization:</p>
-<pre><code class="language-cpp">#include &lt;print&gt;
+<pre><code class="language-cpp">#include &lt;cstddef&gt;
+#include &lt;print&gt;
 #include &lt;string&gt;
 
 std::size_t calculate_length(const std::string&amp; s) {

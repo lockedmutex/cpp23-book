@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,6 +180,7 @@
 <p>To close out the book, let’s build a small, educational C++23 <strong>thread pool</strong>. A thread pool keeps worker threads ready to run jobs. This example brings together <code>std::jthread</code>, <code>std::stop_token</code>, <code>std::condition_variable_any</code>, <code>std::mutex</code>, <code>std::move_only_function</code>, and <code>std::latch</code>.</p>
 <p>It supports move-only jobs and waits for worker threads to finish during destruction. For simplicity, callers must stop submitting jobs before destruction begins, and jobs must handle their own exceptions.</p>
 <pre><code class="language-cpp">#include &lt;condition_variable&gt;
+#include &lt;cstddef&gt;
 #include &lt;functional&gt;
 #include &lt;latch&gt;
 #include &lt;mutex&gt;

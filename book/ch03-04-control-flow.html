@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -236,9 +238,9 @@ int main() {
 	std::println("ct={} rt={}", ct, rt);
 }
 </code></pre>
-<p>Notice that <code>if consteval</code> takes <strong>no parentheses</strong> around a condition and always uses braces <code>{}</code>. Inside the <code>if consteval</code> branch, you are guaranteed to be in a constant evaluation context, so calling a <code>consteval</code> function is valid.</p>
+<p>Notice that <code>if consteval</code> takes <strong>no parentheses</strong> around a condition and always uses braces <code>{}</code>. Inside the <code>if consteval</code> branch, you are guaranteed to be in a <em>manifestly constant-evaluated</em> context, so calling a <code>consteval</code> function is valid. You can also write <code>if !consteval { ... }</code> when you only need a runtime-only branch.</p>
 <h2 id="assumeexpr-c23"><a class="header" href="#assumeexpr-c23"><code>[[assume(expr)]]</code> (C++23)</a></h2>
-<p>C++23 standardizes <code>[[assume(expr)]]</code> as an optimization hint telling the compiler an invariant holds without evaluating <code>expr</code> at runtime:</p>
+<p>C++23 standardizes <code>[[assume(expr)]]</code> as an optimization hint telling the compiler an invariant holds. The expression <code>expr</code> is <strong>not evaluated at runtime</strong> (so never put side effects like <code>i++</code> inside it):</p>
 <pre><code class="language-cpp">int divide_by_four(int x) {
 	[[assume(x &gt;= 0)]];
 	return x / 4;

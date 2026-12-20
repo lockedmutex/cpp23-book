@@ -25,7 +25,7 @@ int main() {
 }
 ```
 
-Defaulting `operator<=>` automatically synthesizes all six relational and equality operators using lexicographical member-by-member comparison.
+Defaulting `operator<=>` automatically synthesizes `operator==` as well, giving you all six relational and equality comparisons (`==`, `!=`, `<`, `<=`, `>`, `>=`) using lexicographical member-by-member comparison. (If you write a *custom* `operator<=>` body instead of `= default`, you must also define `operator==` explicitly.)
 
 ## Multidimensional Subscript `operator[]` (C++23)
 
@@ -33,6 +33,7 @@ Before C++23, `operator[]` could only take a single argument, forcing matrix lib
 
 ```cpp
 #include <array>
+#include <cstddef>
 #include <print>
 
 struct Matrix2x2 {

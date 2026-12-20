@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,16 +178,17 @@
                     <main>
                         <h1 id="the-c23-programming-language"><a class="header" href="#the-c23-programming-language">The C++23 Programming Language</a></h1>
 <p><em>A progressive, practical guide to ISO/IEC 14882:2023 (C++23).</em></p>
-<p>Welcome to <strong>The C++23 Programming Language</strong>. This book teaches modern C++23 from the ground up using the same progressive, example-first approach popularized by <em>The Rust Programming Language</em>.</p>
-<p>Instead of starting with C-era pointer arithmetic, raw <code>new</code>/<code>delete</code>, and <code>printf</code>, you will learn C++23 as a cohesive, expressive systems language built around:</p>
+<p>Welcome to <strong>The C++23 Programming Language</strong>. This book teaches modern C++23 from the ground up using the friendly, example-first approach popularized by <em>The Rust Programming Language</em>.</p>
+<p>Instead of starting with C-era pointer arithmetic, raw <code>new</code>/<code>delete</code>, and <code>printf</code>, you will learn C++23 as a clean, expressive systems language built around:</p>
 <ul>
-<li><strong>Value semantics and RAII</strong> for deterministic resource management without garbage collection</li>
+<li><strong>Value semantics and RAII</strong> for predictable resource cleanup without a garbage collector</li>
 <li><strong>Zero-overhead abstractions</strong> such as <code>std::span</code>, <code>std::string_view</code>, <code>std::ranges</code>, and <code>std::mdspan</code></li>
 <li><strong>Explicit error handling</strong> with <code>std::expected</code> and monadic <code>std::optional</code></li>
 <li><strong>Compile-time verification</strong> via concepts, <code>constexpr</code>, <code>consteval</code>, and <code>static_assert</code></li>
-<li><strong>Clean output and modularity</strong> with <code>std::println</code> and C++23 standard library modules (<code>import std;</code>)</li>
+<li><strong>Clear output and modularity</strong> with <code>std::println</code> and C++23 standard library modules (<code>import std;</code>)</li>
+<li><strong>Practical fundamentals</strong>, including how C++ compilation works with <strong>xmake</strong> and a gentle introduction to <strong>data structures and algorithms</strong></li>
 </ul>
-<p>Every code listing is kept free of inline comments so you can read the code as it appears in real projects; the explanation immediately below each listing walks through every line and explains <em>why</em> it works the way it does.</p>
+<p>Every project in this book uses <strong><a href="https://xmake.io/">xmake</a></strong> as its single build system, so you can create, build, run, debug, and sanitize your programs with short, consistent commands. Code listings are kept free of inline comments so you can read them as they appear in real projects; the explanation right below each listing walks through the important lines and explains <em>why</em> they work.</p>
 
                     </main>
 

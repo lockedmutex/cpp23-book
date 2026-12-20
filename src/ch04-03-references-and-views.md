@@ -7,6 +7,7 @@ When a function only needs to *borrow* data without taking ownership, C++ gives 
 A reference is an alias to an existing object. Unlike a raw pointer, a reference cannot be null and cannot be rebound to a different object after initialization:
 
 ```cpp
+#include <cstddef>
 #include <print>
 #include <string>
 

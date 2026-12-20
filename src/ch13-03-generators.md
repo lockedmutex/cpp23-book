@@ -13,7 +13,6 @@ std::generator<int> fibonacci() {
 	int b = 1;
 	while (true) {
 		co_yield a;
-		// Stop before adding two values would overflow int.
 		if (a > std::numeric_limits<int>::max() - b) {
 			co_return;
 		}

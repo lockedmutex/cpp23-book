@@ -4,6 +4,29 @@ Let's jump right into C++23 by building a classic hands-on project: a number gue
 
 Along the way, you will meet several foundational C++23 tools: `std::println`, `<random>`, `std::string`, `std::from_chars`, `std::expected`, and the three-way comparison operator `<=>`.
 
+## Setting Up the Project with xmake
+
+Start by creating a new xmake project:
+
+```sh
+xmake create -l c++ guessing_game
+cd guessing_game
+```
+
+Update `xmake.lua` so the project uses C++23 and enables warnings:
+
+```lua
+add_rules("mode.debug", "mode.release")
+set_languages("cxx23")
+set_warnings("all")
+
+target("guessing_game")
+    set_kind("binary")
+    add_files("src/*.cpp")
+```
+
+Run `xmake run` after each step below to see your progress!
+
 ## Step 1: Processing a Guess
 
 Start with a program that prompts the user, reads a line of text, and echoes it back:
@@ -60,7 +83,7 @@ Notice three important modern C++ idioms in `parse_int`:
 
 1. The parameter is `std::string_view` instead of `const std::string&`. A `string_view` is a lightweight, non-owning pair of `(pointer, length)` that avoids copying memory.
 2. `auto [ptr, ec] = std::from_chars(...)` uses **structured bindings** to unpack the result struct returned by `std::from_chars`. `from_chars` is locale-independent, non-allocating, and fast.
-3. Checking `ptr != end` ensures input like `"42abc"` is rejected instead of silently parsing as `42`. When parsing fails, we return `std::unexpected(...)`, which constructs the error state of `std::expected`.
+3. Checking `ptr != end` ensures input like `"42abc"` is rejected instead of silently parsing as `42`. Also note that `std::from_chars` does not skip leading whitespace, so `" 42"` is rejected as invalid. When parsing fails, we return `std::unexpected(...)`, which constructs the error state of `std::expected`.
 
 ## Step 3: Generating a Random Secret Number
 

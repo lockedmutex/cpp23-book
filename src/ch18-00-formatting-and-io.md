@@ -19,7 +19,11 @@ struct Point {
 template <>
 struct std::formatter<Point> {
 	constexpr auto parse(std::format_parse_context& ctx) {
-		return ctx.begin();
+		auto it = ctx.begin();
+		if (it != ctx.end() && *it != '}') {
+			throw std::format_error("invalid format specifier for Point");
+		}
+		return it;
 	}
 
 	auto format(const Point& p, std::format_context& ctx) const {

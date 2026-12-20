@@ -5,7 +5,7 @@
 ```cpp
 #include <expected>
 #include <print>
-#include <string>
+#include <utility>
 
 enum class MathError {
 	DivisionByZero,
@@ -34,7 +34,7 @@ int main() {
 	if (result) {
 		std::println("Result: {}", *result);
 	} else {
-		std::println("Error code: {}", static_cast<int>(result.error()));
+		std::println("Error code: {}", std::to_underlying(result.error()));
 	}
 }
 ```

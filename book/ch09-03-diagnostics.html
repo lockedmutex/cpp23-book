@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -208,7 +210,12 @@ int main() {
 	report_issue();
 }
 </code></pre>
-<p>On GCC/libstdc++, link with <code>-lstdc++exp</code> (or <code>-lstdc++_libbacktrace</code> on GCC 13) to enable symbol resolution in <code>&lt;stacktrace&gt;</code>.</p>
+<p>On GCC/libstdc++, link <code>stdc++exp</code> in your <code>xmake.lua</code> to enable symbol resolution in <code>&lt;stacktrace&gt;</code>:</p>
+<pre><code class="language-lua">target("stacktrace_demo")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    add_syslinks("stdc++exp")
+</code></pre>
 
                     </main>
 

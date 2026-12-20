@@ -6,6 +6,7 @@ It supports move-only jobs and waits for worker threads to finish during destruc
 
 ```cpp
 #include <condition_variable>
+#include <cstddef>
 #include <functional>
 #include <latch>
 #include <mutex>

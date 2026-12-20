@@ -8,7 +8,6 @@ C++23 relaxes several remaining limits on `constexpr` functions and adds `conste
 - **Non-literal variables and `static constexpr` variables** are now permitted inside `constexpr` functions (as long as non-literal paths aren't executed during constant evaluation).
 
 ```cpp
-#include <array>
 #include <memory>
 #include <print>
 

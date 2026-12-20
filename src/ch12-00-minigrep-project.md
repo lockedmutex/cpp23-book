@@ -4,9 +4,11 @@ Just as Chapter 12 of *The Rust Programming Language* ties together I/O, error h
 
 ## Step 1: Parsing Arguments into a `Config` Struct
 
-Rather than indexing raw `char* argv[]` directly throughout `main`, wrap `(argc, argv)` in a `std::span` and return `std::expected<Config, std::string>`:
+Start by creating the project with `xmake create -l c++ minigrep`, setting `set_languages("cxx23")` and `set_warnings("all")` in `xmake.lua`. Rather than indexing raw `char* argv[]` directly throughout `main`, wrap `(argc, argv)` in a `std::span` and return `std::expected<Config, std::string>`:
 
 ```cpp
+#include <cstddef>
+#include <cstdio>
 #include <cstdlib>
 #include <expected>
 #include <fstream>
@@ -69,7 +71,7 @@ std::vector<std::string_view> search_lines(std::string_view query,
 	std::string lowered_query = ignore_case ? to_lower_ascii(query) : std::string{};
 
 	std::size_t start = 0;
-	while (start <= contents.size()) {
+	while (start < contents.size()) {
 		std::size_t end = contents.find('\n', start);
 		std::string_view line = (end == std::string_view::npos)
 			? contents.substr(start)
@@ -120,3 +122,12 @@ int main(int argc, char* argv[]) {
 ```
 
 Notice `std::println(stderr, ...)`—`<print>` supports writing directly to any `FILE*` stream (such as `stderr`) so error messages never pollute piped standard output.
+
+Run it with xmake by passing the query and file path after the target name:
+
+```sh
+xmake run minigrep to poem.txt
+IGNORE_CASE=1 xmake run minigrep to poem.txt
+```
+
+Note that `Config::parse` checks whether `IGNORE_CASE` is *set* (`std::getenv("IGNORE_CASE") != nullptr`), so even `IGNORE_CASE=0` enables case-insensitive matching. In a larger CLI tool, you would inspect the variable's value or add a `--ignore-case` flag.

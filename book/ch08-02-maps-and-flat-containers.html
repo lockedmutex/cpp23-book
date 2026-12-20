@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,9 +184,9 @@
 <tr><th style="text-align: left">Container</th><th style="text-align: left">Backing Structure</th><th style="text-align: left">Lookup</th><th style="text-align: left">Cache Locality</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>std::map</code> / <code>std::set</code></td><td style="text-align: left">Red-black tree (node-based)</td><td style="text-align: left">$O(\log n)$</td><td style="text-align: left">Low (pointer chasing)</td></tr>
-<tr><td style="text-align: left"><code>std::unordered_map</code> / <code>set</code></td><td style="text-align: left">Hash table (chained buckets)</td><td style="text-align: left">$O(1)$ avg</td><td style="text-align: left">Moderate</td></tr>
-<tr><td style="text-align: left"><code>std::flat_map</code> / <code>std::flat_set</code> (C++23)</td><td style="text-align: left">Sorted contiguous vectors</td><td style="text-align: left">$O(\log n)$</td><td style="text-align: left"><strong>Very High</strong></td></tr>
+<tr><td style="text-align: left"><code>std::map</code> / <code>std::set</code></td><td style="text-align: left">Red-black tree (node-based)</td><td style="text-align: left">\(O(\log n)\)</td><td style="text-align: left">Low (pointer chasing)</td></tr>
+<tr><td style="text-align: left"><code>std::unordered_map</code> / <code>set</code></td><td style="text-align: left">Hash table (chained buckets)</td><td style="text-align: left">\(O(1)\) avg</td><td style="text-align: left">Moderate</td></tr>
+<tr><td style="text-align: left"><code>std::flat_map</code> / <code>std::flat_set</code> (C++23)</td><td style="text-align: left">Sorted contiguous vectors</td><td style="text-align: left">\(O(\log n)\)</td><td style="text-align: left"><strong>Very High</strong></td></tr>
 </tbody>
 </table>
 </div>
@@ -207,7 +209,7 @@ int main() {
 	}
 }
 </code></pre>
-<p>Use <code>std::flat_map</code> when lookups and iteration dominate and insertions are infrequent (inserting into the middle shifts contiguous elements, taking $O(n)$). Use <code>std::unordered_map</code> when you need frequent random insertions into very large maps.</p>
+<p>Use <code>std::flat_map</code> when lookups and iteration dominate and insertions are infrequent (inserting into the middle shifts contiguous elements, taking \(O(n)\)). Use <code>std::unordered_map</code> when you need frequent random insertions into very large maps.</p>
 
                     </main>
 

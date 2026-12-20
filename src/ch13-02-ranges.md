@@ -6,7 +6,7 @@ C++20 introduced `<ranges>` with pipe syntax (`|`) and lazy views (`filter`, `tr
 - **`std::views::enumerate`**: Pair each element with its 0-based index.
 - **`std::views::chunk(n)`** and **`chunk_by(pred)`**: Split a range into non-overlapping chunks.
 - **`std::views::slide(n)`** and **`adjacent<N>`** (`pairwise`): Sliding windows over elements.
-- **`std::views::stride(n)`**: Step through every $n$-th element.
+- **`std::views::stride(n)`**: Step through every \\(n\\)-th element.
 - **`std::views::cartesian_product`**: All combinations across multiple ranges.
 - **`std::views::join_with(delim)`**: Flatten nested ranges with a delimiter.
 - **`std::views::repeat(val)`**: Infinite (or bounded) repetition of a value.
@@ -15,6 +15,7 @@ C++20 introduced `<ranges>` with pipe syntax (`|`) and lazy views (`filter`, `tr
 
 ```cpp
 #include <algorithm>
+#include <functional>
 #include <print>
 #include <ranges>
 #include <string>

@@ -68,10 +68,10 @@ int main() {
 
 ## Brace Initialization and Narrowing Protection
 
-Use braces (`int x{5};`) when you want the compiler to reject narrowing conversions. The equals form (`int x = 5;`) is called *copy initialization* and does not give the same protection:
+Use braces (`int x{5};`) when you want the compiler to reject **narrowing conversions**—conversions that could lose data or precision. The equals form (`int x = 5;`) is called *copy initialization* and allows silent truncation (though strict flags like `-Wconversion` warn about it):
 
 ```cpp
 int ok = 3.9;
 ```
 
-The line above silently truncates `3.9` to `3`, whereas `int bad{3.9};` is a **compile-time error**.
+The line above silently truncates `3.9` to `3`, whereas `int bad{3.9};` is a **compile-time error** on every standard-conforming C++23 compiler.

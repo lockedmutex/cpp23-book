@@ -1,0 +1,56 @@
+# Deploy mdBook to GitHub Pages
+# Based on the official mdBook GitHub Actions deployment guide:
+# https://github.com/rust-lang/mdBook/wiki/Automated-Deployment:-GitHub-Actions
+name: Deploy mdBook to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      MDBOOK_VERSION: "0.5.4"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install mdBook
+        run: |
+          mkdir -p "${RUNNER_TEMP}/mdbook"
+          curl -fsSL "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz --directory="${RUNNER_TEMP}/mdbook"
+          echo "${RUNNER_TEMP}/mdbook" >> "${GITHUB_PATH}"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build with mdBook
+        run: mdbook build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./book
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -36,4 +36,29 @@ C++23 standardizes two standard library modules:
 - **`import std;`**: Exports all C++ standard library declarations in `namespace std` (and global `operator new`/`delete`).
 - **`import std.compat;`**: Exports everything in `std` plus the C global-namespace names (like `::printf`, `::memcpy`) for codebases migrating from C headers.
 
-CMake 3.28+ supports modules natively via `FILE_SET CXX_MODULES`, and xmake supports them automatically when you add `.cppm` files to `add_files`.
+## Building Modules with xmake
+
+xmake supports C++20/23 modules natively—its default module extension is `.mpp`, and it also accepts `.cppm`, `.ixx`, and `.mxx`. Put your module interface in `src/math.cppm` and your entry point in `src/main.cpp`, then use this `xmake.lua`:
+
+```lua
+add_rules("mode.debug", "mode.release")
+set_languages("cxx23")
+set_warnings("all")
+
+target("modules_demo")
+    set_kind("binary")
+    add_files("src/*.cppm", "src/*.cpp")
+```
+
+xmake automatically scans module dependencies and builds the binary module interfaces in the right order before compiling `main.cpp`.
+
+If a target contains only `.cpp` files and wants to use `import std;` without defining its own module files, turn on the modules build policy explicitly:
+
+```lua
+target("import_std_demo")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    set_policy("build.c++.modules", true)
+```
+
+> **Note:** Standard library module support depends on your compiler, standard library, and xmake version. Check the [xmake C++ modules examples](https://xmake.io/examples/cpp/cxx-modules.html) and [cppreference compiler support](https://en.cppreference.com/w/cpp/compiler_support/23) if `import std;` is not yet available on your toolchain.

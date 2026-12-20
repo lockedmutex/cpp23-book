@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -215,25 +217,27 @@ void push_back(T&amp;&amp; value);
 <p>Some pages also discuss <strong>iterator invalidation</strong>. An iterator points to a position in a container. An operation such as growing a vector may make previously saved iterators, pointers, and references unusable. Read that section before keeping an iterator across changes to a container.</p>
 <p>For <code>vector::push_back</code>, the complexity is <strong>amortized constant time</strong>. This means adding one element is usually fast. Sometimes the vector has to allocate a larger block of memory and move its existing elements. Across many insertions, the average cost per insertion stays small. The notation <code>O(1)</code> is shorthand for a cost that does not grow with the number of elements, under the stated assumptions.</p>
 <p>Try this complete example:</p>
-<pre><code class="language-cpp">#include &lt;iostream&gt;
+<pre><code class="language-cpp">#include &lt;print&gt;
 #include &lt;vector&gt;
 
 int main() {
-    std::vector&lt;int&gt; numbers{10, 20};
-    numbers.push_back(30);
-    std::cout &lt;&lt; numbers.size() &lt;&lt; '\n'; // Prints 3
+	std::vector&lt;int&gt; numbers{10, 20};
+	numbers.push_back(30);
+	std::println("{}", numbers.size());
 }
 </code></pre>
+<p>This prints <code>3</code>.</p>
 <h2 id="5-practice-with-a-c23-function"><a class="header" href="#5-practice-with-a-c23-function">5. Practice with a C++23 function</a></h2>
 <p>Open <a href="https://en.cppreference.com/w/cpp/string/basic_string_view/contains"><code>std::basic_string_view::contains</code></a>. You can call it on a <code>std::string_view</code> to check whether some text appears inside it. The function was added in <strong>C++23</strong>. Look for the header <code>&lt;string_view&gt;</code>, its overloads, its parameter descriptions, and its <code>bool</code> return value (<code>true</code> or <code>false</code>).</p>
-<pre><code class="language-cpp">#include &lt;iostream&gt;
+<pre><code class="language-cpp">#include &lt;print&gt;
 #include &lt;string_view&gt;
 
 int main() {
-    std::string_view text = "Learning C++23";
-    std::cout &lt;&lt; std::boolalpha &lt;&lt; text.contains("C++") &lt;&lt; '\n'; // true
+	std::string_view text = "Learning C++23";
+	std::println("{}", text.contains("C++"));
 }
 </code></pre>
+<p>This prints <code>true</code>.</p>
 <p><code>std::string_view</code> reads text owned elsewhere. It does not own or keep the characters alive. A view into a temporary or destroyed string can become invalid, so also read the main <a href="https://en.cppreference.com/w/cpp/string/basic_string_view"><code>std::basic_string_view</code> page</a> when using one.</p>
 <h2 id="6-understand-common-symbols-and-labels"><a class="header" href="#6-understand-common-symbols-and-labels">6. Understand common symbols and labels</a></h2>
 <div class="table-wrapper">

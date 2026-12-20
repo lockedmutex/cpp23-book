@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,7 +178,8 @@
                     <main>
                         <h1 id="multidimensional-views-with-stdmdspan"><a class="header" href="#multidimensional-views-with-stdmdspan">Multidimensional Views with <code>std::mdspan</code></a></h1>
 <p>Before C++23, working with a 2D image or matrix stored in a flat <code>std::vector</code> often required index math such as <code>buf[row * cols + col]</code>. C++23 introduces <strong><code>std::mdspan</code></strong> (<code>&lt;mdspan&gt;</code>), a lightweight view that lets you access existing data using multiple indices. Different layout mappings can describe contiguous or strided storage.</p>
-<pre><code class="language-cpp">#include &lt;mdspan&gt;
+<pre><code class="language-cpp">#include &lt;cstddef&gt;
+#include &lt;mdspan&gt;
 #include &lt;print&gt;
 #include &lt;vector&gt;
 

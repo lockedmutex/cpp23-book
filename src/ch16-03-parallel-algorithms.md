@@ -22,4 +22,13 @@ int main() {
 }
 ```
 
-Use `std::reduce` instead of `std::accumulate` when parallelizing reductions, because `std::reduce` is allowed to reorder associative operations across threads. (On Linux/GCC, link with `-ltbb` when using parallel policies.)
+Use `std::reduce` instead of `std::accumulate` when parallelizing reductions, because `std::reduce` is allowed to reorder associative operations across threads. On Linux/GCC, parallel policies require Intel TBB—declare it in `xmake.lua` with `add_syslinks("tbb")` (if installed on your system) or via xmake's package manager:
+
+```lua
+add_requires("tbb")
+
+target("parallel_sum")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    add_packages("tbb")
+```

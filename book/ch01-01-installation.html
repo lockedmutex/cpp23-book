@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,35 +177,50 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="installation-and-toolchains"><a class="header" href="#installation-and-toolchains">Installation and Toolchains</a></h1>
-<p>To compile C++23 code, you need a recent compiler and its matching standard library implementation:</p>
+<p>To build and run C++23 programs, you need two tools:</p>
+<ol>
+<li>A <strong>C++23 compiler</strong> (and its matching standard library)</li>
+<li><strong>xmake</strong>, a fast, cross-platform C++ build tool and package manager</li>
+</ol>
+<p>If you have ever used Rust’s <code>cargo</code>, xmake fills that same role for C++: it generates projects, invokes your compiler and linker in parallel, manages debug and release modes, handles sanitizers, and installs third-party packages.</p>
+<h2 id="choosing-a-c23-compiler"><a class="header" href="#choosing-a-c23-compiler">Choosing a C++23 Compiler</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">Compiler</th><th style="text-align: left">Recommended Version</th><th style="text-align: left">Standard Library</th><th style="text-align: left">Flag</th></tr>
+<tr><th style="text-align: left">Compiler</th><th style="text-align: left">Recommended Version</th><th style="text-align: left">Standard Library</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">GCC (<code>g++</code>)</td><td style="text-align: left">GCC 14+ (GCC 15/16 ideal)</td><td style="text-align: left"><code>libstdc++</code></td><td style="text-align: left"><code>-std=c++23</code></td></tr>
-<tr><td style="text-align: left">Clang (<code>clang++</code>)</td><td style="text-align: left">Clang 18+</td><td style="text-align: left"><code>libc++</code> or <code>libstdc++</code></td><td style="text-align: left"><code>-std=c++23</code></td></tr>
-<tr><td style="text-align: left">MSVC (<code>cl.exe</code>)</td><td style="text-align: left">Visual Studio 2022 17.10+</td><td style="text-align: left">Microsoft STL</td><td style="text-align: left"><code>/std:c++latest</code> or <code>/std:c++23preview</code></td></tr>
+<tr><td style="text-align: left">GCC (<code>g++</code>)</td><td style="text-align: left">GCC 14+ (GCC 15/16 ideal)</td><td style="text-align: left"><code>libstdc++</code></td></tr>
+<tr><td style="text-align: left">Clang (<code>clang++</code>)</td><td style="text-align: left">Clang 18+</td><td style="text-align: left"><code>libc++</code> or <code>libstdc++</code></td></tr>
+<tr><td style="text-align: left">MSVC (<code>cl.exe</code>)</td><td style="text-align: left">Visual Studio 2022 (recent 17.x)</td><td style="text-align: left">Microsoft STL</td></tr>
 </tbody>
 </table>
 </div>
-<h2 id="checking-your-compiler"><a class="header" href="#checking-your-compiler">Checking Your Compiler</a></h2>
-<p>Open your terminal and check the installed version:</p>
-<pre><code class="language-zsh">g++ --version
+<p>Because compiler support and standard-library support evolve at slightly different speeds, check the <a href="https://en.cppreference.com/w/cpp/compiler_support/23">C++23 compiler support table on cppreference</a> if a specific header such as <code>&lt;print&gt;</code>, <code>&lt;flat_map&gt;</code>, <code>&lt;mdspan&gt;</code>, or <code>&lt;generator&gt;</code> is missing on your machine.</p>
+<h3 id="checking-your-compiler"><a class="header" href="#checking-your-compiler">Checking Your Compiler</a></h3>
+<p>Open a terminal and check what is installed:</p>
+<pre><code class="language-sh">g++ --version
 clang++ --version
 </code></pre>
-<p>You should see a version number such as <code>g++ 14.2.0</code> or <code>clang version 19.1.0</code>. If your system compiler is older than GCC 14 or Clang 18, some C++23 library headers like <code>&lt;print&gt;</code>, <code>&lt;expected&gt;</code>, <code>&lt;mdspan&gt;</code>, or <code>&lt;generator&gt;</code> may be missing or incomplete.</p>
-<h2 id="recommended-warning-flags"><a class="header" href="#recommended-warning-flags">Recommended Warning Flags</a></h2>
-<p>The C++ compiler is your first line of defense against subtle bugs. Throughout this book, compile with strict warnings enabled:</p>
-<pre><code class="language-zsh">g++ -std=c++23 -Wall -Wextra -Wpedantic -Wconversion main.cpp -o main
-</code></pre>
+<p>On Windows, you can install Visual Studio 2022 (with the “Desktop development with C++” workload) or MSYS2/MinGW-w64. You only need <em>one</em> of these compilers—xmake detects it automatically.</p>
+<h2 id="installing-xmake"><a class="header" href="#installing-xmake">Installing xmake</a></h2>
+<p>Follow the instructions for your operating system (from <a href="https://xmake.io/guide/quick-start.html">xmake.io</a>):</p>
 <ul>
-<li><code>-std=c++23</code> selects the ISO C++23 language and library standard.</li>
-<li><code>-Wall -Wextra</code> enables the core set of warnings for suspicious constructs.</li>
-<li><code>-Wpedantic</code> rejects non-standard compiler extensions so your code stays portable.</li>
-<li><code>-Wconversion</code> catches implicit narrowing conversions (such as assigning a <code>double</code> to an <code>int</code>).</li>
+<li><strong>Fedora</strong>: <code>sudo dnf install xmake</code></li>
+<li><strong>Ubuntu / Debian</strong>: <code>sudo apt install xmake</code> (or use the <code>ppa:xmake-io/xmake</code> PPA for a newer version)</li>
+<li><strong>Arch Linux</strong>: <code>sudo pacman -S xmake</code></li>
+<li><strong>macOS (Homebrew)</strong>: <code>brew install xmake</code></li>
+<li><strong>Windows (Scoop or Winget)</strong>: <code>scoop install xmake</code> or <code>winget install xmake</code></li>
+<li><strong>Shell installer (Linux / macOS)</strong>: <code>curl -fsSL https://xmake.io/shget.text | bash</code></li>
 </ul>
+<blockquote>
+<p><strong>Tip:</strong> Avoid running xmake as <code>root</code> unless you really have to. Installing and building as your regular user keeps file permissions safe and avoids warnings.</p>
+</blockquote>
+<h3 id="verifying-xmake"><a class="header" href="#verifying-xmake">Verifying xmake</a></h3>
+<p>Check that xmake is available in your terminal:</p>
+<pre><code class="language-sh">xmake --version
+</code></pre>
+<p>You should see a version line such as <code>xmake v2.9.8</code> or <code>xmake v3.x.x</code>. Once both your compiler and xmake respond with version numbers, you are ready to write your first C++23 program!</p>
 
                     </main>
 

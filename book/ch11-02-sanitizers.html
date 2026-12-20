@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,17 +177,32 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="sanitizers-and-undefined-behavior-detection"><a class="header" href="#sanitizers-and-undefined-behavior-detection">Sanitizers and Undefined Behavior Detection</a></h1>
-<p>Because C++ does not have a runtime borrow checker, <strong>compiler sanitizers</strong> are an essential part of every test run. Both GCC and Clang include them out of the box:</p>
+<p>Because C++ does not have a runtime borrow checker, <strong>compiler sanitizers</strong> are an essential part of every test run. Both GCC and Clang include them out of the box, and <strong>xmake</strong> gives you built-in modes for every one of them:</p>
 <ul>
-<li><strong>AddressSanitizer (<code>-fsanitize=address</code>)</strong>: Detects out-of-bounds array accesses, use-after-free, use-after-return, and memory leaks.</li>
-<li><strong>UndefinedBehaviorSanitizer (<code>-fsanitize=undefined</code>)</strong>: Detects signed integer overflow, null pointer dereferences, misaligned accesses, and invalid shifts.</li>
-<li><strong>ThreadSanitizer (<code>-fsanitize=thread</code>)</strong>: Detects data races across threads (cannot be combined with ASan in the same binary).</li>
+<li><strong>AddressSanitizer (<code>mode.asan</code>)</strong>: Detects out-of-bounds array accesses, use-after-free, use-after-return, and memory leaks.</li>
+<li><strong>UndefinedBehaviorSanitizer (<code>mode.ubsan</code>)</strong>: Detects signed integer overflow, null pointer dereferences, misaligned accesses, and invalid shifts.</li>
+<li><strong>LeakSanitizer (<code>mode.lsan</code>)</strong>: Focuses specifically on finding heap memory leaks.</li>
+<li><strong>ThreadSanitizer (<code>mode.tsan</code>)</strong>: Detects data races across threads (cannot be combined with ASan in the same binary).</li>
 </ul>
-<p>Run your test suite with ASan and UBSan enabled during development:</p>
-<pre><code class="language-zsh">g++ -std=c++23 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer tests.cpp -o tests
-./tests
+<p>Add the sanitizer rules to your <code>xmake.lua</code>:</p>
+<pre><code class="language-lua">set_languages("cxx23")
+set_warnings("all")
+add_rules("mode.debug", "mode.release", "mode.asan", "mode.ubsan", "mode.tsan")
+
+target("tests")
+    set_kind("binary")
+    add_files("src/*.cpp")
 </code></pre>
-<p>Make running sanitized builds a routine step in your workflow—they catch lifetime and memory errors immediately with exact stack traces.</p>
+<p>Then switch modes and run your program or tests with xmake:</p>
+<pre><code class="language-sh">xmake f -m asan
+xmake
+xmake run tests
+</code></pre>
+<p>To check for undefined behavior or data races, switch to <code>ubsan</code> or <code>tsan</code>:</p>
+<pre><code class="language-sh">xmake f -m ubsan
+xmake run tests
+</code></pre>
+<p>Make running sanitized builds a routine step in your workflow—they catch lifetime, memory, and concurrency errors immediately with exact stack traces.</p>
 
                     </main>
 

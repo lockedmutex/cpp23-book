@@ -17,7 +17,7 @@ static_assert(factorial(0) == 1);
 static_assert(factorial(5) == 120);
 ```
 
-C++23 also fixes a classic template annoyance: `static_assert(false, "Unsupported type");` inside an `if constexpr` `else` branch now only triggers if that branch is actually instantiated!
+C++23 also fixes a classic template annoyance: `static_assert(false, "Unsupported type");` inside an uninstantiated template branch (such as an `if constexpr` `else` branch) now only triggers if that branch is actually instantiated! This change was also adopted as a Defect Report for earlier C++ standards.
 
 ## Structuring Runtime Unit Tests
 

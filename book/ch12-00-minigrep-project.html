@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -177,8 +179,10 @@
                         <h1 id="an-io-project-building-a-command-line-program-minigrep"><a class="header" href="#an-io-project-building-a-command-line-program-minigrep">An I/O Project: Building a Command-Line Program (<code>minigrep</code>)</a></h1>
 <p>Just as Chapter 12 of <em>The Rust Programming Language</em> ties together I/O, error handling, and modularity by building <code>minigrep</code>, let’s build a clean C++23 version of <code>minigrep</code>. It takes a search query and a file path on the command line, reads the file, and prints every line containing the query—with optional case-insensitive matching via an environment flag (<code>IGNORE_CASE</code>).</p>
 <h2 id="step-1-parsing-arguments-into-a-config-struct"><a class="header" href="#step-1-parsing-arguments-into-a-config-struct">Step 1: Parsing Arguments into a <code>Config</code> Struct</a></h2>
-<p>Rather than indexing raw <code>char* argv[]</code> directly throughout <code>main</code>, wrap <code>(argc, argv)</code> in a <code>std::span</code> and return <code>std::expected&lt;Config, std::string&gt;</code>:</p>
-<pre><code class="language-cpp">#include &lt;cstdlib&gt;
+<p>Start by creating the project with <code>xmake create -l c++ minigrep</code>, setting <code>set_languages("cxx23")</code> and <code>set_warnings("all")</code> in <code>xmake.lua</code>. Rather than indexing raw <code>char* argv[]</code> directly throughout <code>main</code>, wrap <code>(argc, argv)</code> in a <code>std::span</code> and return <code>std::expected&lt;Config, std::string&gt;</code>:</p>
+<pre><code class="language-cpp">#include &lt;cstddef&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
 #include &lt;expected&gt;
 #include &lt;fstream&gt;
 #include &lt;print&gt;
@@ -235,7 +239,7 @@ std::vector&lt;std::string_view&gt; search_lines(std::string_view query,
 	std::string lowered_query = ignore_case ? to_lower_ascii(query) : std::string{};
 
 	std::size_t start = 0;
-	while (start &lt;= contents.size()) {
+	while (start &lt; contents.size()) {
 		std::size_t end = contents.find('\n', start);
 		std::string_view line = (end == std::string_view::npos)
 			? contents.substr(start)
@@ -282,6 +286,11 @@ std::vector&lt;std::string_view&gt; search_lines(std::string_view query,
 }
 </code></pre>
 <p>Notice <code>std::println(stderr, ...)</code>—<code>&lt;print&gt;</code> supports writing directly to any <code>FILE*</code> stream (such as <code>stderr</code>) so error messages never pollute piped standard output.</p>
+<p>Run it with xmake by passing the query and file path after the target name:</p>
+<pre><code class="language-sh">xmake run minigrep to poem.txt
+IGNORE_CASE=1 xmake run minigrep to poem.txt
+</code></pre>
+<p>Note that <code>Config::parse</code> checks whether <code>IGNORE_CASE</code> is <em>set</em> (<code>std::getenv("IGNORE_CASE") != nullptr</code>), so even <code>IGNORE_CASE=0</code> enables case-insensitive matching. In a larger CLI tool, you would inspect the variable’s value or add a <code>--ignore-case</code> flag.</p>
 
                     </main>
 

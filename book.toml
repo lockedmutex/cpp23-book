@@ -1,6 +1,6 @@
 [book]
 title = "The C++23 Programming Language"
-authors = ["C++23 Book Contributors"]
+authors = ["Suyog Tandel"]
 description = "A progressive, practical guide to modern ISO C++23 modeled on The Rust Programming Language."
 language = "en"
 src = "src"
@@ -14,6 +14,7 @@ default-theme = "rust"
 preferred-dark-theme = "coal"
 git-repository-icon = "fa-code"
 no-section-label = false
+mathjax-support = true
 
 [output.html.fold]
 enable = true

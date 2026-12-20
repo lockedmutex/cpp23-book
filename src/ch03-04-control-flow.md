@@ -76,11 +76,11 @@ int main() {
 }
 ```
 
-Notice that `if consteval` takes **no parentheses** around a condition and always uses braces `{}`. Inside the `if consteval` branch, you are guaranteed to be in a constant evaluation context, so calling a `consteval` function is valid.
+Notice that `if consteval` takes **no parentheses** around a condition and always uses braces `{}`. Inside the `if consteval` branch, you are guaranteed to be in a *manifestly constant-evaluated* context, so calling a `consteval` function is valid. You can also write `if !consteval { ... }` when you only need a runtime-only branch.
 
 ## `[[assume(expr)]]` (C++23)
 
-C++23 standardizes `[[assume(expr)]]` as an optimization hint telling the compiler an invariant holds without evaluating `expr` at runtime:
+C++23 standardizes `[[assume(expr)]]` as an optimization hint telling the compiler an invariant holds. The expression `expr` is **not evaluated at runtime** (so never put side effects like `i++` inside it):
 
 ```cpp
 int divide_by_four(int x) {

@@ -29,16 +29,18 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+            window.path_to_searchindex_js = "searchindex-1123f942.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0ec71405.js"></script>
+        <script src="toc-f92f89d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -230,10 +232,10 @@ int main() {
 </code></pre>
 <p><code>auto</code> strips top-level <code>const</code> and references, so write <code>const auto&amp;</code> whenever you want a non-copying read-only reference to an existing object.</p>
 <h2 id="brace-initialization-and-narrowing-protection"><a class="header" href="#brace-initialization-and-narrowing-protection">Brace Initialization and Narrowing Protection</a></h2>
-<p>Use braces (<code>int x{5};</code>) when you want the compiler to reject narrowing conversions. The equals form (<code>int x = 5;</code>) is called <em>copy initialization</em> and does not give the same protection:</p>
+<p>Use braces (<code>int x{5};</code>) when you want the compiler to reject <strong>narrowing conversions</strong>—conversions that could lose data or precision. The equals form (<code>int x = 5;</code>) is called <em>copy initialization</em> and allows silent truncation (though strict flags like <code>-Wconversion</code> warn about it):</p>
 <pre><code class="language-cpp">int ok = 3.9;
 </code></pre>
-<p>The line above silently truncates <code>3.9</code> to <code>3</code>, whereas <code>int bad{3.9};</code> is a <strong>compile-time error</strong>.</p>
+<p>The line above silently truncates <code>3.9</code> to <code>3</code>, whereas <code>int bad{3.9};</code> is a <strong>compile-time error</strong> on every standard-conforming C++23 compiler.</p>
 
                     </main>
 
