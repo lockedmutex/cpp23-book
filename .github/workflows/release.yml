@@ -42,6 +42,31 @@ jobs:
           echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
           echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
 
+      - name: Install Inter and JetBrains Mono fonts
+        if: steps.version.outputs.should_release == 'true'
+        run: |
+          FONT_DIR="${HOME}/.local/share/fonts"
+          mkdir -p "${FONT_DIR}/inter" "${FONT_DIR}/jetbrains-mono" "${RUNNER_TEMP}/fonts/inter" "${RUNNER_TEMP}/fonts/jbmono"
+
+          curl -fsSL "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip" \
+            -o "${RUNNER_TEMP}/fonts/inter.zip"
+          unzip -q -o "${RUNNER_TEMP}/fonts/inter.zip" -d "${RUNNER_TEMP}/fonts/inter"
+          find "${RUNNER_TEMP}/fonts/inter" -type f -name "Inter-*.ttf" ! -iname "*Variable*" -exec cp {} "${FONT_DIR}/inter/" \;
+
+          curl -fsSL "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip" \
+            -o "${RUNNER_TEMP}/fonts/jbmono.zip"
+          unzip -q -o "${RUNNER_TEMP}/fonts/jbmono.zip" -d "${RUNNER_TEMP}/fonts/jbmono"
+          find "${RUNNER_TEMP}/fonts/jbmono" -type f -path "*/ttf/*.ttf" -exec cp {} "${FONT_DIR}/jetbrains-mono/" \;
+
+          fc-cache -f
+          fc-list | grep -iE "Inter|JetBrains Mono" | head -n 20
+
+      - name: Install Pygments for EPUB syntax highlighting
+        if: steps.version.outputs.should_release == 'true'
+        run: |
+          python3 -m venv "${RUNNER_TEMP}/venv"
+          "${RUNNER_TEMP}/venv/bin/pip" install --quiet pygments
+
       - name: Install mdBook, mdbook-typst-pdf, and mdbook-epub
         if: steps.version.outputs.should_release == 'true'
         run: |
@@ -85,6 +110,7 @@ jobs:
           VERSION="${{ steps.version.outputs.version }}"
           cp "${PDF_FILE}" "release-assets/cpp23-book-v${VERSION}.pdf"
           cp "${EPUB_FILE}" "release-assets/cpp23-book-v${VERSION}.epub"
+          "${RUNNER_TEMP}/venv/bin/python" scripts/highlight_epub.py "release-assets/cpp23-book-v${VERSION}.epub"
           ls -lh release-assets/
 
       - name: Create GitHub Release

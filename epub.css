@@ -1,0 +1,89 @@
+pre {
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+code {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+:not(pre) > code {
+  background-color: #eff2f5;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+th, td {
+  border: 1px solid #d0d7de;
+  padding: 0.45em 0.65em;
+  text-align: left;
+}
+
+th {
+  background-color: #eef2f6;
+  font-weight: 600;
+}
+
+blockquote {
+  border-left: 3px solid #1e3a5f;
+  background-color: #f1f5f9;
+  margin: 1em 0;
+  padding: 0.6em 1em;
+}
+
+.hll { background-color: #ffffcc; }
+.c, .ch, .cm, .cpf, .c1, .cs { color: #6a737d; font-style: italic; }
+.k, .kc, .kd, .kn, .kp, .kr { color: #cf222e; font-weight: 600; }
+.kt { color: #953800; }
+.cp { color: #8250df; font-weight: 600; }
+.o, .ow { color: #0550ae; }
+.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: #0a3069; }
+.m, .mb, .mf, .mh, .mi, .mo, .il { color: #0550ae; }
+.n, .na, .nb, .nc, .no, .nd, .ni, .ne, .nf, .nl, .nn, .nt, .nv { color: inherit; }
+.nc, .nn { color: #953800; }
+.nf, .fm { color: #8250df; }
+.nb, .bp { color: #0550ae; }
+.err { color: #cf222e; }
+
+@media (prefers-color-scheme: dark) {
+  pre {
+    background-color: #161b22;
+    border-color: #30363d;
+    color: #e6edf3;
+  }
+  :not(pre) > code {
+    background-color: #21262d;
+    color: #e6edf3;
+  }
+  th, td {
+    border-color: #30363d;
+  }
+  th {
+    background-color: #21262d;
+  }
+  blockquote {
+    background-color: #161b22;
+    border-left-color: #58a6ff;
+  }
+  .c, .ch, .cm, .cpf, .c1, .cs { color: #8b949e; }
+  .k, .kc, .kd, .kn, .kp, .kr { color: #ff7b72; }
+  .kt, .nc, .nn { color: #ffa657; }
+  .cp, .nf, .fm { color: #d2a8ff; }
+  .o, .ow, .m, .mb, .mf, .mh, .mi, .mo, .il, .nb, .bp { color: #79c0ff; }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: #a5d6ff; }
+  .err { color: #ff7b72; }
+}

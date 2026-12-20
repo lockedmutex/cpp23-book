@@ -29,6 +29,10 @@ use-boolean-and = true
 optional = true
 pdf = true
 enable-math = true
+custom-template = "template.typ"
+section-number = true
 
 [output.epub]
 optional = true
+epub-version = 3
+additional-css = ["epub.css"]
