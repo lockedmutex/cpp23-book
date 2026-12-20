@@ -1,0 +1,2473 @@
+<!DOCTYPE HTML>
+<html lang="en" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>The C++23 Programming Language</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="A progressive, practical guide to modern ISO C++23 modeled on The Rust Programming Language.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "rust";
+            const default_dark_theme = "coal";
+            window.path_to_searchindex_js = "searchindex-3cc43529.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0ec71405.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The C++23 Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="the-c23-programming-language"><a class="header" href="#the-c23-programming-language">The C++23 Programming Language</a></h1>
+<p><em>A progressive, practical guide to ISO/IEC 14882:2023 (C++23).</em></p>
+<p>Welcome to <strong>The C++23 Programming Language</strong>. This book teaches modern C++23 from the ground up using the same progressive, example-first approach popularized by <em>The Rust Programming Language</em>.</p>
+<p>Instead of starting with C-era pointer arithmetic, raw <code>new</code>/<code>delete</code>, and <code>printf</code>, you will learn C++23 as a cohesive, expressive systems language built around:</p>
+<ul>
+<li><strong>Value semantics and RAII</strong> for deterministic resource management without garbage collection</li>
+<li><strong>Zero-overhead abstractions</strong> such as <code>std::span</code>, <code>std::string_view</code>, <code>std::ranges</code>, and <code>std::mdspan</code></li>
+<li><strong>Explicit error handling</strong> with <code>std::expected</code> and monadic <code>std::optional</code></li>
+<li><strong>Compile-time verification</strong> via concepts, <code>constexpr</code>, <code>consteval</code>, and <code>static_assert</code></li>
+<li><strong>Clean output and modularity</strong> with <code>std::println</code> and C++23 standard library modules (<code>import std;</code>)</li>
+</ul>
+<p>Every code listing is kept free of inline comments so you can read the code as it appears in real projects; the explanation immediately below each listing walks through every line and explains <em>why</em> it works the way it does.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="foreword"><a class="header" href="#foreword">Foreword</a></h1>
+<p>C++ has existed for over four decades, and many tutorials still teach it as “C with classes” before bolting modern features on as an afterthought. That approach forces beginners to unlearn dangerous habits—manual memory management, unchecked raw arrays, and cryptic template errors—before they can write clean code.</p>
+<p>C++23 is a milestone release that rounds out the major shifts introduced in C++11, C++17, and C++20:</p>
+<ol>
+<li><strong>Printing is finally ergonomic</strong>: <code>&lt;print&gt;</code> provides <code>std::print</code> and <code>std::println</code> with compile-time checked format strings.</li>
+<li><strong>Errors as values are standardized</strong>: <code>&lt;expected&gt;</code> gives you <code>std::expected&lt;T, E&gt;</code> alongside monadic <code>.and_then()</code>, <code>.transform()</code>, and <code>.or_else()</code> on both <code>std::expected</code> and <code>std::optional</code>.</li>
+<li><strong>Ranges are complete</strong>: <code>std::views::zip</code>, <code>enumerate</code>, <code>chunk</code>, <code>slide</code>, <code>stride</code>, <code>cartesian_product</code>, <code>join_with</code>, <code>std::ranges::fold_left</code>, and <code>std::ranges::to</code> turn lazy pipelines into everyday tools.</li>
+<li><strong>Deducing <code>this</code></strong> eliminates repetitive <code>const</code>/non-<code>const</code> and lvalue/rvalue member overloads and enables recursive lambdas and simpler CRTP.</li>
+<li><strong>Standard library modules</strong> (<code>import std;</code>) let compilers skip reparsing tens of thousands of lines of headers.</li>
+</ol>
+<h2 id="how-to-use-this-book"><a class="header" href="#how-to-use-this-book">How to Use This Book</a></h2>
+<p>This book assumes you have written code in at least one programming language before, though not necessarily C or C++. Read the chapters in order: concept chapters (such as Chapters 3, 4, 5, 6, 9, 10, 13, and 16) alternate with hands-on project chapters (Chapters 2, 12, and 20) where you apply what you just learned to build real programs.</p>
+<p>When you want exhaustive reference signatures, edge-case rules, or compiler support tables, consult <a href="https://en.cppreference.com/w/cpp/23">cppreference.com</a> alongside this book.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h1>
+<p>Let’s start your C++23 journey. In this chapter, we will cover:</p>
+<ul>
+<li>Installing a C++23-capable compiler and verifying your toolchain</li>
+<li>Writing and compiling your first C++23 program with <code>std::println</code></li>
+<li>Setting up repeatable builds with CMake and xmake</li>
+</ul>
+<p>Modern C++ is compiled ahead of time to native machine code. Unlike interpreted languages, there is no single runtime or vendor—several independent compilers implement the ISO C++23 standard, and your code is portable across all of them as long as you stick to standard C++23.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="installation-and-toolchains"><a class="header" href="#installation-and-toolchains">Installation and Toolchains</a></h1>
+<p>To compile C++23 code, you need a recent compiler and its matching standard library implementation:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Compiler</th><th style="text-align: left">Recommended Version</th><th style="text-align: left">Standard Library</th><th style="text-align: left">Flag</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">GCC (<code>g++</code>)</td><td style="text-align: left">GCC 14+ (GCC 15/16 ideal)</td><td style="text-align: left"><code>libstdc++</code></td><td style="text-align: left"><code>-std=c++23</code></td></tr>
+<tr><td style="text-align: left">Clang (<code>clang++</code>)</td><td style="text-align: left">Clang 18+</td><td style="text-align: left"><code>libc++</code> or <code>libstdc++</code></td><td style="text-align: left"><code>-std=c++23</code></td></tr>
+<tr><td style="text-align: left">MSVC (<code>cl.exe</code>)</td><td style="text-align: left">Visual Studio 2022 17.10+</td><td style="text-align: left">Microsoft STL</td><td style="text-align: left"><code>/std:c++latest</code> or <code>/std:c++23preview</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="checking-your-compiler"><a class="header" href="#checking-your-compiler">Checking Your Compiler</a></h2>
+<p>Open your terminal and check the installed version:</p>
+<pre><code class="language-zsh">g++ --version
+clang++ --version
+</code></pre>
+<p>You should see a version number such as <code>g++ 14.2.0</code> or <code>clang version 19.1.0</code>. If your system compiler is older than GCC 14 or Clang 18, some C++23 library headers like <code>&lt;print&gt;</code>, <code>&lt;expected&gt;</code>, <code>&lt;mdspan&gt;</code>, or <code>&lt;generator&gt;</code> may be missing or incomplete.</p>
+<h2 id="recommended-warning-flags"><a class="header" href="#recommended-warning-flags">Recommended Warning Flags</a></h2>
+<p>The C++ compiler is your first line of defense against subtle bugs. Throughout this book, compile with strict warnings enabled:</p>
+<pre><code class="language-zsh">g++ -std=c++23 -Wall -Wextra -Wpedantic -Wconversion main.cpp -o main
+</code></pre>
+<ul>
+<li><code>-std=c++23</code> selects the ISO C++23 language and library standard.</li>
+<li><code>-Wall -Wextra</code> enables the core set of warnings for suspicious constructs.</li>
+<li><code>-Wpedantic</code> rejects non-standard compiler extensions so your code stays portable.</li>
+<li><code>-Wconversion</code> catches implicit narrowing conversions (such as assigning a <code>double</code> to an <code>int</code>).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="hello-world"><a class="header" href="#hello-world">Hello, World!</a></h1>
+<p>Let’s write your first C++23 program. Create a directory for your project and a file named <code>main.cpp</code>:</p>
+<pre><code class="language-zsh">mkdir -p hello_world
+cd hello_world
+</code></pre>
+<p>Put the following code into <code>main.cpp</code>:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+int main() {
+	std::println("Hello, world!");
+}
+</code></pre>
+<p>Compile and run it:</p>
+<pre><code class="language-zsh">g++ -std=c++23 -Wall -Wextra main.cpp -o hello_world
+./hello_world
+</code></pre>
+<p>You should see <code>Hello, world!</code> printed to your terminal.</p>
+<h2 id="anatomy-of-a-c23-program"><a class="header" href="#anatomy-of-a-c23-program">Anatomy of a C++23 Program</a></h2>
+<p>Let’s break down every piece of this small program:</p>
+<ol>
+<li><code>#include &lt;print&gt;</code> brings in the C++23 formatted output header. Prior to C++23, C++ programmers used <code>#include &lt;iostream&gt;</code> with <code>std::cout &lt;&lt; "Hello, world!\n";</code> or C’s <code>printf</code>. The <code>&lt;print&gt;</code> header combines the type safety of C++ with the speed and clarity of format strings.</li>
+<li><code>int main()</code> is the entry point of every standalone C++ program. The operating system calls <code>main</code> when the executable starts. Returning <code>0</code> signals success to the OS; in C++, if control reaches the closing brace <code>}</code> of <code>main</code> without an explicit <code>return</code>, the compiler implicitly returns <code>0</code>.</li>
+<li><code>std::println("Hello, world!");</code> writes the formatted string followed by a newline to standard output. Notice the <code>std::</code> prefix: everything in the C++ Standard Library lives inside the <code>std</code> namespace to avoid name collisions with your own functions.</li>
+</ol>
+<h2 id="formatting-values-with-stdprintln"><a class="header" href="#formatting-values-with-stdprintln">Formatting Values with <code>std::println</code></a></h2>
+<p><code>std::println</code> uses curly braces <code>{}</code> as placeholders, checked at <strong>compile time</strong>:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+int main() {
+	int year = 2023;
+	std::println("Welcome to C++{}!", year);
+	std::println("Pi to 3 decimals: {:.3f}", 3.14159265);
+}
+</code></pre>
+<p>If you accidentally pass the wrong number of arguments or an invalid format specifier like <code>{:d}</code> for a floating-point number, the compiler rejects the program immediately instead of crashing at runtime.</p>
+<h2 id="using-import-std-c23-standard-library-module"><a class="header" href="#using-import-std-c23-standard-library-module">Using <code>import std;</code> (C++23 Standard Library Module)</a></h2>
+<p>C++23 also introduces the standard library module <code>std</code>. On toolchains configured for C++23 modules, the same program becomes:</p>
+<pre><code class="language-cpp">import std;
+
+int main() {
+	std::println("Hello from import std!");
+}
+</code></pre>
+<p><code>import std;</code> makes the entire standard library available without textual header inclusion, which dramatically speeds up compilation on large projects. Because module build configuration varies across build systems today, this book shows explicit <code>#include &lt;...&gt;</code> headers in examples so you can compile every listing with a single command, while Chapter 7 explains how to set up and use modules in full.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="building-projects-with-cmake-and-xmake"><a class="header" href="#building-projects-with-cmake-and-xmake">Building Projects with CMake and xmake</a></h1>
+<p>Compiling a single <code>.cpp</code> file by hand works for tiny experiments, but real projects have multiple source files, third-party dependencies, and debug vs. release builds. Unlike Rust (which ships with <code>cargo</code>), C++ uses external build systems. Two widely used modern choices are <strong>CMake</strong> and <strong>xmake</strong>.</p>
+<h2 id="minimal-cmake-setup"><a class="header" href="#minimal-cmake-setup">Minimal CMake Setup</a></h2>
+<p>Create a <code>CMakeLists.txt</code> next to <code>main.cpp</code>:</p>
+<pre><code class="language-cmake">cmake_minimum_required(VERSION 3.28)
+project(hello_world LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(hello_world main.cpp)
+target_compile_options(hello_world PRIVATE -Wall -Wextra -Wpedantic)
+</code></pre>
+<p>Configure and build from your terminal:</p>
+<pre><code class="language-zsh">cmake -B build
+cmake --build build
+./build/hello_world
+</code></pre>
+<p>Setting <code>CMAKE_CXX_STANDARD_REQUIRED ON</code> ensures CMake fails loudly if the compiler does not support C++23 instead of silently falling back to an older standard. Setting <code>CMAKE_CXX_EXTENSIONS OFF</code> passes <code>-std=c++23</code> rather than <code>-std=gnu++23</code>.</p>
+<h2 id="minimal-xmake-setup"><a class="header" href="#minimal-xmake-setup">Minimal xmake Setup</a></h2>
+<p>If you prefer a faster, Cargo-like workflow with Lua configuration, create an <code>xmake.lua</code>:</p>
+<pre><code class="language-lua">set_project("hello_world")
+set_languages("cxx23")
+add_rules("mode.debug", "mode.release")
+
+target("hello_world")
+	set_kind("binary")
+	add_files("src/*.cpp")
+	add_cxxflags("-Wall", "-Wextra", "-Wpedantic")
+</code></pre>
+<p>Build and run with:</p>
+<pre><code class="language-zsh">xmake
+xmake run
+</code></pre>
+<p>To build an optimized release binary:</p>
+<pre><code class="language-zsh">xmake f -m release
+xmake
+</code></pre>
+<h2 id="debug-vs-release-builds"><a class="header" href="#debug-vs-release-builds">Debug vs. Release Builds</a></h2>
+<p>By default, compilers generate unoptimized binaries (<code>-O0</code>) that compile quickly and preserve debugging symbols (<code>-g</code>). For benchmarking or production releases, enable optimizations (<code>-O2</code> or <code>-O3</code>), which allow the compiler to inline abstractions like ranges, lambdas, and <code>std::span</code> down to tight machine instructions.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="programming-a-guessing-game"><a class="header" href="#programming-a-guessing-game">Programming a Guessing Game</a></h1>
+<p>Let’s jump right into C++23 by building a classic hands-on project: a number guessing game. The program will generate a random secret integer between 1 and 100, prompt you to enter a guess, tell you whether your guess is too low or too high, and celebrate when you guess correctly.</p>
+<p>Along the way, you will meet several foundational C++23 tools: <code>std::println</code>, <code>&lt;random&gt;</code>, <code>std::string</code>, <code>std::from_chars</code>, <code>std::expected</code>, and the three-way comparison operator <code>&lt;=&gt;</code>.</p>
+<h2 id="step-1-processing-a-guess"><a class="header" href="#step-1-processing-a-guess">Step 1: Processing a Guess</a></h2>
+<p>Start with a program that prompts the user, reads a line of text, and echoes it back:</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+int main() {
+	std::println("Guess the number!");
+	std::print("Please input your guess: ");
+
+	std::string guess;
+	if (!std::getline(std::cin, guess)) {
+		std::println("Failed to read line.");
+		return 1;
+	}
+
+	std::println("You guessed: {}", guess);
+}
+</code></pre>
+<p>Let’s walk through what happens here:</p>
+<ul>
+<li><code>std::print</code> works just like <code>std::println</code>, except it does not append a trailing newline, keeping the cursor on the same line as the prompt.</li>
+<li><code>std::string guess;</code> declares a mutable, heap-backed UTF-8/byte string initialized to empty. When <code>main</code> ends, <code>guess</code> automatically frees its memory—you never call <code>free</code> or <code>delete</code>.</li>
+<li><code>std::getline(std::cin, guess)</code> reads a full line from standard input into <code>guess</code>. Evaluating the stream in an <code>if</code> condition checks whether reading succeeded (returning <code>false</code> on EOF or I/O failure).</li>
+</ul>
+<h2 id="step-2-parsing-safely-with-stdexpected-and-stdfrom_chars"><a class="header" href="#step-2-parsing-safely-with-stdexpected-and-stdfrom_chars">Step 2: Parsing Safely with <code>std::expected</code> and <code>std::from_chars</code></a></h2>
+<p>Next, we need to convert the user’s text into an <code>int</code>. Rather than throwing exceptions on invalid input, let’s write a small helper returning <code>std::expected&lt;int, std::string&gt;</code>—C++23’s vocabulary type for “either a valid value or an error”:</p>
+<pre><code class="language-cpp">#include &lt;charconv&gt;
+#include &lt;expected&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+
+std::expected&lt;int, std::string&gt; parse_int(std::string_view text) {
+	int value = 0;
+	const char* begin = text.data();
+	const char* end = text.data() + text.size();
+	auto [ptr, ec] = std::from_chars(begin, end, value);
+
+	if (ec != std::errc{} || ptr != end) {
+		return std::unexpected("Please type a valid whole number.");
+	}
+	return value;
+}
+</code></pre>
+<p>Notice three important modern C++ idioms in <code>parse_int</code>:</p>
+<ol>
+<li>The parameter is <code>std::string_view</code> instead of <code>const std::string&amp;</code>. A <code>string_view</code> is a lightweight, non-owning pair of <code>(pointer, length)</code> that avoids copying memory.</li>
+<li><code>auto [ptr, ec] = std::from_chars(...)</code> uses <strong>structured bindings</strong> to unpack the result struct returned by <code>std::from_chars</code>. <code>from_chars</code> is locale-independent, non-allocating, and fast.</li>
+<li>Checking <code>ptr != end</code> ensures input like <code>"42abc"</code> is rejected instead of silently parsing as <code>42</code>. When parsing fails, we return <code>std::unexpected(...)</code>, which constructs the error state of <code>std::expected</code>.</li>
+</ol>
+<h2 id="step-3-generating-a-random-secret-number"><a class="header" href="#step-3-generating-a-random-secret-number">Step 3: Generating a Random Secret Number</a></h2>
+<p>C++ separates random number <strong>engines</strong> (which produce raw pseudo-random bits) from <strong>distributions</strong> (which shape those bits into a uniform range):</p>
+<pre><code class="language-cpp">#include &lt;random&gt;
+
+int generate_secret() {
+	std::random_device rd;
+	std::mt19937 engine(rd());
+	std::uniform_int_distribution&lt;int&gt; dist(1, 100);
+	return dist(engine);
+}
+</code></pre>
+<ul>
+<li><code>std::random_device</code> queries the OS for a non-deterministic seed.</li>
+<li><code>std::mt19937</code> is the Mersenne Twister engine seeded with <code>rd()</code>.</li>
+<li><code>std::uniform_int_distribution&lt;int&gt;(1, 100)</code> maps engine output uniformly onto the closed interval <code>[1, 100]</code>.</li>
+</ul>
+<h2 id="step-4-comparing-and-looping-until-you-win"><a class="header" href="#step-4-comparing-and-looping-until-you-win">Step 4: Comparing and Looping Until You Win</a></h2>
+<p>Now let’s combine everything into the complete game, using the C++20/23 three-way comparison operator <code>&lt;=&gt;</code> (the “spaceship” operator) to compare <code>guess</code> and <code>secret</code>:</p>
+<pre><code class="language-cpp">#include &lt;charconv&gt;
+#include &lt;compare&gt;
+#include &lt;expected&gt;
+#include &lt;iostream&gt;
+#include &lt;print&gt;
+#include &lt;random&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+
+std::expected&lt;int, std::string&gt; parse_int(std::string_view text) {
+	int value = 0;
+	const char* begin = text.data();
+	const char* end = text.data() + text.size();
+	auto [ptr, ec] = std::from_chars(begin, end, value);
+
+	if (ec != std::errc{} || ptr != end) {
+		return std::unexpected("Please type a valid whole number.");
+	}
+	return value;
+}
+
+int main() {
+	std::println("Guess the number!");
+
+	std::random_device rd;
+	std::mt19937 engine(rd());
+	std::uniform_int_distribution&lt;int&gt; dist(1, 100);
+	const int secret_number = dist(engine);
+
+	while (true) {
+		std::print("Please input your guess: ");
+
+		std::string line;
+		if (!std::getline(std::cin, line)) {
+			std::println("\nGoodbye!");
+			break;
+		}
+
+		auto parsed = parse_int(line);
+		if (!parsed) {
+			std::println("{}", parsed.error());
+			continue;
+		}
+
+		const int guess = *parsed;
+		const auto ordering = guess &lt;=&gt; secret_number;
+
+		if (ordering == std::strong_ordering::less) {
+			std::println("Too small!");
+		} else if (ordering == std::strong_ordering::greater) {
+			std::println("Too big!");
+		} else {
+			std::println("You win!");
+			break;
+		}
+	}
+}
+</code></pre>
+<p>Let’s examine the final loop:</p>
+<ul>
+<li><code>if (!parsed)</code> checks whether <code>parse_int</code> returned an error. If so, <code>parsed.error()</code> retrieves the error message and <code>continue</code> jumps straight to the next iteration.</li>
+<li><code>*parsed</code> extracts the valid <code>int</code> once we know <code>parsed</code> holds a value.</li>
+<li><code>guess &lt;=&gt; secret_number</code> produces a <code>std::strong_ordering</code> value (<code>less</code>, <code>greater</code>, or <code>equal</code>), making the three-way branch crystal clear.</li>
+<li>When <code>ordering</code> is <code>equal</code>, we print <code>"You win!"</code> and <code>break</code> out of the <code>while (true)</code> loop.</li>
+</ul>
+<p>You have just written a complete, safe, idiomatic C++23 program with zero manual memory management and zero undefined behavior. In the next chapter, we will systematically explore C++23’s core building blocks.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="common-programming-concepts"><a class="header" href="#common-programming-concepts">Common Programming Concepts</a></h1>
+<p>This chapter covers concepts that appear in almost every programming language and explains how C++23 expresses them:</p>
+<ul>
+<li>Variables, <code>const</code>, <code>constexpr</code>, <code>constinit</code>, and <code>auto</code> type deduction</li>
+<li>Scalar and compound data types, fixed-width types, and C++23 literal suffixes</li>
+<li>Functions, parameter passing, and trailing return types</li>
+<li>Control flow, init-statements, <code>if constexpr</code>, and <code>if consteval</code></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="variables-constants-and-constexpr"><a class="header" href="#variables-constants-and-constexpr">Variables, Constants, and <code>constexpr</code></a></h1>
+<p>Unlike Rust, C++ variables are <strong>mutable by default</strong>. To make a variable immutable, mark it <code>const</code>. Treating <code>const</code> as your default habit—and omitting it only when a value genuinely needs to change—prevents accidental mutations and makes code far easier to reason about.</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+int main() {
+	int x = 5;
+	std::println("The value of x is: {}", x);
+	x = 6;
+	std::println("The value of x is: {}", x);
+
+	const int max_points = 100'000;
+	std::println("Max points: {}", max_points);
+}
+</code></pre>
+<p>Notice the single quote <code>'</code> in <code>100'000</code>: C++ allows digit separators in numeric literals to improve readability. Attempting to assign <code>max_points = 200;</code> fails at compile time because <code>max_points</code> is <code>const</code>.</p>
+<h2 id="const-vs-constexpr-vs-constinit"><a class="header" href="#const-vs-constexpr-vs-constinit"><code>const</code> vs. <code>constexpr</code> vs. <code>constinit</code></a></h2>
+<p>C++ distinguishes between “cannot be modified after initialization” (<code>const</code>) and “known at compile time” (<code>constexpr</code>):</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+constexpr int square(int n) {
+	return n * n;
+}
+
+constinit int global_counter = square(4);
+
+int main() {
+	constexpr int area = square(10);
+	int runtime_input = 7;
+	const int runtime_square = square(runtime_input);
+
+	std::println("Compile-time area: {}", area);
+	std::println("Runtime square: {}", runtime_square);
+	std::println("Global counter: {}", global_counter);
+}
+</code></pre>
+<ul>
+<li><code>constexpr</code> on a variable guarantees the value is computed at compile time (and implies <code>const</code>).</li>
+<li><code>constexpr</code> on a function means it <em>can</em> run at compile time when given compile-time arguments, or at runtime otherwise.</li>
+<li><code>constinit</code> (used on static or thread-local variables) requires static initialization. This helps avoid problems caused by the order in which global variables are initialized, but does not solve every initialization-order problem. Unlike <code>const</code>, it still allows the variable to change later.</li>
+</ul>
+<h2 id="type-deduction-with-auto"><a class="header" href="#type-deduction-with-auto">Type Deduction with <code>auto</code></a></h2>
+<p>When the type is obvious from the initializer, <code>auto</code> lets the compiler deduce it:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+
+int main() {
+	auto count = 42;
+	auto ratio = 3.14;
+	auto greeting = std::string{"hello"};
+	const auto&amp; ref = greeting;
+
+	std::println("{} {} {}", count, ratio, ref);
+}
+</code></pre>
+<p><code>auto</code> strips top-level <code>const</code> and references, so write <code>const auto&amp;</code> whenever you want a non-copying read-only reference to an existing object.</p>
+<h2 id="brace-initialization-and-narrowing-protection"><a class="header" href="#brace-initialization-and-narrowing-protection">Brace Initialization and Narrowing Protection</a></h2>
+<p>Use braces (<code>int x{5};</code>) when you want the compiler to reject narrowing conversions. The equals form (<code>int x = 5;</code>) is called <em>copy initialization</em> and does not give the same protection:</p>
+<pre><code class="language-cpp">int ok = 3.9;
+</code></pre>
+<p>The line above silently truncates <code>3.9</code> to <code>3</code>, whereas <code>int bad{3.9};</code> is a <strong>compile-time error</strong>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="data-types-and-c23-literals"><a class="header" href="#data-types-and-c23-literals">Data Types and C++23 Literals</a></h1>
+<p>C++ is statically typed: every expression has a known type at compile time.</p>
+<h2 id="integer-types"><a class="header" href="#integer-types">Integer Types</a></h2>
+<p>Built-in types like <code>int</code> and <code>long</code> have platform-dependent widths (for example, <code>long</code> is 32 bits on 64-bit Windows but 64 bits on 64-bit Linux and macOS). When exact bit width matters, use <code>&lt;cstdint&gt;</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Signed</th><th style="text-align: left">Unsigned</th><th style="text-align: left">Bit Width</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>std::int8_t</code></td><td style="text-align: left"><code>std::uint8_t</code></td><td style="text-align: left">8-bit</td></tr>
+<tr><td style="text-align: left"><code>std::int16_t</code></td><td style="text-align: left"><code>std::uint16_t</code></td><td style="text-align: left">16-bit</td></tr>
+<tr><td style="text-align: left"><code>std::int32_t</code></td><td style="text-align: left"><code>std::uint32_t</code></td><td style="text-align: left">32-bit</td></tr>
+<tr><td style="text-align: left"><code>std::int64_t</code></td><td style="text-align: left"><code>std::uint64_t</code></td><td style="text-align: left">64-bit</td></tr>
+<tr><td style="text-align: left"><code>std::ptrdiff_t</code></td><td style="text-align: left"><code>std::size_t</code></td><td style="text-align: left">Pointer / size width</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="c23-uz-and-z-literal-suffixes"><a class="header" href="#c23-uz-and-z-literal-suffixes">C++23 <code>uz</code> and <code>z</code> Literal Suffixes</a></h3>
+<p>A classic C++ annoyance was writing <code>for (auto i = 0; i &lt; vec.size(); ++i)</code>, which compared a signed <code>int</code> against an unsigned <code>std::size_t</code>. C++23 adds <code>uz</code> (or <code>UZ</code>) for <code>std::size_t</code> and <code>z</code> (or <code>Z</code>) for the corresponding signed size type:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; nums{10, 20, 30};
+	for (auto i = 0uz; i &lt; nums.size(); ++i) {
+		std::println("nums[{}] = {}", i, nums[i]);
+	}
+}
+</code></pre>
+<p>Here <code>0uz</code> deduces <code>i</code> directly as <code>std::size_t</code>, matching <code>nums.size()</code> with zero signed/unsigned mismatch warnings.</p>
+<h2 id="floating-point-types-and-stdfloat-c23"><a class="header" href="#floating-point-types-and-stdfloat-c23">Floating-Point Types and <code>&lt;stdfloat&gt;</code> (C++23)</a></h2>
+<p>Standard floating-point types are <code>float</code>, <code>double</code>, and <code>long double</code>. C++23 introduces optional fixed-width IEEE floating-point types in <code>&lt;stdfloat&gt;</code>:</p>
+<ul>
+<li><code>std::float16_t</code> (suffix <code>f16</code>)</li>
+<li><code>std::float32_t</code> (suffix <code>f32</code>)</li>
+<li><code>std::float64_t</code> (suffix <code>f64</code>)</li>
+<li><code>std::float128_t</code> (suffix <code>f128</code>)</li>
+<li><code>std::bfloat16_t</code> (suffix <code>bf16</code>, widely used in machine learning)</li>
+</ul>
+<p>Check availability with feature-test macros such as <code>#ifdef __STDCPP_FLOAT32_T__</code>.</p>
+<h2 id="booleans-characters-tuples-and-arrays"><a class="header" href="#booleans-characters-tuples-and-arrays">Booleans, Characters, Tuples, and Arrays</a></h2>
+<pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;print&gt;
+#include &lt;tuple&gt;
+
+int main() {
+	bool active = true;
+	char letter = 'Z';
+
+	std::tuple&lt;int, double, char&gt; tup{500, 6.4, 'x'};
+	auto [a, b, c] = tup;
+
+	std::array&lt;int, 4&gt; fixed{1, 2, 3, 4};
+
+	std::println("active={} letter={} tuple=({}, {}, {}) fixed[0]={}",
+		active, letter, a, b, c, fixed[0]);
+}
+</code></pre>
+<ul>
+<li><code>std::tuple</code> groups heterogeneous values of fixed size, unpacked cleanly with structured bindings <code>auto [a, b, c] = tup;</code>.</li>
+<li><code>std::array&lt;T, N&gt;</code> is a fixed-size stack array that knows its own <code>.size()</code>, does not decay to a raw pointer, and has zero overhead compared to a C array <code>int fixed[4]</code>.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="functions"><a class="header" href="#functions">Functions</a></h1>
+<p>Functions in C++ specify their return type, name, and typed parameters. Unlike Rust, C++ does not have implicit return from the last expression—you must use the <code>return</code> keyword for non-<code>void</code> functions (except <code>main</code>).</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+int add_one(int x) {
+	return x + 1;
+}
+
+auto multiply(int a, int b) -&gt; int {
+	return a * b;
+}
+
+int main() {
+	std::println("add_one(5) = {}", add_one(5));
+	std::println("multiply(3, 4) = {}", multiply(3, 4));
+}
+</code></pre>
+<p>The second function uses a <strong>trailing return type</strong> (<code>auto multiply(int a, int b) -&gt; int</code>). Trailing return types are especially useful in templates where the return type depends on the parameters.</p>
+<h2 id="how-parameters-are-passed"><a class="header" href="#how-parameters-are-passed">How Parameters Are Passed</a></h2>
+<p>Choosing how to pass parameters is central to writing fast, safe C++:</p>
+<ol>
+<li><strong>By value (<code>T</code>)</strong>: Best for small, cheap-to-copy types (<code>int</code>, <code>double</code>, <code>std::string_view</code>, <code>std::span</code>, small structs) or when the function needs its own owned copy.</li>
+<li><strong>By <code>const</code> reference (<code>const T&amp;</code>)</strong>: Best for larger read-only objects (<code>std::vector</code>, <code>std::map</code>, large structs) to avoid copying.</li>
+<li><strong>By mutable reference (<code>T&amp;</code>)</strong>: When the function intentionally modifies the caller’s object in place.</li>
+</ol>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+
+void greet(std::string_view name) {
+	std::println("Hello, {}!", name);
+}
+
+void shout(std::string&amp; text) {
+	text += "!";
+}
+
+int main() {
+	std::string msg = "C++23";
+	shout(msg);
+	greet(msg);
+}
+</code></pre>
+<h2 id="nodiscard-and-default-arguments"><a class="header" href="#nodiscard-and-default-arguments"><code>[[nodiscard]]</code> and Default Arguments</a></h2>
+<p>Marking a function <code>[[nodiscard]]</code> instructs the compiler to warn if a caller ignores its return value—essential for functions returning error codes or <code>std::expected</code>:</p>
+<pre><code class="language-cpp">[[nodiscard]] int compute_checksum(int seed, int salt = 17) {
+	return (seed * 31) ^ salt;
+}
+</code></pre>
+<p>Default arguments (<code>int salt = 17</code>) let callers omit trailing parameters when the common default applies.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="control-flow-and-if-consteval"><a class="header" href="#control-flow-and-if-consteval">Control Flow and <code>if consteval</code></a></h1>
+<h2 id="if-with-init-statements"><a class="header" href="#if-with-init-statements"><code>if</code> with Init-Statements</a></h2>
+<p>C++ allows declaring a scoped variable directly inside an <code>if</code> or <code>switch</code> condition, keeping its lifetime tightly bounded to the branch:</p>
+<pre><code class="language-cpp">#include &lt;map&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+int main() {
+	std::map&lt;std::string, int&gt; scores{{"alice", 95}, {"bob", 88}};
+
+	if (auto it = scores.find("alice"); it != scores.end()) {
+		std::println("Alice scored {}", it-&gt;second);
+	} else {
+		std::println("Alice not found");
+	}
+}
+</code></pre>
+<p>Here <code>it</code> is only in scope inside the <code>if</code>/<code>else</code> block and cannot leak into surrounding code.</p>
+<h2 id="loops"><a class="header" href="#loops">Loops</a></h2>
+<p>C++ provides three loop forms:</p>
+<pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;print&gt;
+
+int main() {
+	std::array nums{10, 20, 30};
+
+	for (int n : nums) {
+		std::println("range-for: {}", n);
+	}
+
+	int countdown = 3;
+	while (countdown &gt; 0) {
+		std::println("while: {}", countdown);
+		--countdown;
+	}
+}
+</code></pre>
+<p>Prefer <strong>range-based <code>for</code></strong> (<code>for (const auto&amp; item : container)</code>) whenever you traverse a collection—it prevents off-by-one indexing bugs. C++23 also fixes a longstanding lifetime quirk in range-based <code>for</code> so temporaries created in the range initializer remain alive for the entire loop!</p>
+<h2 id="if-constexpr-and-c23-if-consteval"><a class="header" href="#if-constexpr-and-c23-if-consteval"><code>if constexpr</code> and C++23 <code>if consteval</code></a></h2>
+<p><code>if constexpr</code> evaluates a boolean condition at <strong>compile time</strong> and discards the untaken branch (crucial in templates).</p>
+<p>C++23 adds <code>if consteval</code>, which lets a <code>constexpr</code> function choose one implementation during compile-time evaluation and a different (for example, SIMD-accelerated) implementation at runtime:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+consteval int compile_time_only(int x) {
+	return x * 2;
+}
+
+constexpr int fast_double(int x) {
+	if consteval {
+		return compile_time_only(x);
+	} else {
+		return x + x;
+	}
+}
+
+int main() {
+	constexpr int ct = fast_double(21);
+	int rt_input = 21;
+	int rt = fast_double(rt_input);
+	std::println("ct={} rt={}", ct, rt);
+}
+</code></pre>
+<p>Notice that <code>if consteval</code> takes <strong>no parentheses</strong> around a condition and always uses braces <code>{}</code>. Inside the <code>if consteval</code> branch, you are guaranteed to be in a constant evaluation context, so calling a <code>consteval</code> function is valid.</p>
+<h2 id="assumeexpr-c23"><a class="header" href="#assumeexpr-c23"><code>[[assume(expr)]]</code> (C++23)</a></h2>
+<p>C++23 standardizes <code>[[assume(expr)]]</code> as an optimization hint telling the compiler an invariant holds without evaluating <code>expr</code> at runtime:</p>
+<pre><code class="language-cpp">int divide_by_four(int x) {
+	[[assume(x &gt;= 0)]];
+	return x / 4;
+}
+</code></pre>
+<p>Use <code>[[assume]]</code> sparingly and only when profiling proves it matters—if the assumed condition is ever false at runtime, the result is <strong>undefined behavior</strong>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="understanding-ownership-lifetimes-and-value-semantics"><a class="header" href="#understanding-ownership-lifetimes-and-value-semantics">Understanding Ownership, Lifetimes, and Value Semantics</a></h1>
+<p>In Rust, ownership and borrowing are enforced by the borrow checker. In C++23, the <strong>same mental model</strong> governs safe code, implemented through <strong>value semantics</strong>, <strong>RAII</strong> (Resource Acquisition Is Initialization), <strong>move semantics</strong>, and <strong>non-owning views</strong> (<code>std::span</code>, <code>std::string_view</code>).</p>
+<p>The key difference is that C++ gives you deterministic destruction and move semantics at zero runtime cost, while relying on disciplined types (like <code>std::unique_ptr</code> and <code>std::vector</code>) and tooling (warnings and sanitizers) to uphold lifetime invariants. Mastering this chapter is the single biggest step toward writing bug-free C++23.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="raii-and-resource-ownership"><a class="header" href="#raii-and-resource-ownership">RAII and Resource Ownership</a></h1>
+<p>In C++, every resource—heap memory, an open file handle, a network socket, a mutex lock—should be owned by a stack-allocated object whose <strong>constructor</strong> acquires the resource and whose <strong>destructor</strong> releases it. This pattern is called <strong>RAII</strong> (<em>Resource Acquisition Is Initialization</em>).</p>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+void write_greeting(const std::string&amp; path) {
+	std::ofstream file(path);
+	if (!file) {
+		std::println("Could not open {}", path);
+		return;
+	}
+	file &lt;&lt; "Hello, C++23!\n";
+}
+
+int main() {
+	write_greeting("greeting.txt");
+}
+</code></pre>
+<p>Look closely at <code>write_greeting</code>: there is no <code>file.close()</code> call! When <code>file</code> goes out of scope at the closing brace <code>}</code>—whether via normal return or because an exception was thrown—<code>std::ofstream</code>’s destructor automatically flushes and closes the operating system file descriptor.</p>
+<h2 id="stack-vs-heap"><a class="header" href="#stack-vs-heap">Stack vs. Heap</a></h2>
+<ul>
+<li><strong>Stack allocation</strong> is the default in C++: <code>int x = 5;</code>, <code>std::array&lt;int, 100&gt; buf;</code>, and <code>std::string s = "hi";</code> all place their control objects on the stack. Destruction happens in strict reverse order of construction.</li>
+<li><strong>Heap allocation</strong> is managed <em>inside</em> owning standard types (<code>std::vector</code>, <code>std::string</code>, <code>std::unique_ptr</code>). In modern C++23, you should almost never write raw <code>new</code> or <code>delete</code>.</li>
+</ul>
+<h2 id="value-semantics"><a class="header" href="#value-semantics">Value Semantics</a></h2>
+<p>When you copy a <code>std::vector&lt;int&gt;</code> or <code>std::string</code>, C++ performs a <strong>deep copy</strong> by default:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; a{1, 2, 3};
+	std::vector&lt;int&gt; b = a;
+	b.push_back(4);
+
+	std::println("a.size() = {}, b.size() = {}", a.size(), b.size());
+}
+</code></pre>
+<p>Mutating <code>b</code> does not affect <code>a</code> because <code>a</code> and <code>b</code> own independent buffers. Value semantics prevent accidental aliasing bugs that plague reference-by-default languages.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="move-semantics-and-value-categories"><a class="header" href="#move-semantics-and-value-categories">Move Semantics and Value Categories</a></h1>
+<p>Deep copying a million-element <code>std::vector</code> is expensive when you no longer need the original. <strong>Move semantics</strong> let you transfer ownership of a resource in $O(1)$ time—just copying a pointer and a size—without duplicating heap memory.</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::string s1 = "A long string stored on the heap";
+	std::string s2 = std::move(s1);
+
+	std::println("s2 = '{}'", s2);
+	std::println("s1.empty() = {}", s1.empty());
+}
+</code></pre>
+<h2 id="what-stdmove-actually-does"><a class="header" href="#what-stdmove-actually-does">What <code>std::move</code> Actually Does</a></h2>
+<p><code>std::move(s1)</code> does <strong>not</strong> move any bytes by itself! It is a compile-time cast that converts an lvalue (<code>s1</code>, which has a name and address) into an rvalue reference (<code>std::string&amp;&amp;</code>), telling the compiler: <em>“I am done with <code>s1</code>’s current contents; you may steal its internal buffer to construct <code>s2</code>.”</em></p>
+<p>After being moved from, a standard library object is left in a <strong>valid but unspecified state</strong>. You may safely destroy it or assign a new value to it (<code>s1 = "fresh";</code>), but you should not rely on its old contents.</p>
+<h2 id="value-categories-in-plain-english"><a class="header" href="#value-categories-in-plain-english">Value Categories in Plain English</a></h2>
+<p>Every expression in C++ has a type and a <strong>value category</strong>:</p>
+<ul>
+<li><strong>lvalue</strong>: Has a persistent identity/address (e.g., a named variable <code>x</code>, or <code>vec[0]</code>).</li>
+<li><strong>prvalue</strong> (<em>pure rvalue</em>): A temporary value with no persistent address (e.g., <code>42</code>, <code>std::string("hi")</code>, or the return value of <code>make_widget()</code>).</li>
+<li><strong>xvalue</strong> (<em>expiring value</em>): An object with identity whose resources can be reused (e.g., <code>std::move(x)</code>).</li>
+</ul>
+<p>When returning a local variable by value from a function, <strong>do not</strong> write <code>return std::move(local);</code>. Simply write <code>return local;</code>—the compiler applies <strong>NRVO</strong> (Named Return Value Optimization) to construct the object directly in the caller’s stack frame with zero copies and zero moves.</p>
+<h2 id="c23-decay-copy-autox-and-autox"><a class="header" href="#c23-decay-copy-autox-and-autox">C++23 Decay Copy: <code>auto(x)</code> and <code>auto{x}</code></a></h2>
+<p>Sometimes you explicitly want a temporary decayed copy of an expression—for instance, to avoid aliasing when passing an element of a vector to a function that mutates the vector. C++23 adds <code>auto(x)</code> and <code>auto{x}</code>:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;vector&gt;
+
+void push_copy(std::vector&lt;int&gt;&amp; v, int value) {
+	v.push_back(value);
+}
+
+int main() {
+	std::vector&lt;int&gt; v{10, 20, 30};
+	push_copy(v, auto(v.front()));
+	std::println("size = {}, back = {}", v.size(), v.back());
+}
+</code></pre>
+<p><code>auto(v.front())</code> creates a prvalue copy of <code>v.front()</code> before <code>push_copy</code> runs, preventing dangling references if <code>v</code> reallocates.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="references-stdspan-and-stdstring_view"><a class="header" href="#references-stdspan-and-stdstring_view">References, <code>std::span</code>, and <code>std::string_view</code></a></h1>
+<p>When a function only needs to <em>borrow</em> data without taking ownership, C++ gives you references (<code>T&amp;</code>, <code>const T&amp;</code>) and non-owning views (<code>std::string_view</code>, <code>std::span</code>).</p>
+<h2 id="references"><a class="header" href="#references">References</a></h2>
+<p>A reference is an alias to an existing object. Unlike a raw pointer, a reference cannot be null and cannot be rebound to a different object after initialization:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+
+std::size_t calculate_length(const std::string&amp; s) {
+	return s.size();
+}
+
+int main() {
+	std::string s1 = "hello";
+	std::size_t len = calculate_length(s1);
+	std::println("The length of '{}' is {}.", s1, len);
+}
+</code></pre>
+<h2 id="non-owning-views-stdstring_view-and-stdspan"><a class="header" href="#non-owning-views-stdstring_view-and-stdspan">Non-Owning Views: <code>std::string_view</code> and <code>std::span</code></a></h2>
+<p><code>const std::string&amp;</code> only accepts <code>std::string</code>—passing a string literal <code>"hello"</code> silently allocates a temporary <code>std::string</code>! Instead, use:</p>
+<ul>
+<li><code>std::string_view</code> (<code>&lt;string_view&gt;</code>) for read-only views over any contiguous character sequence (<code>std::string</code>, string literals, substrings).</li>
+<li><code>std::span&lt;T&gt;</code> (<code>&lt;span&gt;</code>) for views over any contiguous sequence of elements (<code>std::vector</code>, <code>std::array</code>, C arrays).</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;print&gt;
+#include &lt;span&gt;
+#include &lt;string_view&gt;
+#include &lt;vector&gt;
+
+int sum(std::span&lt;const int&gt; values) {
+	int total = 0;
+	for (int v : values) {
+		total += v;
+	}
+	return total;
+}
+
+std::string_view first_word(std::string_view text) {
+	auto pos = text.find(' ');
+	return pos == std::string_view::npos ? text : text.substr(0, pos);
+}
+
+int main() {
+	std::vector&lt;int&gt; v{1, 2, 3, 4};
+	std::array&lt;int, 3&gt; a{10, 20, 30};
+
+	std::println("sum(v) = {}, sum(a) = {}", sum(v), sum(a));
+	std::println("first word = '{}'", first_word("modern cpp23 book"));
+}
+</code></pre>
+<h2 id="avoiding-dangling-references-and-views"><a class="header" href="#avoiding-dangling-references-and-views">Avoiding Dangling References and Views</a></h2>
+<p>Because <code>std::string_view</code>, <code>std::span</code>, and <code>const T&amp;</code> do not own their data, the underlying owner <strong>must outlive the view</strong>. Never return a reference or <code>std::string_view</code> pointing to a local variable created inside the function:</p>
+<ul>
+<li>Return <code>std::string</code> or <code>std::vector&lt;T&gt;</code> by value when creating new data.</li>
+<li>Take <code>std::string_view</code> or <code>std::span&lt;const T&gt;</code> by value as function parameters.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="using-structs-and-classes-to-structure-related-data"><a class="header" href="#using-structs-and-classes-to-structure-related-data">Using Structs and Classes to Structure Related Data</a></h1>
+<p>A <code>struct</code> or <code>class</code> lets you package related data and behavior into a single custom type. In C++, the <strong>only</strong> technical difference between <code>struct</code> and <code>class</code> is default visibility: members of a <code>struct</code> are <code>public</code> by default, while members of a <code>class</code> are <code>private</code> by default.</p>
+<p>By convention, use <code>struct</code> for plain data aggregates where all members are public and independent, and use <code>class</code> when the type enforces invariants over private state.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="defining-structs-classes-and-rule-of-zero"><a class="header" href="#defining-structs-classes-and-rule-of-zero">Defining Structs, Classes, and Rule of Zero</a></h1>
+<h2 id="designated-initializers"><a class="header" href="#designated-initializers">Designated Initializers</a></h2>
+<p>C++20/23 supports <strong>designated initializers</strong> for aggregates, making struct construction self-documenting:</p>
+<pre><code class="language-cpp">#include &lt;cstdint&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+struct User {
+	bool active = true;
+	std::string username;
+	std::string email;
+	std::uint64_t sign_in_count = 1;
+};
+
+int main() {
+	User user1{
+		.username = "ada",
+		.email = "ada@example.com",
+	};
+
+	std::println("{} ({}), active={}, logins={}",
+		user1.username, user1.email, user1.active, user1.sign_in_count);
+}
+</code></pre>
+<p>Fields not explicitly listed use their default member initializers (<code>active = true</code>, <code>sign_in_count = 1</code>). Designated initializers must appear in the same order as the struct’s member declarations.</p>
+<h2 id="classes-with-invariants"><a class="header" href="#classes-with-invariants">Classes with Invariants</a></h2>
+<p>When a type must maintain an invariant—for example, a <code>Rectangle</code> whose width and height are always positive—make the data <code>private</code> and provide a constructor or factory:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;stdexcept&gt;
+
+class Rectangle {
+	double width_;
+	double height_;
+
+public:
+	constexpr Rectangle(double width, double height)
+		: width_(width), height_(height) {
+		if (width &lt;= 0 || height &lt;= 0) {
+			throw std::invalid_argument("Rectangle dimensions must be positive");
+		}
+	}
+
+	constexpr double area() const {
+		return width_ * height_;
+	}
+
+	constexpr bool can_hold(const Rectangle&amp; other) const {
+		return width_ &gt; other.width_ &amp;&amp; height_ &gt; other.height_;
+	}
+};
+
+int main() {
+	constexpr Rectangle rect1{30.0, 50.0};
+	constexpr Rectangle rect2{10.0, 40.0};
+
+	std::println("Area: {}", rect1.area());
+	std::println("Can rect1 hold rect2? {}", rect1.can_hold(rect2));
+}
+</code></pre>
+<h2 id="the-rule-of-zero"><a class="header" href="#the-rule-of-zero">The Rule of Zero</a></h2>
+<p>When your class uses members that already manage their own resources, you usually do not need to write a destructor, copy constructor, copy assignment, move constructor, or move assignment. This is the <strong>Rule of Zero</strong>.</p>
+<p>The compiler generates special member functions when the rules allow it. For example, a class containing <code>std::unique_ptr</code> cannot normally be copied because <code>std::unique_ptr</code> is move-only. Its move operations can still be generated. The Rule of Zero does not mean every class is copyable.</p>
+<p>Write custom special member functions when the class’s ownership rules require them, such as when you directly manage a low-level OS handle. You can also explicitly delete operations you want to forbid.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="methods-const-and-deducing-this"><a class="header" href="#methods-const-and-deducing-this">Methods, <code>const</code>, and Deducing <code>this</code></a></h1>
+<p>In traditional C++, writing a member function that returns a reference to an internal member forced you to duplicate the method up to four times: for <code>&amp;</code>, <code>const&amp;</code>, <code>&amp;&amp;</code>, and <code>const&amp;&amp;</code>!</p>
+<p>C++23 solves this permanently with <strong>explicit object parameters</strong>, popularly called <strong>deducing <code>this</code></strong>.</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+
+class TextBuffer {
+	std::string data_;
+
+public:
+	explicit TextBuffer(std::string data) : data_(std::move(data)) {}
+
+	template &lt;typename Self&gt;
+	auto&amp;&amp; text(this Self&amp;&amp; self) {
+		return std::forward_like&lt;Self&gt;(self.data_);
+	}
+};
+
+int main() {
+	TextBuffer buf{"hello"};
+	buf.text() += " world";
+
+	const TextBuffer&amp; cref = buf;
+	std::println("{}", cref.text());
+}
+</code></pre>
+<p>Let’s examine how <code>text</code> works:</p>
+<ol>
+<li><code>this Self&amp;&amp; self</code> is the first parameter, marked with the <code>this</code> keyword. Inside the function body, you access members through <code>self.data_</code> instead of implicit <code>this-&gt;data_</code>.</li>
+<li>When called on mutable <code>buf</code>, <code>Self</code> is deduced as <code>TextBuffer&amp;</code>, so <code>std::forward_like&lt;Self&gt;(self.data_)</code> returns <code>std::string&amp;</code>, allowing <code>buf.text() += " world"</code>.</li>
+<li>When called on <code>const TextBuffer&amp; cref</code>, <code>Self</code> is deduced as <code>const TextBuffer&amp;</code>, returning <code>const std::string&amp;</code>.</li>
+<li>When called on a temporary <code>TextBuffer{"temp"}.text()</code>, <code>Self</code> is <code>TextBuffer</code>, returning an rvalue reference <code>std::string&amp;&amp;</code> so callers can move out of it.</li>
+</ol>
+<h2 id="fluent-builders-and-simpler-crtp"><a class="header" href="#fluent-builders-and-simpler-crtp">Fluent Builders and Simpler CRTP</a></h2>
+<p>Deducing <code>this</code> also eliminates the boilerplate of the Curiously Recurring Template Pattern (CRTP). A base class can deduce the derived type automatically via <code>this Self&amp;&amp; self</code>, and fluent builder methods can return <code>std::forward&lt;Self&gt;(self)</code> while preserving the derived type!</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="operators-multidimensional---and-static-"><a class="header" href="#operators-multidimensional---and-static-">Operators: Multidimensional <code>[]</code>, <code>&lt;=&gt;</code>, and <code>static ()</code></a></h1>
+<p>C++23 adds two clean operator upgrades alongside C++20’s <code>&lt;=&gt;</code> spaceship operator.</p>
+<h2 id="three-way-comparison-"><a class="header" href="#three-way-comparison-">Three-Way Comparison (<code>&lt;=&gt;</code>)</a></h2>
+<p>Instead of writing six boilerplate operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>), default <code>&lt;=&gt;</code> once:</p>
+<pre><code class="language-cpp">#include &lt;compare&gt;
+#include &lt;print&gt;
+
+struct Version {
+	int major;
+	int minor;
+	int patch;
+
+	auto operator&lt;=&gt;(const Version&amp;) const = default;
+};
+
+int main() {
+	Version v1{2, 3, 0};
+	Version v2{2, 4, 1};
+	std::println("v1 &lt; v2: {}, v1 == v2: {}", v1 &lt; v2, v1 == v2);
+}
+</code></pre>
+<p>Defaulting <code>operator&lt;=&gt;</code> automatically synthesizes all six relational and equality operators using lexicographical member-by-member comparison.</p>
+<h2 id="multidimensional-subscript-operator-c23"><a class="header" href="#multidimensional-subscript-operator-c23">Multidimensional Subscript <code>operator[]</code> (C++23)</a></h2>
+<p>Before C++23, <code>operator[]</code> could only take a single argument, forcing matrix libraries to use <code>m(row, col)</code>. C++23 lifts that restriction:</p>
+<pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;print&gt;
+
+struct Matrix2x2 {
+	std::array&lt;double, 4&gt; data{};
+
+	double&amp; operator[](std::size_t row, std::size_t col) {
+		return data[row * 2 + col];
+	}
+
+	double operator[](std::size_t row, std::size_t col) const {
+		return data[row * 2 + col];
+	}
+};
+
+int main() {
+	Matrix2x2 m{};
+	m[0, 1] = 4.5;
+	std::println("m[0, 1] = {}", m[0, 1]);
+}
+</code></pre>
+<h2 id="static-operator-and-static-operator-c23"><a class="header" href="#static-operator-and-static-operator-c23"><code>static operator()</code> and <code>static operator[]</code> (C++23)</a></h2>
+<p>Stateless function objects (like custom comparators or hashers) no longer need to pass a hidden <code>this</code> pointer on every call:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+struct Doubler {
+	static constexpr int operator()(int x) {
+		return x * 2;
+	}
+};
+
+int main() {
+	Doubler d;
+	std::println("{} {}", d(21), Doubler::operator()(21));
+}
+</code></pre>
+<p>Marking <code>operator()</code> as <code>static</code> lets the compiler avoid passing an unused object pointer, improving codegen and allowing direct static invocation.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="enums-stdoptional-and-stdvariant"><a class="header" href="#enums-stdoptional-and-stdvariant">Enums, <code>std::optional</code>, and <code>std::variant</code></a></h1>
+<p>In Rust, enums can carry data directly, powering <code>Option&lt;T&gt;</code> and <code>Result&lt;T, E&gt;</code>. In C++23, those same algebraic data types are split into three clean, composable tools:</p>
+<ul>
+<li><strong><code>enum class</code></strong> for type-safe closed sets of named constants</li>
+<li><strong><code>std::optional&lt;T&gt;</code></strong> for values that may be absent (replacing null pointers and magic <code>-1</code> sentinels)</li>
+<li><strong><code>std::variant&lt;Ts...&gt;</code></strong> for type-safe tagged unions that hold one of several alternative types</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="scoped-enums-and-stdto_underlying"><a class="header" href="#scoped-enums-and-stdto_underlying">Scoped Enums and <code>std::to_underlying</code></a></h1>
+<p>Always prefer <code>enum class</code> (scoped enums) over legacy unscoped <code>enum</code>. Scoped enums do not pollute the enclosing namespace and do not silently convert to <code>int</code>:</p>
+<pre><code class="language-cpp">#include &lt;cstdint&gt;
+#include &lt;print&gt;
+#include &lt;utility&gt;
+
+enum class HttpStatus : std::uint16_t {
+	Ok = 200,
+	NotFound = 404,
+	InternalError = 500,
+};
+
+std::string_view describe(HttpStatus status) {
+	using enum HttpStatus;
+	switch (status) {
+	case Ok:
+		return "OK";
+	case NotFound:
+		return "Not Found";
+	case InternalError:
+		return "Internal Server Error";
+	}
+	return "Unknown";
+}
+
+int main() {
+	HttpStatus s = HttpStatus::NotFound;
+	std::println("{} -&gt; {}", std::to_underlying(s), describe(s));
+}
+</code></pre>
+<p>Two modern features shine here:</p>
+<ul>
+<li><code>using enum HttpStatus;</code> brings the enumerator names into local scope inside the <code>switch</code>, avoiding repetitive <code>HttpStatus::</code> prefixes while keeping the enum scoped everywhere else.</li>
+<li><code>std::to_underlying(s)</code> (C++23, in <code>&lt;utility&gt;</code>) converts a scoped enum cleanly to its exact underlying integer type (<code>std::uint16_t</code>), replacing verbose <code>static_cast&lt;std::underlying_type_t&lt;HttpStatus&gt;&gt;(s)</code>.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stdoptional-and-monadic-operations"><a class="header" href="#stdoptional-and-monadic-operations"><code>std::optional</code> and Monadic Operations</a></h1>
+<p>When a function might not have a value to return—such as searching a list or parsing an optional config key—return <code>std::optional&lt;T&gt;</code> instead of a raw pointer or a sentinel value.</p>
+<p>C++23 adds <strong>monadic operations</strong> to <code>std::optional</code>: <code>.and_then()</code>, <code>.transform()</code>, and <code>.or_else()</code>, eliminating nested <code>if (opt.has_value())</code> pyramids.</p>
+<pre><code class="language-cpp">#include &lt;optional&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+
+std::optional&lt;std::string&gt; find_env(std::string_view key) {
+	if (key == "PORT") {
+		return "8080";
+	}
+	return std::nullopt;
+}
+
+std::optional&lt;int&gt; parse_port(const std::string&amp; raw) {
+	if (raw == "8080") {
+		return 8080;
+	}
+	return std::nullopt;
+}
+
+int main() {
+	int port = find_env("PORT")
+		.and_then(parse_port)
+		.transform([](int p) { return p + 1; })
+		.value_or(3000);
+
+	std::println("Resolved port: {}", port);
+
+	auto fallback = find_env("MISSING")
+		.or_else([]() -&gt; std::optional&lt;std::string&gt; { return "default"; });
+
+	std::println("Fallback: {}", *fallback);
+}
+</code></pre>
+<p>How the three monadic methods differ:</p>
+<ul>
+<li><strong><code>.and_then(f)</code></strong>: Calls <code>f(value)</code> when engaged; <code>f</code> must itself return a <code>std::optional&lt;U&gt;</code>. Used for chaining fallible steps.</li>
+<li><strong><code>.transform(f)</code></strong>: Calls <code>f(value)</code> when engaged and wraps the plain result <code>U</code> into <code>std::optional&lt;U&gt;</code>.</li>
+<li><strong><code>.or_else(f)</code></strong>: Calls <code>f()</code> only when empty, returning a recovery <code>std::optional&lt;T&gt;</code>.</li>
+<li><strong><code>.value_or(default)</code></strong>: Unwraps the value or returns <code>default</code> if empty.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stdvariant-and-stdvisit"><a class="header" href="#stdvariant-and-stdvisit"><code>std::variant</code> and <code>std::visit</code></a></h1>
+<p>A <code>std::variant&lt;Ts...&gt;</code> stores one value chosen from a list of types. It normally holds one alternative at a time. In rare cases, an exception during an update can leave it without a value (<code>valueless_by_exception</code>). Trying to read the wrong alternative is detected.</p>
+<p>Pair <code>std::variant</code> with <code>std::visit</code> and a tiny <code>Overloaded</code> helper to get exhaustive pattern-matching syntax:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+#include &lt;variant&gt;
+
+template &lt;class... Ts&gt;
+struct Overloaded : Ts... {
+	using Ts::operator()...;
+};
+
+struct Quit {};
+struct Move { int x; int y; };
+struct Write { std::string text; };
+
+using Message = std::variant&lt;Quit, Move, Write&gt;;
+
+void handle(const Message&amp; msg) {
+	std::visit(Overloaded{
+		[](const Quit&amp;) { std::println("Quitting."); },
+		[](const Move&amp; m) { std::println("Moving to ({}, {}).", m.x, m.y); },
+		[](const Write&amp; w) { std::println("Writing: {}", w.text); },
+	}, msg);
+}
+
+int main() {
+	handle(Move{10, 25});
+	handle(Write{"hello"});
+	handle(Quit{});
+}
+</code></pre>
+<p>With the specific visitor above, adding a fourth alternative to <code>Message</code> without adding a matching lambda causes a compile error. This helps you catch missing cases. A visitor with a general catch-all overload (such as <code>[](const auto&amp;) {}</code>) can accept new alternatives without an error. Visiting a variant that is <code>valueless_by_exception</code> throws <code>std::bad_variant_access</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="managing-growing-projects-with-modules-and-namespaces"><a class="header" href="#managing-growing-projects-with-modules-and-namespaces">Managing Growing Projects with Modules and Namespaces</a></h1>
+<p>As a project grows beyond a single file, you need clear boundaries to avoid name collisions and keep compilation fast. C++23 supports both traditional header/source organization and modern <strong>C++ Modules</strong>, including the standardized <code>std</code> module.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="namespaces-and-header-hygiene"><a class="header" href="#namespaces-and-header-hygiene">Namespaces and Header Hygiene</a></h1>
+<p>Namespaces group related types and functions under a shared prefix. C++17+ allows concise nested namespace syntax:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+namespace myapp::net {
+	inline constexpr int default_port = 8080;
+
+	void connect(int port) {
+		std::println("Connecting on port {}", port);
+	}
+}
+
+int main() {
+	myapp::net::connect(myapp::net::default_port);
+}
+</code></pre>
+<h2 id="header-best-practices"><a class="header" href="#header-best-practices">Header Best Practices</a></h2>
+<p>When working with headers (<code>.hpp</code>):</p>
+<ol>
+<li>Always start every header with <code>#pragma once</code> (or traditional include guards) to prevent double inclusion.</li>
+<li>Never put <code>using namespace std;</code> in a header file—it forces the entire <code>std</code> namespace into every file that includes your header.</li>
+<li>Put internal implementation helpers inside an <strong>anonymous namespace</strong> (<code>namespace { ... }</code>) in <code>.cpp</code> files so they have internal linkage and cannot collide across translation units.</li>
+</ol>
+<h2 id="c23-preprocessor-improvements"><a class="header" href="#c23-preprocessor-improvements">C++23 Preprocessor Improvements</a></h2>
+<p>C++23 adds three small, practical preprocessor directives aligned with C23:</p>
+<ul>
+<li><code>#elifdef MACRO</code> and <code>#elifndef MACRO</code> as cleaner shorthands for <code>#elif defined(MACRO)</code> and <code>#elif !defined(MACRO)</code>.</li>
+<li><code>#warning "message"</code> as a standard way to emit a compiler warning without halting compilation (complementing <code>#error</code>).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="c2023-modules-and-import-std"><a class="header" href="#c2023-modules-and-import-std">C++20/23 Modules and <code>import std;</code></a></h1>
+<p>Traditional <code>#include</code> copy-pastes text into every <code>.cpp</code> file, forcing the compiler to re-parse the same headers hundreds of times and allowing macros to leak across files. <strong>Modules</strong> replace textual inclusion with compiled binary module interfaces (BMIs).</p>
+<h2 id="defining-a-module"><a class="header" href="#defining-a-module">Defining a Module</a></h2>
+<p>A module interface unit (typically named <code>math.cppm</code> or <code>math.ixx</code>) explicitly marks what is public using <code>export</code>:</p>
+<pre><code class="language-cpp">export module myapp.math;
+
+int internal_helper(int x) {
+	return x * 2;
+}
+
+export int double_and_add(int a, int b) {
+	return internal_helper(a) + b;
+}
+</code></pre>
+<p><code>internal_helper</code> is completely invisible to importers—only symbols marked <code>export</code> form the module’s public API. Macros defined inside a module never leak out.</p>
+<h2 id="importing-a-module-and-import-std"><a class="header" href="#importing-a-module-and-import-std">Importing a Module and <code>import std;</code></a></h2>
+<pre><code class="language-cpp">import std;
+import myapp.math;
+
+int main() {
+	std::println("Result: {}", double_and_add(10, 5));
+}
+</code></pre>
+<p>C++23 standardizes two standard library modules:</p>
+<ul>
+<li><strong><code>import std;</code></strong>: Exports all C++ standard library declarations in <code>namespace std</code> (and global <code>operator new</code>/<code>delete</code>).</li>
+<li><strong><code>import std.compat;</code></strong>: Exports everything in <code>std</code> plus the C global-namespace names (like <code>::printf</code>, <code>::memcpy</code>) for codebases migrating from C headers.</li>
+</ul>
+<p>CMake 3.28+ supports modules natively via <code>FILE_SET CXX_MODULES</code>, and xmake supports them automatically when you add <code>.cppm</code> files to <code>add_files</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="common-collections"><a class="header" href="#common-collections">Common Collections</a></h1>
+<p>The C++ Standard Library offers different ways to store and access groups of values. Some own dynamically allocated memory, some store elements directly, and others are views that do not own data. In this chapter, we cover:</p>
+<ul>
+<li><code>std::vector</code>, <code>std::array</code>, and <code>std::string</code> (including C++23’s <code>std::string::contains()</code> and <code>std::string::resize_and_overwrite()</code>)</li>
+<li><code>std::map</code>, <code>std::unordered_map</code>, and C++23’s cache-friendly <strong><code>std::flat_map</code></strong> and <strong><code>std::flat_set</code></strong></li>
+<li>C++23’s multidimensional non-owning array view <strong><code>std::mdspan</code></strong></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="vectors-arrays-and-strings"><a class="header" href="#vectors-arrays-and-strings">Vectors, Arrays, and Strings</a></h1>
+<h2 id="stdvectort-your-default-sequence"><a class="header" href="#stdvectort-your-default-sequence"><code>std::vector&lt;T&gt;</code>: Your Default Sequence</a></h2>
+<p><code>std::vector&lt;T&gt;</code> stores elements contiguously in memory, giving $O(1)$ random access, amortized $O(1)$ <code>push_back</code>/<code>emplace_back</code>, and unmatched CPU cache performance:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; v{10, 20, 30};
+	v.push_back(40);
+
+	std::println("third = {}, checked = {}", v[2], v.at(2));
+
+	for (int&amp; n : v) {
+		n += 1;
+	}
+	std::println("updated = {}", v);
+}
+</code></pre>
+<p>Notice two details:</p>
+<ul>
+<li><code>v[2]</code> does no bounds check (fast, undefined behavior if out of bounds); <code>v.at(2)</code> checks bounds and throws <code>std::out_of_range</code> if invalid.</li>
+<li>In C++23, <code>std::println("{}", v)</code> can print standard ranges and containers directly!</li>
+</ul>
+<h2 id="stdstring-c23-additions"><a class="header" href="#stdstring-c23-additions"><code>std::string</code> C++23 Additions</a></h2>
+<p>C++23 adds two quality-of-life methods to <code>std::string</code> and <code>std::string_view</code>:</p>
+<ol>
+<li><strong><code>.contains(sub)</code></strong>: Finally replaces <code>s.find(sub) != std::string::npos</code>.</li>
+<li><strong><code>.resize_and_overwrite(max_size, op)</code></strong>: Lets you write directly into a string’s uninitialized buffer (e.g., from a C API or decompression routine) without zero-initializing it first.</li>
+</ol>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+
+int main() {
+	std::string text = "modern C++23 systems programming";
+	if (text.contains("C++23")) {
+		std::println("Found C++23 in '{}'", text);
+	}
+}
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="maps-sets-stdflat_map-and-stdflat_set"><a class="header" href="#maps-sets-stdflat_map-and-stdflat_set">Maps, Sets, <code>std::flat_map</code>, and <code>std::flat_set</code></a></h1>
+<p>C++ provides three families of associative containers:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Container</th><th style="text-align: left">Backing Structure</th><th style="text-align: left">Lookup</th><th style="text-align: left">Cache Locality</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>std::map</code> / <code>std::set</code></td><td style="text-align: left">Red-black tree (node-based)</td><td style="text-align: left">$O(\log n)$</td><td style="text-align: left">Low (pointer chasing)</td></tr>
+<tr><td style="text-align: left"><code>std::unordered_map</code> / <code>set</code></td><td style="text-align: left">Hash table (chained buckets)</td><td style="text-align: left">$O(1)$ avg</td><td style="text-align: left">Moderate</td></tr>
+<tr><td style="text-align: left"><code>std::flat_map</code> / <code>std::flat_set</code> (C++23)</td><td style="text-align: left">Sorted contiguous vectors</td><td style="text-align: left">$O(\log n)$</td><td style="text-align: left"><strong>Very High</strong></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="using-stdflat_map-c23-flat_map"><a class="header" href="#using-stdflat_map-c23-flat_map">Using <code>std::flat_map</code> (C++23, <code>&lt;flat_map&gt;</code>)</a></h2>
+<p><code>std::flat_map</code> is a container adaptor that stores keys in one contiguous sorted container and values in a parallel contiguous container. For small-to-medium lookup tables or read-heavy workloads, <code>std::flat_map</code> often outperforms both <code>std::map</code> and <code>std::unordered_map</code> while using far less memory:</p>
+<pre><code class="language-cpp">#include &lt;flat_map&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+int main() {
+	std::flat_map&lt;std::string, int&gt; scores{
+		{"Blue", 10},
+		{"Yellow", 50},
+	};
+
+	scores["Green"] = 25;
+
+	for (const auto&amp; [team, score] : scores) {
+		std::println("{}: {}", team, score);
+	}
+}
+</code></pre>
+<p>Use <code>std::flat_map</code> when lookups and iteration dominate and insertions are infrequent (inserting into the middle shifts contiguous elements, taking $O(n)$). Use <code>std::unordered_map</code> when you need frequent random insertions into very large maps.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="multidimensional-views-with-stdmdspan"><a class="header" href="#multidimensional-views-with-stdmdspan">Multidimensional Views with <code>std::mdspan</code></a></h1>
+<p>Before C++23, working with a 2D image or matrix stored in a flat <code>std::vector</code> often required index math such as <code>buf[row * cols + col]</code>. C++23 introduces <strong><code>std::mdspan</code></strong> (<code>&lt;mdspan&gt;</code>), a lightweight view that lets you access existing data using multiple indices. Different layout mappings can describe contiguous or strided storage.</p>
+<pre><code class="language-cpp">#include &lt;mdspan&gt;
+#include &lt;print&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; storage{1, 2, 3, 4, 5, 6};
+
+	auto grid = std::mdspan(storage.data(), 2, 3);
+
+	for (std::size_t r = 0; r &lt; grid.extent(0); ++r) {
+		for (std::size_t c = 0; c &lt; grid.extent(1); ++c) {
+			std::print("{} ", grid[r, c]);
+		}
+		std::println("");
+	}
+}
+</code></pre>
+<p>Let’s unpack what makes <code>std::mdspan</code> special:</p>
+<ul>
+<li>It combines with C++23’s multidimensional <code>operator[]</code>, letting you index naturally as <code>grid[r, c]</code>.</li>
+<li>It owns no memory—it merely interprets <code>storage.data()</code> as a <code>2 x 3</code> grid.</li>
+<li>You can choose how indices map to memory (<code>std::layout_right</code> for row-major order, <code>std::layout_left</code> for column-major order, or <code>std::layout_stride</code> for custom strides). <code>mdspan</code> itself does not allocate the elements, and simple mappings can be optimized efficiently. Performance depends on the chosen mapping and how you use it.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="error-handling"><a class="header" href="#error-handling">Error Handling</a></h1>
+<p>C++23 gives you two complementary mechanisms for handling runtime errors, plus new diagnostic tools:</p>
+<ul>
+<li><strong><code>std::expected&lt;T, E&gt;</code></strong>: Return recoverable errors explicitly as values—just like Rust’s <code>Result&lt;T, E&gt;</code>—with zero exception-handling overhead and compile-time visibility in the function signature.</li>
+<li><strong>Exceptions (<code>throw</code> / <code>try</code> / <code>catch</code>)</strong>: Propagate rare, unexpected failures across deep call stacks without threading error types through every intermediate function.</li>
+<li><strong>Diagnostics</strong>: <code>std::unreachable()</code> for marking impossible paths and <code>std::stacktrace</code> for portable call-stack capture.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="recoverable-errors-with-stdexpected"><a class="header" href="#recoverable-errors-with-stdexpected">Recoverable Errors with <code>std::expected</code></a></h1>
+<p><code>std::expected&lt;T, E&gt;</code> (<code>&lt;expected&gt;</code>) holds either an expected value of type <code>T</code> or an unexpected error of type <code>E</code>. Like <code>std::optional</code>, it supports monadic chaining with <code>.and_then()</code>, <code>.transform()</code>, <code>.or_else()</code>, and <code>.transform_error()</code>:</p>
+<pre><code class="language-cpp">#include &lt;expected&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+enum class MathError {
+	DivisionByZero,
+	NegativeInput,
+};
+
+std::expected&lt;double, MathError&gt; safe_div(double a, double b) {
+	if (b == 0.0) {
+		return std::unexpected(MathError::DivisionByZero);
+	}
+	return a / b;
+}
+
+std::expected&lt;double, MathError&gt; require_non_negative(double x) {
+	if (x &lt; 0.0) {
+		return std::unexpected(MathError::NegativeInput);
+	}
+	return x;
+}
+
+int main() {
+	auto result = safe_div(10.0, 2.0)
+		.and_then(require_non_negative)
+		.transform([](double x) { return x * 100.0; });
+
+	if (result) {
+		std::println("Result: {}", *result);
+	} else {
+		std::println("Error code: {}", static_cast&lt;int&gt;(result.error()));
+	}
+}
+</code></pre>
+<p>Why <code>std::expected</code> is a game changer for C++23:</p>
+<ul>
+<li>The error type <code>E</code> is part of the function’s return type, so callers cannot accidentally overlook that the function can fail.</li>
+<li>There is no stack unwinding cost on the error path, making it ideal for parsers, networking, game engines, and embedded systems.</li>
+<li>If a function has no success value (similar to <code>Result&lt;(), E&gt;</code>), use <code>std::expected&lt;void, E&gt;</code>.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="exceptions-noexcept-and-exception-safety"><a class="header" href="#exceptions-noexcept-and-exception-safety">Exceptions, <code>noexcept</code>, and Exception Safety</a></h1>
+<p>Exceptions remain a core part of C++—used by <code>std::vector::at()</code>, <code>std::stoi()</code>, and memory allocation (<code>std::bad_alloc</code>).</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; v{1, 2, 3};
+	try {
+		std::println("{}", v.at(10));
+	} catch (const std::out_of_range&amp; ex) {
+		std::println("Caught out_of_range: {}", ex.what());
+	}
+}
+</code></pre>
+<p>Always <strong>throw by value</strong> and <strong>catch by <code>const</code> reference</strong> (<code>const std::exception&amp;</code>) to avoid object slicing and unnecessary copies.</p>
+<h2 id="noexcept"><a class="header" href="#noexcept"><code>noexcept</code></a></h2>
+<p>Mark functions that cannot throw as <code>noexcept</code>—especially move constructors and move assignment operators. Containers like <code>std::vector</code> will only use your type’s fast move constructor during reallocation if it is marked <code>noexcept</code>; otherwise they fall back to copying to preserve the strong exception guarantee.</p>
+<h2 id="when-to-choose-stdexpected-vs-exceptions"><a class="header" href="#when-to-choose-stdexpected-vs-exceptions">When to Choose <code>std::expected</code> vs. Exceptions</a></h2>
+<ul>
+<li>Use <strong><code>std::expected&lt;T, E&gt;</code></strong> when failure is a normal, anticipated outcome (parsing user input, opening a file, network timeouts, API boundaries).</li>
+<li>Use <strong>exceptions</strong> when failure is truly exceptional (out of memory, invariant violations deep inside an operator or constructor that cannot return <code>std::expected</code>).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="diagnostics-stdunreachable-and-stdstacktrace"><a class="header" href="#diagnostics-stdunreachable-and-stdstacktrace">Diagnostics, <code>std::unreachable</code>, and <code>std::stacktrace</code></a></h1>
+<h2 id="stdunreachable-c23-utility"><a class="header" href="#stdunreachable-c23-utility"><code>std::unreachable()</code> (C++23, <code>&lt;utility&gt;</code>)</a></h2>
+<p><code>std::unreachable()</code> tells the compiler that execution can never reach a particular line. Be very careful: enum values can still be created by casts, even when they do not match a named enumerator. For code that accepts an arbitrary enum value, handle the unexpected case explicitly:</p>
+<pre><code class="language-cpp">#include &lt;stdexcept&gt;
+
+enum class Color { Red, Green, Blue };
+
+int channel_index(Color c) {
+	switch (c) {
+	case Color::Red:
+		return 0;
+	case Color::Green:
+		return 1;
+	case Color::Blue:
+		return 2;
+	}
+	throw std::invalid_argument("Unknown color");
+}
+</code></pre>
+<p>If you can prove that a code path truly cannot be reached, <code>std::unreachable()</code> (C++23, <code>&lt;utility&gt;</code>) can help the compiler optimize it. <strong>Executing it causes undefined behavior</strong>, so use it only with a guarantee that every caller respects.</p>
+<h2 id="stdstacktrace-c23-stacktrace"><a class="header" href="#stdstacktrace-c23-stacktrace"><code>std::stacktrace</code> (C++23, <code>&lt;stacktrace&gt;</code>)</a></h2>
+<p>C++23 standardizes portable call-stack inspection without platform-specific <code>backtrace()</code> or Win32 <code>CaptureStackBackTrace</code>:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;stacktrace&gt;
+
+void report_issue() {
+	auto trace = std::stacktrace::current();
+	std::println("Call stack:\n{}", trace);
+}
+
+int main() {
+	report_issue();
+}
+</code></pre>
+<p>On GCC/libstdc++, link with <code>-lstdc++exp</code> (or <code>-lstdc++_libbacktrace</code> on GCC 13) to enable symbol resolution in <code>&lt;stacktrace&gt;</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="generic-types-concepts-and-templates"><a class="header" href="#generic-types-concepts-and-templates">Generic Types, Concepts, and Templates</a></h1>
+<p>Templates let you write algorithms and data structures once and instantiate them for any type with zero runtime overhead. Historically, template errors were notoriously long and unreadable. C++20/23 <strong>Concepts</strong> fix this by letting you state type requirements explicitly—much like Rust’s trait bounds.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="function-and-class-templates"><a class="header" href="#function-and-class-templates">Function and Class Templates</a></h1>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+
+template &lt;typename T&gt;
+T largest(const T&amp; a, const T&amp; b) {
+	return (a &lt; b) ? b : a;
+}
+
+template &lt;typename T, typename U&gt;
+struct Pair {
+	T first;
+	U second;
+};
+
+int main() {
+	std::println("largest int: {}", largest(10, 25));
+	std::println("largest double: {}", largest(3.14, 2.71));
+
+	Pair p{42, std::string{"answer"}};
+	std::println("Pair({}, {})", p.first, p.second);
+}
+</code></pre>
+<p>Notice <code>Pair p{42, std::string{"answer"}};</code>—you did not have to spell <code>Pair&lt;int, std::string&gt;</code>. <strong>CTAD</strong> (Class Template Argument Deduction) deduces template arguments from constructor or aggregate initializers automatically.</p>
+<p>Because the compiler generates specialized machine code for each concrete type at compile time (monomorphization), templates carry zero dynamic dispatch overhead.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="concepts-and-requires-clauses"><a class="header" href="#concepts-and-requires-clauses">Concepts and <code>requires</code> Clauses</a></h1>
+<p>A <strong>concept</strong> is a named compile-time predicate on template arguments. The <code>&lt;concepts&gt;</code> header provides standard concepts like <code>std::integral</code>, <code>std::floating_point</code>, <code>std::totally_ordered</code>, and <code>std::invocable</code>, and you can define your own:</p>
+<pre><code class="language-cpp">#include &lt;concepts&gt;
+#include &lt;print&gt;
+
+template &lt;typename T&gt;
+concept Numeric = std::integral&lt;T&gt; || std::floating_point&lt;T&gt;;
+
+template &lt;Numeric T&gt;
+T clamp_zero(T value) {
+	return value &lt; T{0} ? T{0} : value;
+}
+
+auto add(Numeric auto a, Numeric auto b) {
+	return a + b;
+}
+
+int main() {
+	std::println("clamp_zero(-5) = {}", clamp_zero(-5));
+	std::println("add(2, 3.5) = {}", add(2, 3.5));
+}
+</code></pre>
+<p>Look at the two ways to apply a concept:</p>
+<ol>
+<li><code>template &lt;Numeric T&gt;</code> constrains <code>T</code> directly in the template parameter list.</li>
+<li><code>Numeric auto a</code> is an <strong>abbreviated function template</strong>—concise, readable, and completely type-checked.</li>
+</ol>
+<p>You can also define structural concepts with a <code>requires</code> expression that checks valid operations and return types:</p>
+<pre><code class="language-cpp">#include &lt;concepts&gt;
+#include &lt;string&gt;
+
+template &lt;typename T&gt;
+concept Printable = requires(const T&amp; obj) {
+	{ obj.summary() } -&gt; std::convertible_to&lt;std::string&gt;;
+};
+</code></pre>
+<p>If someone passes a type that lacks <code>.summary()</code>, the compiler prints a single clean error saying the <code>Printable</code> constraint was not satisfied.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="variadic-templates-and-fold-expressions"><a class="header" href="#variadic-templates-and-fold-expressions">Variadic Templates and Fold Expressions</a></h1>
+<p>Variadic templates accept any number of arguments of any types. Combined with <strong>fold expressions</strong>, they let you process parameter packs cleanly without recursive template boilerplate:</p>
+<pre><code class="language-cpp">#include &lt;print&gt;
+
+template &lt;typename... Args&gt;
+auto sum_all(Args... args) {
+	return (args + ... + 0);
+}
+
+template &lt;typename... Args&gt;
+void print_lines(const Args&amp;... args) {
+	(std::println("- {}", args), ...);
+}
+
+int main() {
+	std::println("sum = {}", sum_all(1, 2, 3, 4, 5));
+	print_lines("C++23", 42, 3.14);
+}
+</code></pre>
+<ul>
+<li><code>(args + ... + 0)</code> is a binary right fold that expands to <code>(1 + (2 + (3 + (4 + (5 + 0)))))</code>, safely returning <code>0</code> even if <code>sum_all()</code> is called with zero arguments.</li>
+<li><code>(std::println("- {}", args), ...)</code> folds over the comma operator to invoke <code>std::println</code> once per argument in left-to-right order.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="writing-automated-tests"><a class="header" href="#writing-automated-tests">Writing Automated Tests</a></h1>
+<p>Correctness in C++23 relies on two layers of verification: compile-time checks (<code>static_assert</code>) and runtime automated tests paired with compiler sanitizers.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="compile-time-checks-and-unit-tests"><a class="header" href="#compile-time-checks-and-unit-tests">Compile-Time Checks and Unit Tests</a></h1>
+<h2 id="static_assert-and-c23-deferred-failure"><a class="header" href="#static_assert-and-c23-deferred-failure"><code>static_assert</code> and C++23 Deferred Failure</a></h2>
+<p>Whenever a function is <code>constexpr</code>, you can test it directly at <strong>compile time</strong> with <code>static_assert</code>:</p>
+<pre><code class="language-cpp">constexpr int factorial(int n) {
+	int res = 1;
+	for (int i = 2; i &lt;= n; ++i) {
+		res *= i;
+	}
+	return res;
+}
+
+static_assert(factorial(0) == 1);
+static_assert(factorial(5) == 120);
+</code></pre>
+<p>C++23 also fixes a classic template annoyance: <code>static_assert(false, "Unsupported type");</code> inside an <code>if constexpr</code> <code>else</code> branch now only triggers if that branch is actually instantiated!</p>
+<h2 id="structuring-runtime-unit-tests"><a class="header" href="#structuring-runtime-unit-tests">Structuring Runtime Unit Tests</a></h2>
+<p>C++ does not bundle a single test runner in the standard library; most teams use <strong>Catch2</strong>, <strong>GoogleTest</strong>, or <strong>doctest</strong>, or a tiny zero-dependency test driver for small projects:</p>
+<pre><code class="language-cpp">#include &lt;cstdlib&gt;
+#include &lt;print&gt;
+#include &lt;source_location&gt;
+
+void expect(bool condition,
+	std::source_location loc = std::source_location::current()) {
+	if (!condition) {
+		std::println("FAILED at {}:{}", loc.file_name(), loc.line());
+		std::exit(1);
+	}
+}
+
+int add(int a, int b) {
+	return a + b;
+}
+
+int main() {
+	expect(add(2, 2) == 4);
+	expect(add(-1, 1) == 0);
+	std::println("All tests passed.");
+}
+</code></pre>
+<p><code>std::source_location::current()</code> captures the caller’s file name and line number automatically—replacing <code>__FILE__</code> and <code>__LINE__</code> macros with type-safe C++.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sanitizers-and-undefined-behavior-detection"><a class="header" href="#sanitizers-and-undefined-behavior-detection">Sanitizers and Undefined Behavior Detection</a></h1>
+<p>Because C++ does not have a runtime borrow checker, <strong>compiler sanitizers</strong> are an essential part of every test run. Both GCC and Clang include them out of the box:</p>
+<ul>
+<li><strong>AddressSanitizer (<code>-fsanitize=address</code>)</strong>: Detects out-of-bounds array accesses, use-after-free, use-after-return, and memory leaks.</li>
+<li><strong>UndefinedBehaviorSanitizer (<code>-fsanitize=undefined</code>)</strong>: Detects signed integer overflow, null pointer dereferences, misaligned accesses, and invalid shifts.</li>
+<li><strong>ThreadSanitizer (<code>-fsanitize=thread</code>)</strong>: Detects data races across threads (cannot be combined with ASan in the same binary).</li>
+</ul>
+<p>Run your test suite with ASan and UBSan enabled during development:</p>
+<pre><code class="language-zsh">g++ -std=c++23 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer tests.cpp -o tests
+./tests
+</code></pre>
+<p>Make running sanitized builds a routine step in your workflow—they catch lifetime and memory errors immediately with exact stack traces.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="an-io-project-building-a-command-line-program-minigrep"><a class="header" href="#an-io-project-building-a-command-line-program-minigrep">An I/O Project: Building a Command-Line Program (<code>minigrep</code>)</a></h1>
+<p>Just as Chapter 12 of <em>The Rust Programming Language</em> ties together I/O, error handling, and modularity by building <code>minigrep</code>, let’s build a clean C++23 version of <code>minigrep</code>. It takes a search query and a file path on the command line, reads the file, and prints every line containing the query—with optional case-insensitive matching via an environment flag (<code>IGNORE_CASE</code>).</p>
+<h2 id="step-1-parsing-arguments-into-a-config-struct"><a class="header" href="#step-1-parsing-arguments-into-a-config-struct">Step 1: Parsing Arguments into a <code>Config</code> Struct</a></h2>
+<p>Rather than indexing raw <code>char* argv[]</code> directly throughout <code>main</code>, wrap <code>(argc, argv)</code> in a <code>std::span</code> and return <code>std::expected&lt;Config, std::string&gt;</code>:</p>
+<pre><code class="language-cpp">#include &lt;cstdlib&gt;
+#include &lt;expected&gt;
+#include &lt;fstream&gt;
+#include &lt;print&gt;
+#include &lt;span&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+#include &lt;vector&gt;
+
+struct Config {
+	std::string query;
+	std::string file_path;
+	bool ignore_case = false;
+
+	static std::expected&lt;Config, std::string&gt; parse(std::span&lt;char*&gt; args) {
+		if (args.size() &lt; 3) {
+			return std::unexpected("Usage: minigrep &lt;query&gt; &lt;file_path&gt;");
+		}
+		return Config{
+			.query = args[1],
+			.file_path = args[2],
+			.ignore_case = std::getenv("IGNORE_CASE") != nullptr,
+		};
+	}
+};
+</code></pre>
+<p>Look how clean that is: <code>Config::parse</code> validates argument count, reads the optional <code>IGNORE_CASE</code> environment variable, and returns either a populated <code>Config</code> or a user-friendly usage message.</p>
+<h2 id="step-2-reading-the-file-and-searching-lines"><a class="header" href="#step-2-reading-the-file-and-searching-lines">Step 2: Reading the File and Searching Lines</a></h2>
+<p>Next, separate file reading from the pure search logic so the search function is trivial to unit-test without touching the filesystem:</p>
+<pre><code class="language-cpp">std::expected&lt;std::string, std::string&gt; read_file(const std::string&amp; path) {
+	std::ifstream file(path);
+	if (!file) {
+		return std::unexpected("Could not open file: " + path);
+	}
+	std::ostringstream buffer;
+	buffer &lt;&lt; file.rdbuf();
+	return buffer.str();
+}
+
+std::string to_lower_ascii(std::string_view input) {
+	std::string out(input);
+	for (char&amp; ch : out) {
+		if (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z') {
+			ch = static_cast&lt;char&gt;(ch - 'A' + 'a');
+		}
+	}
+	return out;
+}
+
+std::vector&lt;std::string_view&gt; search_lines(std::string_view query,
+	std::string_view contents,
+	bool ignore_case) {
+	std::vector&lt;std::string_view&gt; matches;
+	std::string lowered_query = ignore_case ? to_lower_ascii(query) : std::string{};
+
+	std::size_t start = 0;
+	while (start &lt;= contents.size()) {
+		std::size_t end = contents.find('\n', start);
+		std::string_view line = (end == std::string_view::npos)
+			? contents.substr(start)
+			: contents.substr(start, end - start);
+
+		bool matched = ignore_case
+			? to_lower_ascii(line).contains(lowered_query)
+			: line.contains(query);
+
+		if (matched) {
+			matches.push_back(line);
+		}
+
+		if (end == std::string_view::npos) {
+			break;
+		}
+		start = end + 1;
+	}
+	return matches;
+}
+</code></pre>
+<p>Notice two idiomatic C++23 touches:</p>
+<ul>
+<li><code>search_lines</code> returns a vector of views into <code>contents</code>. The views do not copy the matching lines, but the vector and case-insensitive matching may allocate memory. Keep <code>contents</code> alive while using the views.</li>
+<li><code>line.contains(query)</code> uses C++23’s <code>std::string_view::contains</code>.</li>
+</ul>
+<h2 id="step-3-wiring-main-together"><a class="header" href="#step-3-wiring-main-together">Step 3: Wiring <code>main</code> Together</a></h2>
+<pre><code class="language-cpp">int main(int argc, char* argv[]) {
+	auto config = Config::parse({argv, static_cast&lt;std::size_t&gt;(argc)});
+	if (!config) {
+		std::println(stderr, "{}", config.error());
+		return 1;
+	}
+
+	auto contents = read_file(config-&gt;file_path);
+	if (!contents) {
+		std::println(stderr, "Application error: {}", contents.error());
+		return 1;
+	}
+
+	for (std::string_view line : search_lines(config-&gt;query, *contents, config-&gt;ignore_case)) {
+		std::println("{}", line);
+	}
+}
+</code></pre>
+<p>Notice <code>std::println(stderr, ...)</code>—<code>&lt;print&gt;</code> supports writing directly to any <code>FILE*</code> stream (such as <code>stderr</code>) so error messages never pollute piped standard output.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="functional-features-lambdas-ranges-and-coroutines"><a class="header" href="#functional-features-lambdas-ranges-and-coroutines">Functional Features: Lambdas, Ranges, and Coroutines</a></h1>
+<p>C++23 makes functional-style data pipelines both expressive and fast—compiling down to the same tight loops you would write by hand:</p>
+<ul>
+<li><strong>Lambdas</strong> (including C++23 <code>static</code> lambdas, recursive lambdas via deducing <code>this</code>, and <code>std::move_only_function</code>)</li>
+<li><strong>Ranges and C++23 Views</strong> (<code>zip</code>, <code>enumerate</code>, <code>chunk</code>, <code>slide</code>, <code>stride</code>, <code>cartesian_product</code>, <code>join_with</code>, <code>std::ranges::fold_left</code>, and <code>std::ranges::to</code>)</li>
+<li><strong>Lazy Coroutine Generators</strong> with C++23’s <code>std::generator&lt;T&gt;</code></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="lambdas-and-stdmove_only_function"><a class="header" href="#lambdas-and-stdmove_only_function">Lambdas and <code>std::move_only_function</code></a></h1>
+<p>A lambda is an anonymous function object created inline. C++23 enhances lambdas in three practical ways:</p>
+<ol>
+<li><strong>Optional <code>()</code></strong>: If a lambda takes no parameters, you can omit <code>()</code> even with specifiers like <code>mutable</code> or <code>static</code>: <code>[x] mutable { return ++x; }</code>.</li>
+<li><strong><code>static</code> lambdas</strong>: Captureless lambdas can be marked <code>static</code> so <code>operator()</code> takes no <code>this</code> pointer.</li>
+<li><strong>Recursive lambdas with deducing <code>this</code></strong>: A lambda can name itself via <code>this auto self</code> without <code>std::function</code> overhead!</li>
+</ol>
+<pre><code class="language-cpp">#include &lt;functional&gt;
+#include &lt;memory&gt;
+#include &lt;print&gt;
+
+int main() {
+	auto fib = [](this auto self, int n) -&gt; int {
+		if (n &lt;= 1) {
+			return n;
+		}
+		return self(n - 1) + self(n - 2);
+	};
+
+	std::println("fib(10) = {}", fib(10));
+
+	auto ptr = std::make_unique&lt;int&gt;(42);
+	std::move_only_function&lt;int()&gt; task = [p = std::move(ptr)]() {
+		return *p;
+	};
+
+	std::println("task() = {}", task());
+}
+</code></pre>
+<h2 id="why-stdmove_only_function-c23-functional-matters"><a class="header" href="#why-stdmove_only_function-c23-functional-matters">Why <code>std::move_only_function</code> (C++23, <code>&lt;functional&gt;</code>) Matters</a></h2>
+<p>Traditional <code>std::function</code> requires every stored callable to be <strong>copyable</strong>, which prevented storing lambdas that capture a <code>std::unique_ptr</code> or <code>std::packaged_task</code>. C++23’s <code>std::move_only_function</code> lifts that restriction—it also supports <code>const</code>, <code>noexcept</code>, and ref-qualified signatures (such as <code>std::move_only_function&lt;void() const noexcept&gt;</code>).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="ranges-and-c23-views"><a class="header" href="#ranges-and-c23-views">Ranges and C++23 Views</a></h1>
+<p>C++20 introduced <code>&lt;ranges&gt;</code> with pipe syntax (<code>|</code>) and lazy views (<code>filter</code>, <code>transform</code>, <code>take</code>). C++23 turns Ranges into a complete daily toolkit by adding:</p>
+<ul>
+<li><strong><code>std::views::zip</code></strong> and <strong><code>zip_transform</code></strong>: Iterate multiple ranges in lockstep.</li>
+<li><strong><code>std::views::enumerate</code></strong>: Pair each element with its 0-based index.</li>
+<li><strong><code>std::views::chunk(n)</code></strong> and <strong><code>chunk_by(pred)</code></strong>: Split a range into non-overlapping chunks.</li>
+<li><strong><code>std::views::slide(n)</code></strong> and <strong><code>adjacent&lt;N&gt;</code></strong> (<code>pairwise</code>): Sliding windows over elements.</li>
+<li><strong><code>std::views::stride(n)</code></strong>: Step through every $n$-th element.</li>
+<li><strong><code>std::views::cartesian_product</code></strong>: All combinations across multiple ranges.</li>
+<li><strong><code>std::views::join_with(delim)</code></strong>: Flatten nested ranges with a delimiter.</li>
+<li><strong><code>std::views::repeat(val)</code></strong>: Infinite (or bounded) repetition of a value.</li>
+<li><strong><code>std::ranges::to&lt;Container&gt;()</code></strong>: Materialize any lazy view directly into a <code>std::vector</code>, <code>std::set</code>, <code>std::string</code>, etc.</li>
+<li><strong><code>std::ranges::fold_left</code> / <code>fold_right</code></strong>: Constrained range reductions.</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;algorithm&gt;
+#include &lt;print&gt;
+#include &lt;ranges&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; nums{1, 2, 3, 4, 5, 6};
+
+	auto evens_squared = nums
+		| std::views::filter([](int x) { return x % 2 == 0; })
+		| std::views::transform([](int x) { return x * x; })
+		| std::ranges::to&lt;std::vector&gt;();
+
+	std::println("evens_squared = {}", evens_squared);
+
+	std::vector&lt;std::string&gt; names{"Alice", "Bob", "Carol"};
+	for (auto [idx, name] : std::views::enumerate(names)) {
+		std::println("{}: {}", idx, name);
+	}
+
+	int total = std::ranges::fold_left(evens_squared, 0, std::plus&lt;&gt;{});
+	std::println("sum = {}", total);
+}
+</code></pre>
+<p>Views are <strong>lazy</strong>: <code>filter</code> and <code>transform</code> allocate no intermediate vectors. Only when <code>std::ranges::to&lt;std::vector&gt;()</code> runs—or when a <code>for</code> loop iterates the view—are the elements computed on demand.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="lazy-sequences-with-stdgenerator"><a class="header" href="#lazy-sequences-with-stdgenerator">Lazy Sequences with <code>std::generator</code></a></h1>
+<p>C++20 added low-level coroutine machinery (<code>co_yield</code>, <code>co_await</code>, <code>co_return</code>), but left out standard coroutine types. C++23 ships the first standard coroutine type: <strong><code>std::generator&lt;T&gt;</code></strong> in <code>&lt;generator&gt;</code>.</p>
+<pre><code class="language-cpp">#include &lt;generator&gt;
+#include &lt;limits&gt;
+#include &lt;print&gt;
+#include &lt;ranges&gt;
+
+std::generator&lt;int&gt; fibonacci() {
+	int a = 0;
+	int b = 1;
+	while (true) {
+		co_yield a;
+		// Stop before adding two values would overflow int.
+		if (a &gt; std::numeric_limits&lt;int&gt;::max() - b) {
+			co_return;
+		}
+		int next = a + b;
+		a = b;
+		b = next;
+	}
+}
+
+int main() {
+	for (int n : fibonacci() | std::views::take(10)) {
+		std::print("{} ", n);
+	}
+	std::println("");
+}
+</code></pre>
+<p>Each time the loop asks for another number, <code>fibonacci()</code> continues from <code>co_yield a</code>, calculates the next value, and pauses again. The generator works with range tools such as <code>std::views::take</code>, <code>filter</code>, and <code>transform</code>. This example stops before an <code>int</code> addition could overflow. Some standard library versions still do not provide <code>&lt;generator&gt;</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="compile-time-programming"><a class="header" href="#compile-time-programming">Compile-Time Programming</a></h1>
+<p>One of C++’s defining superpowers is executing ordinary C++ code—including <code>std::vector</code>, <code>std::string</code>, <code>std::unique_ptr</code>, and algorithms—at <strong>compile time</strong>, baking computed lookup tables and validated invariants directly into the compiled binary with zero startup cost.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="constexpr-and-consteval-in-c23"><a class="header" href="#constexpr-and-consteval-in-c23"><code>constexpr</code> and <code>consteval</code> in C++23</a></h1>
+<p>C++23 relaxes several remaining limits on <code>constexpr</code> functions and adds <code>constexpr</code> support to more of the standard library:</p>
+<ul>
+<li><strong><code>constexpr std::unique_ptr</code></strong>: Dynamic allocations inside <code>constexpr</code> functions can now use <code>std::make_unique</code> (as long as all allocated memory is freed before constant evaluation ends).</li>
+<li><strong><code>constexpr std::bitset</code></strong> and <strong><code>constexpr std::to_chars</code> / <code>std::from_chars</code></strong> (for integers).</li>
+<li><strong><code>constexpr</code> <code>&lt;cmath&gt;</code> functions</strong> (such as <code>std::abs</code>, <code>std::fmod</code>, <code>std::floor</code>, <code>std::ceil</code>, <code>std::trunc</code>, <code>std::round</code>).</li>
+<li><strong>Non-literal variables and <code>static constexpr</code> variables</strong> are now permitted inside <code>constexpr</code> functions (as long as non-literal paths aren’t executed during constant evaluation).</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;memory&gt;
+#include &lt;print&gt;
+
+consteval int sum_dynamic_at_compile_time(int n) {
+	auto ptr = std::make_unique&lt;int&gt;(0);
+	for (int i = 1; i &lt;= n; ++i) {
+		*ptr += i;
+	}
+	return *ptr;
+}
+
+int main() {
+	constexpr int total = sum_dynamic_at_compile_time(100);
+	static_assert(total == 5050);
+	std::println("Compile-time sum(1..100) = {}", total);
+}
+</code></pre>
+<p>Use <strong><code>consteval</code></strong> when a function <em>must</em> run at compile time (for example, validating a format string or building a compile-time lookup table). Use <strong><code>constexpr</code></strong> when a function should work at both compile time and runtime.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="type-traits-and-metaprogramming"><a class="header" href="#type-traits-and-metaprogramming">Type Traits and Metaprogramming</a></h1>
+<p><code>&lt;type_traits&gt;</code> lets you inspect and transform types at compile time. Pair type traits with <code>if constexpr</code> to write clean generic code that adapts to each type’s capabilities.</p>
+<p>C++23 adds several useful traits:</p>
+<ul>
+<li><code>std::is_scoped_enum_v&lt;T&gt;</code>: Distinguishes <code>enum class</code> from unscoped <code>enum</code>.</li>
+<li><code>std::is_implicit_lifetime_v&lt;T&gt;</code>: Checks whether a type supports implicit object creation (important for raw memory / <code>std::start_lifetime_as</code>).</li>
+<li><code>std::reference_constructs_from_temporary_v&lt;T, U&gt;</code> and <code>std::reference_converts_from_temporary_v&lt;T, U&gt;</code>: Helps library authors prevent dangling references bound to temporaries.</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;print&gt;
+#include &lt;type_traits&gt;
+#include &lt;utility&gt;
+
+enum class Mode { Fast, Safe };
+
+template &lt;typename T&gt;
+void print_info(T value) {
+	if constexpr (std::is_scoped_enum_v&lt;T&gt;) {
+		std::println("Scoped enum underlying value: {}", std::to_underlying(value));
+	} else {
+		std::println("Regular value: {}", value);
+	}
+}
+
+int main() {
+	print_info(Mode::Safe);
+	print_info(42);
+}
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="smart-pointers-and-resource-management"><a class="header" href="#smart-pointers-and-resource-management">Smart Pointers and Resource Management</a></h1>
+<p>Smart pointers (<code>&lt;memory&gt;</code>) encode ownership directly in the type system so heap allocations and C handles are never leaked or double-freed.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stdunique_ptr-stdshared_ptr-and-stdweak_ptr"><a class="header" href="#stdunique_ptr-stdshared_ptr-and-stdweak_ptr"><code>std::unique_ptr</code>, <code>std::shared_ptr</code>, and <code>std::weak_ptr</code></a></h1>
+<h2 id="stdunique_ptrt-exclusive-ownership"><a class="header" href="#stdunique_ptrt-exclusive-ownership"><code>std::unique_ptr&lt;T&gt;</code>: Exclusive Ownership</a></h2>
+<p><code>std::unique_ptr&lt;T&gt;</code> is the C++ equivalent of Rust’s <code>Box&lt;T&gt;</code>. It has zero size or speed overhead over a raw pointer, cannot be copied (only moved), and frees its object automatically when it leaves scope:</p>
+<pre><code class="language-cpp">#include &lt;memory&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+
+struct Node {
+	std::string name;
+	std::unique_ptr&lt;Node&gt; next;
+};
+
+int main() {
+	auto head = std::make_unique&lt;Node&gt;(Node{"first", nullptr});
+	head-&gt;next = std::make_unique&lt;Node&gt;(Node{"second", nullptr});
+
+	std::println("{} -&gt; {}", head-&gt;name, head-&gt;next-&gt;name);
+}
+</code></pre>
+<p>Always construct smart pointers with <code>std::make_unique</code> and <code>std::make_shared</code> instead of raw <code>new</code>.</p>
+<h2 id="stdshared_ptrt-and-stdweak_ptrt-shared-ownership"><a class="header" href="#stdshared_ptrt-and-stdweak_ptrt-shared-ownership"><code>std::shared_ptr&lt;T&gt;</code> and <code>std::weak_ptr&lt;T&gt;</code>: Shared Ownership</a></h2>
+<p>Use <code>std::shared_ptr&lt;T&gt;</code> (analogous to Rust’s <code>Arc&lt;T&gt;</code>, since its reference count is atomic and thread-safe) only when multiple owners genuinely share lifetime responsibility. Break cyclic references (such as parent-child graphs or caches) with <code>std::weak_ptr&lt;T&gt;</code>, calling <code>.lock()</code> to temporarily obtain a <code>std::shared_ptr&lt;T&gt;</code> if the object is still alive.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="c-interop-pointers-and-explicit-lifetimes"><a class="header" href="#c-interop-pointers-and-explicit-lifetimes">C Interop Pointers and Explicit Lifetimes</a></h1>
+<h2 id="stdout_ptr-and-stdinout_ptr-c23-memory"><a class="header" href="#stdout_ptr-and-stdinout_ptr-c23-memory"><code>std::out_ptr</code> and <code>std::inout_ptr</code> (C++23, <code>&lt;memory&gt;</code>)</a></h2>
+<p>Many C libraries allocate handles via out-parameters (<code>int open_handle(Handle** out);</code>). Before C++23, bridging them into <code>std::unique_ptr</code> required awkward temporary raw pointers. C++23’s <code>std::out_ptr</code> and <code>std::inout_ptr</code> automate this safely:</p>
+<pre><code class="language-cpp">#include &lt;cstdio&gt;
+#include &lt;memory&gt;
+
+struct FileDeleter {
+	void operator()(std::FILE* f) const {
+		if (f) {
+			std::fclose(f);
+		}
+	}
+};
+
+int fake_c_open(std::FILE** out) {
+	*out = std::tmpfile();
+	return *out ? 0 : -1;
+}
+
+int main() {
+	std::unique_ptr&lt;std::FILE, FileDeleter&gt; file;
+	if (fake_c_open(std::out_ptr(file)) == 0) {
+		std::fputs("C++23 out_ptr works!\n", file.get());
+	}
+}
+</code></pre>
+<p>When the temporary returned by <code>std::out_ptr(file)</code> is destroyed at the end of the call, it automatically resets <code>file</code> with the pointer written by <code>fake_c_open</code>—and <code>FileDeleter</code> closes it on scope exit.</p>
+<h2 id="stdstart_lifetime_ast-c23-memory"><a class="header" href="#stdstart_lifetime_ast-c23-memory"><code>std::start_lifetime_as&lt;T&gt;</code> (C++23, <code>&lt;memory&gt;</code>)</a></h2>
+<p>When reading binary packets from a socket or memory-mapped file into a raw <code>std::byte</code> buffer, casting directly to <code>Header*</code> previously risked strict-aliasing undefined behavior. C++23’s <code>std::start_lifetime_as&lt;T&gt;(ptr)</code> begins the lifetime of an implicit-lifetime type <code>T</code> in place without overwriting the underlying bytes.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="fearless-concurrency"><a class="header" href="#fearless-concurrency">Fearless Concurrency</a></h1>
+<p>C++23 provides structured, RAII-based concurrency primitives in <code>&lt;thread&gt;</code>, <code>&lt;stop_token&gt;</code>, <code>&lt;mutex&gt;</code>, <code>&lt;atomic&gt;</code>, <code>&lt;latch&gt;</code>, <code>&lt;barrier&gt;</code>, <code>&lt;semaphore&gt;</code>, and <code>&lt;execution&gt;</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stdjthread-and-cooperative-cancellation"><a class="header" href="#stdjthread-and-cooperative-cancellation"><code>std::jthread</code> and Cooperative Cancellation</a></h1>
+<p>Always prefer <strong><code>std::jthread</code></strong> (joining thread) over legacy <code>std::thread</code>. A <code>std::jthread</code> automatically joins in its destructor (preventing accidental <code>std::terminate</code> crashes) and carries a built-in <strong><code>std::stop_token</code></strong> for cooperative cancellation:</p>
+<pre><code class="language-cpp">#include &lt;chrono&gt;
+#include &lt;print&gt;
+#include &lt;stop_token&gt;
+#include &lt;thread&gt;
+
+using namespace std::chrono_literals;
+
+void worker(std::stop_token st) {
+	int step = 0;
+	while (!st.stop_requested()) {
+		std::println("Worker tick {}", ++step);
+		std::this_thread::sleep_for(50ms);
+	}
+	std::println("Worker stopped cleanly.");
+}
+
+int main() {
+	std::jthread t(worker);
+	std::this_thread::sleep_for(130ms);
+	t.request_stop();
+}
+</code></pre>
+<p>When <code>main</code> exits (or calls <code>t.request_stop()</code>), <code>st.stop_requested()</code> becomes <code>true</code>, the worker exits its loop cleanly, and <code>t</code>’s destructor waits for the thread to finish.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="mutexes-atomics-latches-and-semaphores"><a class="header" href="#mutexes-atomics-latches-and-semaphores">Mutexes, Atomics, Latches, and Semaphores</a></h1>
+<h2 id="avoiding-deadlocks-with-stdscoped_lock"><a class="header" href="#avoiding-deadlocks-with-stdscoped_lock">Avoiding Deadlocks with <code>std::scoped_lock</code></a></h2>
+<p>Prefer a lock object over calling <code>.lock()</code> and <code>.unlock()</code> yourself. <code>std::scoped_lock</code> unlocks automatically when it goes out of scope. When given several mutexes, it uses a deadlock-avoidance algorithm to lock them together, although acquisition is not one atomic operation. <code>std::unique_lock</code> is useful with condition variables.</p>
+<pre><code class="language-cpp">#include &lt;mutex&gt;
+#include &lt;print&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::mutex mtx;
+	int counter = 0;
+
+	{
+		std::vector&lt;std::jthread&gt; threads;
+		for (int i = 0; i &lt; 4; ++i) {
+			threads.emplace_back([&amp;]() {
+				for (int j = 0; j &lt; 1000; ++j) {
+					std::scoped_lock lock(mtx);
+					++counter;
+				}
+			});
+		}
+	}
+
+	std::println("Final counter: {}", counter);
+}
+</code></pre>
+<h2 id="atomics-and-coordination-primitives"><a class="header" href="#atomics-and-coordination-primitives">Atomics and Coordination Primitives</a></h2>
+<ul>
+<li><strong><code>std::atomic&lt;T&gt;</code></strong>: Lets threads read and update supported values atomically. Operations are not guaranteed to be lock-free. Check <code>is_lock_free()</code> when this matters. By default, operations use <code>std::memory_order::seq_cst</code>.</li>
+<li><strong><code>std::latch</code></strong>: Single-use countdown barrier—great for waiting until $N$ worker threads finish initialization.</li>
+<li><strong><code>std::barrier</code></strong>: Reusable multi-phase synchronization barrier with an optional completion callback.</li>
+<li><strong><code>std::counting_semaphore</code></strong>: Bounds concurrent access to a fixed pool of resources (such as database connections).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="parallel-algorithms"><a class="header" href="#parallel-algorithms">Parallel Algorithms</a></h1>
+<p>Many algorithms in <code>&lt;algorithm&gt;</code> and <code>&lt;numeric&gt;</code> accept an execution policy from <code>&lt;execution&gt;</code>:</p>
+<ul>
+<li><code>std::execution::seq</code>: Sequential execution.</li>
+<li><code>std::execution::par</code>: Parallel execution across threads.</li>
+<li><code>std::execution::par_unseq</code>: Parallel + SIMD vectorized execution.</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;algorithm&gt;
+#include &lt;execution&gt;
+#include &lt;numeric&gt;
+#include &lt;print&gt;
+#include &lt;vector&gt;
+
+int main() {
+	std::vector&lt;int&gt; data(1'000'000);
+	std::iota(data.begin(), data.end(), 1);
+
+	long long sum = std::reduce(std::execution::par_unseq, data.begin(), data.end(), 0LL);
+	std::println("Parallel sum: {}", sum);
+}
+</code></pre>
+<p>Use <code>std::reduce</code> instead of <code>std::accumulate</code> when parallelizing reductions, because <code>std::reduce</code> is allowed to reorder associative operations across threads. (On Linux/GCC, link with <code>-ltbb</code> when using parallel policies.)</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="object-oriented-programming-and-value-polymorphism"><a class="header" href="#object-oriented-programming-and-value-polymorphism">Object-Oriented Programming and Value Polymorphism</a></h1>
+<p>C++ supports classic runtime inheritance (<code>virtual</code> functions), but modern C++23 encourages choosing the <strong>lightest</strong> form of polymorphism that fits your problem:</p>
+<ol>
+<li><strong>Static polymorphism (Concepts + Templates / Deducing <code>this</code>)</strong>: Zero runtime overhead when types are known at compile time.</li>
+<li><strong>Closed-set runtime polymorphism (<code>std::variant</code> + <code>std::visit</code>)</strong>: Value semantics, stack allocation, and exhaustive dispatch when the set of types is fixed.</li>
+<li><strong>Open-set runtime polymorphism (<code>virtual</code> interfaces + <code>std::unique_ptr</code>)</strong>: Extensible plugin hierarchies where callers can add new types without recompiling your library.</li>
+</ol>
+<h2 id="clean-virtual-interfaces"><a class="header" href="#clean-virtual-interfaces">Clean <code>virtual</code> Interfaces</a></h2>
+<p>When you do use inheritance, follow four strict rules:</p>
+<ul>
+<li>Always give polymorphic base classes a <code>virtual ~Base() = default;</code> destructor.</li>
+<li>Always mark overriding methods <code>override</code> (or <code>final</code>) so the compiler catches signature mismatches.</li>
+<li>Delete or protect copy operations on polymorphic bases to prevent object slicing.</li>
+<li>Store polymorphic objects via <code>std::unique_ptr&lt;Base&gt;</code>, never by value in a <code>std::vector&lt;Base&gt;</code>.</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;memory&gt;
+#include &lt;print&gt;
+#include &lt;vector&gt;
+
+struct Drawable {
+	virtual ~Drawable() = default;
+	virtual void draw() const = 0;
+};
+
+struct Button final : Drawable {
+	void draw() const override {
+		std::println("[Button]");
+	}
+};
+
+struct TextBox final : Drawable {
+	void draw() const override {
+		std::println("[TextBox]");
+	}
+};
+
+int main() {
+	std::vector&lt;std::unique_ptr&lt;Drawable&gt;&gt; widgets;
+	widgets.push_back(std::make_unique&lt;Button&gt;());
+	widgets.push_back(std::make_unique&lt;TextBox&gt;());
+
+	for (const auto&amp; w : widgets) {
+		w-&gt;draw();
+	}
+}
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="formatting-io-and-text-processing"><a class="header" href="#formatting-io-and-text-processing">Formatting, I/O, and Text Processing</a></h1>
+<h2 id="stdformat-stdprint-and-custom-formatters"><a class="header" href="#stdformat-stdprint-and-custom-formatters"><code>std::format</code>, <code>std::print</code>, and Custom Formatters</a></h2>
+<p>C++20’s <code>&lt;format&gt;</code> and C++23’s <code>&lt;print&gt;</code> bring Python/Rust-style formatting to C++ with compile-time format-string validation. C++23 also adds built-in formatting for <strong>ranges, tuples, and pairs</strong>, so you can print a <code>std::vector&lt;int&gt;</code> or <code>std::map&lt;std::string, int&gt;</code> directly:</p>
+<pre><code class="language-cpp">#include &lt;format&gt;
+#include &lt;map&gt;
+#include &lt;print&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct Point {
+	int x;
+	int y;
+};
+
+template &lt;&gt;
+struct std::formatter&lt;Point&gt; {
+	constexpr auto parse(std::format_parse_context&amp; ctx) {
+		return ctx.begin();
+	}
+
+	auto format(const Point&amp; p, std::format_context&amp; ctx) const {
+		return std::format_to(ctx.out(), "({}, {})", p.x, p.y);
+	}
+};
+
+int main() {
+	std::vector&lt;int&gt; nums{1, 2, 3};
+	std::map&lt;std::string, int&gt; counts{{"a", 1}, {"b", 2}};
+	Point pt{10, 20};
+
+	std::println("nums = {}", nums);
+	std::println("counts = {}", counts);
+	std::println("point = {}", pt);
+}
+</code></pre>
+<h2 id="spanstream-c23-and-filesystem"><a class="header" href="#spanstream-c23-and-filesystem"><code>&lt;spanstream&gt;</code> (C++23) and <code>&lt;filesystem&gt;</code></a></h2>
+<ul>
+<li><strong><code>&lt;spanstream&gt;</code></strong> (<code>std::ispanstream</code>, <code>std::ospanstream</code>) lets streams read or write characters in a buffer you provide through <code>std::span&lt;char&gt;</code>. The underlying character buffer is not dynamically grown by the stream, though other stream operations may still allocate memory.</li>
+<li><strong><code>&lt;filesystem&gt;</code></strong> (<code>std::filesystem::path</code>, <code>directory_iterator</code>, <code>exists</code>, <code>file_size</code>) provides portable path manipulation and directory traversal.</li>
+<li><strong>Exclusive file creation (C++23)</strong>: Open a file for output with <code>std::ios::noreplace</code> to fail if the target already exists. This is useful when you must create a new file without replacing an existing one. Check whether opening succeeded, and consult your platform’s documentation when building cross-process locking.</li>
+</ul>
+<h2 id="bit-manipulation-bit-and-stdbyteswap"><a class="header" href="#bit-manipulation-bit-and-stdbyteswap">Bit Manipulation (<code>&lt;bit&gt;</code> and <code>std::byteswap</code>)</a></h2>
+<p>C++23 adds <strong><code>std::byteswap</code></strong> to <code>&lt;bit&gt;</code>. It reverses the order of bytes in an integer. When converting to or from network byte order (big-endian), first consider your machine’s byte order using <code>std::endian::native</code>. This is simplest on ordinary little-endian and big-endian machines. Some unusual machines have mixed byte order.</p>
+<pre><code class="language-cpp">#include &lt;bit&gt;
+#include &lt;cstdint&gt;
+#include &lt;print&gt;
+
+int main() {
+	constexpr std::uint32_t value = 0x12345678u;
+	constexpr std::uint32_t swapped = std::byteswap(value);
+	std::println("0x{:08X} -&gt; 0x{:08X}", value, swapped);
+}
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="low-level-and-systems-c23"><a class="header" href="#low-level-and-systems-c23">Low-Level and Systems C++23</a></h1>
+<p>When working close to memory or calling C libraries, modern C++ provides tools that help avoid undefined behavior (code whose result the language does not define).</p>
+<h2 id="stdbit_cast-instead-of-type-punning"><a class="header" href="#stdbit_cast-instead-of-type-punning"><code>std::bit_cast</code> Instead of Type-Punning</a></h2>
+<p>Reading a <code>float</code> through a <code>std::uint32_t*</code> made using <code>reinterpret_cast</code> can break C++ type-aliasing rules and cause undefined behavior. Use <strong><code>std::bit_cast</code></strong> (<code>&lt;bit&gt;</code>) to copy the value’s bit representation into another trivially copyable type of the same size. It can work during constant evaluation when the types and values meet its requirements. Its generated machine instructions depend on the compiler and target.</p>
+<pre><code class="language-cpp">#include &lt;bit&gt;
+#include &lt;cstdint&gt;
+#include &lt;print&gt;
+
+int main() {
+	constexpr float pi = 3.14159265f;
+	constexpr auto bits = std::bit_cast&lt;std::uint32_t&gt;(pi);
+	std::println("IEEE-754 bits of pi: 0x{:08X}", bits);
+}
+</code></pre>
+<h2 id="c-interoperability"><a class="header" href="#c-interoperability">C Interoperability</a></h2>
+<p>Use <code>extern "C"</code> to give function declarations C language linkage, which normally means C-style symbol names. It does not by itself guarantee that every C and C++ type or calling convention is compatible on every platform.</p>
+<pre><code class="language-cpp">extern "C" {
+	int c_library_init(int flags);
+}
+</code></pre>
+<p>Prefer C++ <code>&lt;c*&gt;</code> headers (<code>&lt;cstdint&gt;</code>, <code>&lt;cstdio&gt;</code>, <code>&lt;cstring&gt;</code>) in C++ code. Note that C++23 un-deprecated the C compatibility headers (<code>&lt;stdint.h&gt;</code>, <code>&lt;stdio.h&gt;</code>) specifically for shared C/C++ headers, though pure C++ code should continue using the <code>&lt;c*&gt;</code> versions (or <code>import std;</code>).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="final-project-building-a-multithreaded-thread-pool"><a class="header" href="#final-project-building-a-multithreaded-thread-pool">Final Project: Building a Multithreaded Thread Pool</a></h1>
+<p>To close out the book, let’s build a small, educational C++23 <strong>thread pool</strong>. A thread pool keeps worker threads ready to run jobs. This example brings together <code>std::jthread</code>, <code>std::stop_token</code>, <code>std::condition_variable_any</code>, <code>std::mutex</code>, <code>std::move_only_function</code>, and <code>std::latch</code>.</p>
+<p>It supports move-only jobs and waits for worker threads to finish during destruction. For simplicity, callers must stop submitting jobs before destruction begins, and jobs must handle their own exceptions.</p>
+<pre><code class="language-cpp">#include &lt;condition_variable&gt;
+#include &lt;functional&gt;
+#include &lt;latch&gt;
+#include &lt;mutex&gt;
+#include &lt;print&gt;
+#include &lt;queue&gt;
+#include &lt;stdexcept&gt;
+#include &lt;stop_token&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+
+class ThreadPool {
+	std::mutex mutex_;
+	std::condition_variable_any cv_;
+	std::queue&lt;std::move_only_function&lt;void()&gt;&gt; tasks_;
+	std::vector&lt;std::jthread&gt; workers_;
+
+	void worker_loop(std::stop_token st) {
+		while (true) {
+			std::move_only_function&lt;void()&gt; task;
+			{
+				std::unique_lock lock(mutex_);
+				cv_.wait(lock, st, [this]() { return !tasks_.empty(); });
+				if (st.stop_requested() &amp;&amp; tasks_.empty()) {
+					return;
+				}
+				task = std::move(tasks_.front());
+				tasks_.pop();
+			}
+			task();
+		}
+	}
+
+public:
+	explicit ThreadPool(std::size_t thread_count) {
+		if (thread_count == 0) {
+			throw std::invalid_argument("ThreadPool needs at least one worker");
+		}
+		workers_.reserve(thread_count);
+		for (std::size_t i = 0; i &lt; thread_count; ++i) {
+			workers_.emplace_back([this](std::stop_token st) {
+				worker_loop(st);
+			});
+		}
+	}
+
+	void submit(std::move_only_function&lt;void()&gt; task) {
+		{
+			std::scoped_lock lock(mutex_);
+			tasks_.push(std::move(task));
+		}
+		cv_.notify_one();
+	}
+};
+
+int main() {
+	constexpr int job_count = 8;
+	std::latch done(job_count);
+
+	{
+		ThreadPool pool(4);
+		for (int i = 1; i &lt;= job_count; ++i) {
+			pool.submit([i, &amp;done]() {
+				std::println("Executing job {}", i);
+				done.count_down();
+			});
+		}
+		done.wait();
+	}
+
+	std::println("All jobs finished and pool shut down cleanly.");
+}
+</code></pre>
+<p>Here is how the main parts work:</p>
+<ol>
+<li><strong>Member declaration order matters</strong>: <code>workers_</code> is declared last, so its threads are joined before <code>tasks_</code>, <code>cv_</code>, and <code>mutex_</code> are destroyed. Each <code>std::jthread</code> destructor requests stop and joins its thread.</li>
+<li><strong><code>std::condition_variable_any::wait(lock, st, pred)</code></strong> wakes when work is ready or stop is requested. A worker exits when stop has been requested and the queue is empty, so already queued jobs can finish.</li>
+<li><strong><code>std::move_only_function&lt;void()&gt;</code></strong> lets callers submit lambdas capturing <code>std::unique_ptr</code>, file handles, or promises without copying.</li>
+<li><strong><code>std::latch done(job_count)</code></strong> cleanly blocks <code>main</code> until every submitted job calls <code>done.count_down()</code>.</li>
+</ol>
+<p><strong>Limits of this example:</strong> A job that lets an exception escape its thread will cause <code>std::terminate</code>. A job that never finishes can block shutdown. Calling <code>submit()</code> while the pool is being destroyed is unsafe. A production thread pool would need an explicit shutdown policy, a way to report task errors, and rules for concurrent callers. The constructor also rejects a worker count of zero, which would otherwise leave queued jobs unprocessed.</p>
+<p>You have now practiced many important parts of C++23, from <code>std::println</code> and RAII to concepts, ranges, coroutines, and <code>std::expected</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="appendix-a-c23-keywords-and-operators"><a class="header" href="#appendix-a-c23-keywords-and-operators">Appendix A: C++23 Keywords and Operators</a></h1>
+<h2 id="core-keywords"><a class="header" href="#core-keywords">Core Keywords</a></h2>
+<ul>
+<li><strong>Types &amp; Qualifiers</strong>: <code>bool</code>, <code>char</code>, <code>char8_t</code>, <code>char16_t</code>, <code>char32_t</code>, <code>wchar_t</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>signed</code>, <code>unsigned</code>, <code>float</code>, <code>double</code>, <code>void</code>, <code>auto</code>, <code>const</code>, <code>volatile</code>, <code>mutable</code>, <code>constexpr</code>, <code>consteval</code>, <code>constinit</code>, <code>inline</code>, <code>static</code>, <code>thread_local</code>, <code>extern</code>, <code>typename</code>, <code>decltype</code>, <code>sizeof</code>, <code>alignas</code>, <code>alignof</code></li>
+<li><strong>Structures &amp; OOP</strong>: <code>struct</code>, <code>class</code>, <code>union</code>, <code>enum</code>, <code>public</code>, <code>protected</code>, <code>private</code>, <code>virtual</code>, <code>explicit</code>, <code>friend</code>, <code>this</code>, <code>operator</code>, <code>using</code>, <code>namespace</code>, <code>typedef</code>, <code>template</code>, <code>concept</code>, <code>requires</code></li>
+<li><strong>Control Flow</strong>: <code>if</code>, <code>else</code>, <code>switch</code>, <code>case</code>, <code>default</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>break</code>, <code>continue</code>, <code>return</code>, <code>goto</code>, <code>try</code>, <code>catch</code>, <code>throw</code>, <code>noexcept</code></li>
+<li><strong>Coroutines &amp; Modules</strong>: <code>co_await</code>, <code>co_return</code>, <code>co_yield</code>, <code>export</code></li>
+<li><strong>Memory &amp; Casts</strong>: <code>new</code>, <code>delete</code>, <code>nullptr</code>, <code>static_cast</code>, <code>dynamic_cast</code>, <code>const_cast</code>, <code>reinterpret_cast</code>, <code>typeid</code></li>
+<li><strong>Contextual Identifiers</strong>: <code>override</code>, <code>final</code>, <code>import</code>, <code>module</code>. <code>import</code> and <code>module</code> have special meaning in module declarations, but can be identifiers in other contexts.</li>
+</ul>
+<h2 id="key-modern-operators"><a class="header" href="#key-modern-operators">Key Modern Operators</a></h2>
+<ul>
+<li><code>&lt;=&gt;</code>: Three-way comparison (“spaceship”) operator</li>
+<li><code>::</code>: Scope resolution</li>
+<li><code>-&gt;</code> / <code>.*</code> / <code>-&gt;*</code>: Member access through pointers</li>
+<li><code>...</code>: Parameter pack expansion and fold expressions</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="appendix-b-c23-new-features-checklist"><a class="header" href="#appendix-b-c23-new-features-checklist">Appendix B: C++23 New Features Checklist</a></h1>
+<h2 id="major-core-language-additions"><a class="header" href="#major-core-language-additions">Major Core Language Additions</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Summary</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Explicit object parameter (Deducing <code>this</code>)</td><td style="text-align: left"><code>auto f(this Self&amp;&amp; self)</code> unifies <code>const</code>/ref overloads, simplifies CRTP, enables recursive lambdas</td></tr>
+<tr><td style="text-align: left"><code>if consteval</code> / <code>if !consteval</code></td><td style="text-align: left">Branch cleanly between compile-time and runtime paths in <code>constexpr</code> functions</td></tr>
+<tr><td style="text-align: left">Multidimensional <code>operator[]</code></td><td style="text-align: left"><code>m[row, col]</code> directly in user types and <code>std::mdspan</code></td></tr>
+<tr><td style="text-align: left"><code>static operator()</code> / <code>static operator[]</code></td><td style="text-align: left">Stateless callables and lambdas without implicit <code>this</code></td></tr>
+<tr><td style="text-align: left"><code>auto(x)</code> and <code>auto{x}</code></td><td style="text-align: left">Language-level decay-copy prvalue expressions</td></tr>
+<tr><td style="text-align: left"><code>uz</code> / <code>z</code> literal suffixes</td><td style="text-align: left"><code>std::size_t</code> and signed size integer literals (<code>0uz</code>, <code>1z</code>)</td></tr>
+<tr><td style="text-align: left"><code>[[assume(expr)]]</code></td><td style="text-align: left">Standardized compiler optimization assumption attribute</td></tr>
+<tr><td style="text-align: left"><code>#elifdef</code>, <code>#elifndef</code>, <code>#warning</code></td><td style="text-align: left">Preprocessor directives aligned with C23</td></tr>
+<tr><td style="text-align: left">Extended range-based <code>for</code> lifetime</td><td style="text-align: left">Temporaries in range-for initializers stay alive for the whole loop</td></tr>
+<tr><td style="text-align: left"><code>static_assert(false)</code> in templates</td><td style="text-align: left">Deferred until branch instantiation (DR applied back to earlier modes too)</td></tr>
+<tr><td style="text-align: left">UTF-8 source portability &amp; <code>\N{...}</code></td><td style="text-align: left">Named universal character escapes and portable UTF-8 source encoding</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="major-standard-library-additions"><a class="header" href="#major-standard-library-additions">Major Standard Library Additions</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Header</th><th style="text-align: left">Summary</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>std::print</code> / <code>std::println</code></td><td style="text-align: left"><code>&lt;print&gt;</code></td><td style="text-align: left">Type-safe, compile-time checked formatted output</td></tr>
+<tr><td style="text-align: left"><code>std::expected&lt;T, E&gt;</code></td><td style="text-align: left"><code>&lt;expected&gt;</code></td><td style="text-align: left">Value-or-error return type with monadic operations</td></tr>
+<tr><td style="text-align: left"><code>std::optional</code> monadic ops</td><td style="text-align: left"><code>&lt;optional&gt;</code></td><td style="text-align: left"><code>.and_then()</code>, <code>.transform()</code>, <code>.or_else()</code></td></tr>
+<tr><td style="text-align: left"><code>std::mdspan</code></td><td style="text-align: left"><code>&lt;mdspan&gt;</code></td><td style="text-align: left">Non-owning multidimensional array view</td></tr>
+<tr><td style="text-align: left"><code>std::flat_map</code> / <code>std::flat_set</code></td><td style="text-align: left"><code>&lt;flat_map&gt;</code>, <code>&lt;flat_set&gt;</code></td><td style="text-align: left">Contiguous sorted associative container adaptors</td></tr>
+<tr><td style="text-align: left"><code>std::generator&lt;T&gt;</code></td><td style="text-align: left"><code>&lt;generator&gt;</code></td><td style="text-align: left">Standard synchronous coroutine range generator</td></tr>
+<tr><td style="text-align: left"><code>std::stacktrace</code></td><td style="text-align: left"><code>&lt;stacktrace&gt;</code></td><td style="text-align: left">Portable runtime call-stack capture</td></tr>
+<tr><td style="text-align: left"><code>std::move_only_function</code></td><td style="text-align: left"><code>&lt;functional&gt;</code></td><td style="text-align: left">Type-erased wrapper supporting move-only callables</td></tr>
+<tr><td style="text-align: left"><code>std::ranges::to</code> &amp; new views</td><td style="text-align: left"><code>&lt;ranges&gt;</code></td><td style="text-align: left"><code>zip</code>, <code>enumerate</code>, <code>chunk</code>, <code>slide</code>, <code>stride</code>, <code>cartesian_product</code>, <code>join_with</code>, <code>repeat</code></td></tr>
+<tr><td style="text-align: left"><code>std::ranges::fold_left</code> / <code>contains</code></td><td style="text-align: left"><code>&lt;algorithm&gt;</code></td><td style="text-align: left">Constrained range folds, <code>contains</code>, <code>starts_with</code>, <code>ends_with</code>, <code>find_last</code></td></tr>
+<tr><td style="text-align: left"><code>std::unreachable()</code> / <code>std::to_underlying()</code></td><td style="text-align: left"><code>&lt;utility&gt;</code></td><td style="text-align: left">Impossible-path marker and clean scoped-enum conversion</td></tr>
+<tr><td style="text-align: left"><code>std::byteswap()</code></td><td style="text-align: left"><code>&lt;bit&gt;</code></td><td style="text-align: left">Endianness byte reversal</td></tr>
+<tr><td style="text-align: left"><code>std::out_ptr</code> / <code>std::inout_ptr</code></td><td style="text-align: left"><code>&lt;memory&gt;</code></td><td style="text-align: left">Safe smart-pointer interop with C out-parameter APIs</td></tr>
+<tr><td style="text-align: left"><code>std::start_lifetime_as&lt;T&gt;</code></td><td style="text-align: left"><code>&lt;memory&gt;</code></td><td style="text-align: left">Explicit lifetime start for implicit-lifetime types</td></tr>
+<tr><td style="text-align: left"><code>&lt;stdfloat&gt;</code></td><td style="text-align: left"><code>&lt;stdfloat&gt;</code></td><td style="text-align: left">Optional <code>float16_t</code>, <code>float32_t</code>, <code>float64_t</code>, <code>float128_t</code>, <code>bfloat16_t</code></td></tr>
+<tr><td style="text-align: left"><code>&lt;spanstream&gt;</code></td><td style="text-align: left"><code>&lt;spanstream&gt;</code></td><td style="text-align: left">Zero-allocation stream I/O over <code>std::span&lt;char&gt;</code></td></tr>
+<tr><td style="text-align: left"><code>import std;</code> / <code>import std.compat;</code></td><td style="text-align: left">Module</td><td style="text-align: left">Standardized Standard Library modules</td></tr>
+</tbody>
+</table>
+</div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="appendix-c-standard-library-headers-map"><a class="header" href="#appendix-c-standard-library-headers-map">Appendix C: Standard Library Headers Map</a></h1>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Domain</th><th style="text-align: left">Key Headers</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Output &amp; Formatting</td><td style="text-align: left"><code>&lt;print&gt;</code>, <code>&lt;format&gt;</code>, <code>&lt;iostream&gt;</code>, <code>&lt;fstream&gt;</code>, <code>&lt;spanstream&gt;</code>, <code>&lt;filesystem&gt;</code></td></tr>
+<tr><td style="text-align: left">Containers &amp; Views</td><td style="text-align: left"><code>&lt;vector&gt;</code>, <code>&lt;array&gt;</code>, <code>&lt;string&gt;</code>, <code>&lt;string_view&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;mdspan&gt;</code>, <code>&lt;map&gt;</code>, <code>&lt;unordered_map&gt;</code>, <code>&lt;set&gt;</code>, <code>&lt;flat_map&gt;</code>, <code>&lt;flat_set&gt;</code>, <code>&lt;queue&gt;</code></td></tr>
+<tr><td style="text-align: left">Vocabulary &amp; Errors</td><td style="text-align: left"><code>&lt;expected&gt;</code>, <code>&lt;optional&gt;</code>, <code>&lt;variant&gt;</code>, <code>&lt;tuple&gt;</code>, <code>&lt;utility&gt;</code>, <code>&lt;stdexcept&gt;</code>, <code>&lt;stacktrace&gt;</code>, <code>&lt;source_location&gt;</code></td></tr>
+<tr><td style="text-align: left">Algorithms &amp; Ranges</td><td style="text-align: left"><code>&lt;ranges&gt;</code>, <code>&lt;algorithm&gt;</code>, <code>&lt;numeric&gt;</code>, <code>&lt;functional&gt;</code>, <code>&lt;generator&gt;</code>, <code>&lt;execution&gt;</code></td></tr>
+<tr><td style="text-align: left">Memory &amp; Types</td><td style="text-align: left"><code>&lt;memory&gt;</code>, <code>&lt;concepts&gt;</code>, <code>&lt;type_traits&gt;</code>, <code>&lt;compare&gt;</code>, <code>&lt;bit&gt;</code>, <code>&lt;cstdint&gt;</code>, <code>&lt;stdfloat&gt;</code>, <code>&lt;charconv&gt;</code></td></tr>
+<tr><td style="text-align: left">Concurrency</td><td style="text-align: left"><code>&lt;thread&gt;</code>, <code>&lt;stop_token&gt;</code>, <code>&lt;mutex&gt;</code>, <code>&lt;shared_mutex&gt;</code>, <code>&lt;condition_variable&gt;</code>, <code>&lt;atomic&gt;</code>, <code>&lt;latch&gt;</code>, <code>&lt;barrier&gt;</code>, <code>&lt;semaphore&gt;</code>, <code>&lt;chrono&gt;</code></td></tr>
+<tr><td style="text-align: left">Random &amp; Math</td><td style="text-align: left"><code>&lt;random&gt;</code>, <code>&lt;cmath&gt;</code>, <code>&lt;numbers&gt;</code></td></tr>
+</tbody>
+</table>
+</div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="appendix-d-references-and-further-reading"><a class="header" href="#appendix-d-references-and-further-reading">Appendix D: References and Further Reading</a></h1>
+<p>This book synthesizes modern ISO C++23 practices grounded in the following authoritative references:</p>
+<ul>
+<li><strong>cppreference.com (C++23 hub)</strong>: <a href="https://en.cppreference.com/w/cpp/23">https://en.cppreference.com/w/cpp/23</a> — Complete language and standard library reference, headers, and exact complexity guarantees.</li>
+<li><strong>cppreference.com (Compiler Support)</strong>: <a href="https://en.cppreference.com/w/cpp/compiler_support/23">https://en.cppreference.com/w/cpp/compiler_support/23</a> — Per-feature support matrix across GCC, Clang, and MSVC.</li>
+<li><strong>cplusplus.com</strong>: <a href="https://cplusplus.com/doc/tutorial/">https://cplusplus.com/doc/tutorial/</a> — Classic foundational C++ language tutorials and standard library reference.</li>
+<li><strong>C++ Core Guidelines</strong>: <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines">https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines</a> — Maintained by Bjarne Stroustrup and Herb Sutter for safe, modern C++ idioms.</li>
+<li><strong>ISO/IEC 14882:2023 (N4950)</strong>: The official ISO C++23 Standard working draft.</li>
+<li><strong>mdBook Documentation</strong>: <a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a> — Configuration, themes, and publishing instructions for this book format.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="appendix-e-how-to-read-cppreference"><a class="header" href="#appendix-e-how-to-read-cppreference">Appendix E: How to Read cppreference</a></h1>
+<p>When you meet a C++ function or type that you do not know, <strong>cppreference</strong> can help. It is a detailed reference for the C++ language and its standard library. It is useful while learning, but its pages can look crowded at first. This guide shows you how to read the most important parts.</p>
+<p>Start at <a href="https://en.cppreference.com/w/cpp">the C++ reference homepage</a>. The website also covers the C language, so make sure you are reading a <strong>C++</strong> page. Use the search box to look up a name such as <code>std::vector</code> or <code>std::string_view::contains</code>.</p>
+<h2 id="1-find-the-name-and-header"><a class="header" href="#1-find-the-name-and-header">1. Find the name and header</a></h2>
+<p>Open the page for <a href="https://en.cppreference.com/w/cpp/container/vector/push_back"><code>std::vector::push_back</code></a>. <code>std::</code> means the name belongs to the standard library’s <code>std</code> namespace. <code>vector</code> is the container type. <code>push_back</code> is a member function that you call on a vector.</p>
+<p>Near the top of a standard-library page, look for the <strong>header</strong>. For this example it is <code>&lt;vector&gt;</code>. Your program needs <code>#include &lt;vector&gt;</code> before using <code>std::vector</code>. A header is a file that makes library declarations available to your program.</p>
+<h2 id="2-read-function-signatures"><a class="header" href="#2-read-function-signatures">2. Read function signatures</a></h2>
+<p>The <code>push_back</code> page lists forms of the function that look like these (with extra details omitted):</p>
+<pre><code class="language-cpp">void push_back(const T&amp; value);
+void push_back(T&amp;&amp; value);
+</code></pre>
+<p>Each form is called an <strong>overload</strong>. The compiler chooses a suitable overload for the argument you give it.</p>
+<p>Read the first line from left to right. <code>void</code> says that the function returns no value. <code>push_back</code> is its name. <code>const T&amp; value</code> is its input. <code>T</code> stands for the vector’s element type, such as <code>int</code>. The <code>&amp;</code> means the function receives a reference, and <code>const</code> means it cannot change the value through that reference. In the second line, <code>T&amp;&amp;</code> is an rvalue reference, which can help the vector move a value into its storage.</p>
+<p>You will also see numbered entries such as <code>(1)</code> and <code>(2)</code>. They distinguish the overloads that the page describes. Some pages show template parameters, constraints, and other details above the signatures. You can return to those details as you learn more C++.</p>
+<h2 id="3-check-which-c-version-supports-it"><a class="header" href="#3-check-which-c-version-supports-it">3. Check which C++ version supports it</a></h2>
+<p>Look for labels such as <strong>since C++11</strong>, <strong>since C++23</strong>, or <strong>until C++20</strong>. They tell you which language-standard versions include a particular declaration or behavior. A function available <em>since C++23</em> needs C++23 or later.</p>
+<p>You may see <strong><code>constexpr</code></strong> beside a function. This means the function can be used during compile-time evaluation when the other requirements are met. It does not mean every call runs at compile time. <strong><code>noexcept</code></strong> tells you about a function’s exception specification. <strong><code>[[nodiscard]]</code></strong> asks the compiler to warn when you discard a result in situations covered by the attribute.</p>
+<p>Even with <code>-std=c++23</code>, your compiler and standard library might not yet provide every C++23 feature. Check <a href="https://en.cppreference.com/w/cpp/compiler_support/23">cppreference’s C++23 compiler-support table</a> and your toolchain’s documentation. Compiler support and standard-library support can differ.</p>
+<h2 id="4-read-the-rest-of-the-reference-page"><a class="header" href="#4-read-the-rest-of-the-reference-page">4. Read the rest of the reference page</a></h2>
+<p>Most library pages have some or all of these sections:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Section</th><th>What it tells you</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Description</strong></td><td>What the function or type does. Start here after the name and signature.</td></tr>
+<tr><td><strong>Parameters</strong></td><td>What inputs you must pass and what they mean.</td></tr>
+<tr><td><strong>Return value</strong></td><td>What you get back. A <code>void</code> function has no return value.</td></tr>
+<tr><td><strong>Complexity</strong></td><td>Roughly how the time or work grows as the input gets bigger.</td></tr>
+<tr><td><strong>Exceptions</strong></td><td>When an operation may throw, or what exception guarantees apply.</td></tr>
+<tr><td><strong>Notes</strong></td><td>Extra rules or practical details worth knowing.</td></tr>
+<tr><td><strong>Example</strong></td><td>A small program demonstrating usage.</td></tr>
+<tr><td><strong>See also</strong></td><td>Related functions and types you may want to explore.</td></tr>
+<tr><td><strong>Defect reports</strong></td><td>Fixes or clarifications to older wording of the C++ standard.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Some pages also discuss <strong>iterator invalidation</strong>. An iterator points to a position in a container. An operation such as growing a vector may make previously saved iterators, pointers, and references unusable. Read that section before keeping an iterator across changes to a container.</p>
+<p>For <code>vector::push_back</code>, the complexity is <strong>amortized constant time</strong>. This means adding one element is usually fast. Sometimes the vector has to allocate a larger block of memory and move its existing elements. Across many insertions, the average cost per insertion stays small. The notation <code>O(1)</code> is shorthand for a cost that does not grow with the number of elements, under the stated assumptions.</p>
+<p>Try this complete example:</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; numbers{10, 20};
+    numbers.push_back(30);
+    std::cout &lt;&lt; numbers.size() &lt;&lt; '\n'; // Prints 3
+}
+</code></pre>
+<h2 id="5-practice-with-a-c23-function"><a class="header" href="#5-practice-with-a-c23-function">5. Practice with a C++23 function</a></h2>
+<p>Open <a href="https://en.cppreference.com/w/cpp/string/basic_string_view/contains"><code>std::basic_string_view::contains</code></a>. You can call it on a <code>std::string_view</code> to check whether some text appears inside it. The function was added in <strong>C++23</strong>. Look for the header <code>&lt;string_view&gt;</code>, its overloads, its parameter descriptions, and its <code>bool</code> return value (<code>true</code> or <code>false</code>).</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string_view&gt;
+
+int main() {
+    std::string_view text = "Learning C++23";
+    std::cout &lt;&lt; std::boolalpha &lt;&lt; text.contains("C++") &lt;&lt; '\n'; // true
+}
+</code></pre>
+<p><code>std::string_view</code> reads text owned elsewhere. It does not own or keep the characters alive. A view into a temporary or destroyed string can become invalid, so also read the main <a href="https://en.cppreference.com/w/cpp/string/basic_string_view"><code>std::basic_string_view</code> page</a> when using one.</p>
+<h2 id="6-understand-common-symbols-and-labels"><a class="header" href="#6-understand-common-symbols-and-labels">6. Understand common symbols and labels</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>What you see</th><th>Meaning in simple terms</th></tr>
+</thead>
+<tbody>
+<tr><td><code>std::</code></td><td>The name is inside the standard-library namespace.</td></tr>
+<tr><td><code>T</code></td><td>A placeholder for a type in a template.</td></tr>
+<tr><td><code>&amp;</code></td><td>A reference to an existing object.</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>An rvalue reference, often used to support moving values.</td></tr>
+<tr><td><code>const</code></td><td>The object cannot be modified through that declaration.</td></tr>
+<tr><td><code>constexpr</code></td><td>May take part in compile-time evaluation when permitted.</td></tr>
+<tr><td><code>noexcept</code></td><td>Describes whether an exception is allowed to escape.</td></tr>
+<tr><td><code>[[nodiscard]]</code></td><td>Encourages you to use the returned result.</td></tr>
+<tr><td><code>requires</code></td><td>States a condition a template argument must satisfy.</td></tr>
+<tr><td><code>O(n)</code></td><td>The work can grow roughly in proportion to the input size.</td></tr>
+<tr><td><strong>Undefined behavior</strong></td><td>The C++ standard gives no requirements for what happens. Avoid it.</td></tr>
+</tbody>
+</table>
+</div>
+<p>You might also find <strong>feature-test macros</strong> in a feature’s notes. Programs can check them to find out whether the library advertises support for a feature. For example, the <code>__cpp_lib_string_contains</code> macro is associated with the C++23 <code>contains</code> functions:</p>
+<pre><code class="language-cpp">#include &lt;version&gt;
+
+#if defined(__cpp_lib_string_contains) &amp;&amp; __cpp_lib_string_contains &gt;= 202011L
+// The standard library advertises the string contains feature.
+#endif
+</code></pre>
+<p>The number in the macro is a feature version, not a calendar date you need to remember. A listed feature macro does not replace testing the program with the compiler and standard library that you plan to use.</p>
+<h2 id="7-a-quick-checklist-for-any-page"><a class="header" href="#7-a-quick-checklist-for-any-page">7. A quick checklist for any page</a></h2>
+<p>When you look up something new, ask yourself:</p>
+<ol>
+<li>What is the full name, and which header do I include?</li>
+<li>Which C++ version introduced it?</li>
+<li>Which arguments does it take, and what does it return?</li>
+<li>Does it change anything or make iterators, views, or references invalid?</li>
+<li>What do the complexity and exception sections tell me?</li>
+<li>Can I compile a small example with my own toolchain?</li>
+</ol>
+<p>You do not need to understand every sentence on your first visit. Start with the name, header, description, and example, then check the specific rules that matter for your code.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
